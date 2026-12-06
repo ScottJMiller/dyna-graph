@@ -6,6 +6,12 @@ An experimental local framework for studying persistent graph memory in
 multi-agent workflows. Inference and storage run on your own computers, without
 cloud APIs, API keys, or paid services.
 
+Extraction-focused development proceeds on `development/extraction-v2`; the
+completed capstone is preserved at tag `capstone-complete`. See the
+[development sequence](docs/development/extraction-v2.md) and
+[new benchmark workspace](benchmarks/extraction/README.md). Runtime behavior is
+unchanged in Stage 1; later features require their own implementation and review.
+
 ## The experiment and the framework
 
 ### The problem: remembering what still matters
