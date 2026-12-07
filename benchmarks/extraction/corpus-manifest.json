@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "extraction-preservation-draft-v1",
+  "review_status": "draft-awaiting-label-review",
+  "construction": "30 authored synthetic template families, eight deterministic lexical variants each; not 240 independent or naturalistic workloads.",
+  "cases": 240,
+  "corpus_sha256": "5ba934045730822eb94ea988265e5cfa2d01cd35457d03e4246291918a2d50da",
+  "splits": {
+    "development": {
+      "cases": 160,
+      "families": [
+        "bullet-notes",
+        "confirmed-quotation",
+        "conjoined-values",
+        "direct-question",
+        "direct-use",
+        "embedded-directive",
+        "explicit-negation",
+        "if-condition",
+        "long-single-fact",
+        "maintainer",
+        "modal-possibility",
+        "no-confirmation",
+        "numeric-requirement",
+        "reciprocal-links",
+        "similar-identities",
+        "two-predicates",
+        "unknown-contamination",
+        "unknown-title",
+        "update-notice",
+        "withdrawn-claim"
+      ]
+    },
+    "heldout": {
+      "cases": 80,
+      "families": [
+        "affirmed-with-exclusion",
+        "current-configuration",
+        "investigation-request",
+        "long-separated-facts",
+        "runtime-platform",
+        "semicolon-pairs",
+        "unknown-product",
+        "unobserved-example",
+        "unspecified-contamination",
+        "unspecified-object"
+      ]
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "id": "osha",
+      "agency": "OSHA",
+      "title": "29 CFR 1910.147 — The control of hazardous energy (lockout/tagout)",
+      "edition": "2025 annual CFR edition, pp. 504–505",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-147.pdf",
+      "landing_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147/",
+      "split": "development",
+      "retrieved_date": "2026-12-05",
+      "download_sha256": "c381ef1e60e2207f55a366a6d2912ff182e2f4e72a1a5e4cc80d48d15d37b01d",
+      "snapshot_path": "sources/osha.txt",
+      "snapshot_sha256": "065975bd5277d0186393f0af3f9a2430c293063e2d48b740fe48300db6acca71",
+      "normalization": "Selected contiguous passages only, not the complete document. Collapse layout whitespace; join line-wrapped hyphenated words; map PDF U+0084 bullet artifacts to •; remove page headers/footers at selected boundaries. No substantive wording corrections. FDA º/° symbols, P/Pf markers and source spelling retained. Source offsets index this normalized selection snapshot, not PDF bytes.",
+      "rights_url": "https://www.govinfo.gov/about/policies",
+      "rights_basis": "Federal regulatory text; public-domain U.S. government work. Official GovInfo edition substitutes for the OSHA site that blocked direct download.",
+      "sections": [
+        {
+          "id": "d-1",
+          "start": 0,
+          "end": 282
+        },
+        {
+          "id": "d-2",
+          "start": 284,
+          "end": 575
+        },
+        {
+          "id": "d-3",
+          "start": 577,
+          "end": 831
+        },
+        {
+          "id": "d-4-i-ii",
+          "start": 833,
+          "end": 1123
+        },
+        {
+          "id": "d-5-6",
+          "start": 1125,
+          "end": 1846
+        },
+        {
+          "id": "e-3",
+          "start": 1848,
+          "end": 2953
+        }
+      ]
+    },
+    {
+      "id": "fda",
+      "agency": "FDA",
+      "title": "Food Code 2022 — cooling and adjacent holding provisions",
+      "edition": "2022 Food Code, print-ready file dated 2024-12-20, printed pp. 75–76",
+      "url": "https://www.fda.gov/files/2024-12-20-fodecode2022-print-0743.pdf",
+      "landing_url": "https://www.fda.gov/food/fda-food-code/food-code-2022",
+      "split": "development",
+      "retrieved_date": "2026-12-05",
+      "download_sha256": "bb8aeabd672a26878dbd85a9249875a81175e553d542d10fcfabc308d0de2f27",
+      "snapshot_path": "sources/fda.txt",
+      "snapshot_sha256": "c7b09efaeb6b6c4f79f48e29b493aaa38c5962bada71260db371249ca392a622",
+      "normalization": "Selected contiguous passages only, not the complete document. Collapse layout whitespace; join line-wrapped hyphenated words; map PDF U+0084 bullet artifacts to •; remove page headers/footers at selected boundaries. No substantive wording corrections. FDA º/° symbols, P/Pf markers and source spelling retained. Source offsets index this normalized selection snapshot, not PDF bytes.",
+      "rights_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "rights_basis": "FDA-authored model-code text, public domain unless otherwise noted. Food Code is a model for jurisdictional adoption, not automatically binding everywhere.",
+      "sections": [
+        {
+          "id": "3-501-14-a",
+          "start": 0,
+          "end": 216
+        },
+        {
+          "id": "3-501-14-b",
+          "start": 218,
+          "end": 415
+        },
+        {
+          "id": "3-501-14-c-d",
+          "start": 417,
+          "end": 886
+        },
+        {
+          "id": "3-501-15-a",
+          "start": 888,
+          "end": 1448
+        },
+        {
+          "id": "3-501-15-b",
+          "start": 1450,
+          "end": 1862
+        },
+        {
+          "id": "3-501-16",
+          "start": 1864,
+          "end": 2944
+        }
+      ]
+    },
+    {
+      "id": "niosh",
+      "agency": "CDC/NIOSH",
+      "title": "Approaches to Safe 3D Printing: A Guide for Makerspace Users, Schools, Libraries, and Small Businesses",
+      "edition": "NIOSH Publication 2024-103 (November 2023), §§4.4–4.6, printed pp. 11, 18–19",
+      "url": "https://www.cdc.gov/niosh/docs/2024-103/pdfs/2024-103.pdf",
+      "landing_url": "https://www.cdc.gov/niosh/docs/2024-103/",
+      "split": "development",
+      "retrieved_date": "2026-12-05",
+      "download_sha256": "2070bd70521f8763b94bd9fef3608dbda21cc1f96d874044179dd6943bdd0e4d",
+      "snapshot_path": "sources/niosh.txt",
+      "snapshot_sha256": "b311506ba8bcba562aace9f6ade735c38674d4353960080375dfe8eb76f28426",
+      "normalization": "Selected contiguous passages only, not the complete document. Collapse layout whitespace; join line-wrapped hyphenated words; map PDF U+0084 bullet artifacts to •; remove page headers/footers at selected boundaries. No substantive wording corrections. FDA º/° symbols, P/Pf markers and source spelling retained. Source offsets index this normalized selection snapshot, not PDF bytes.",
+      "rights_url": "https://www.cdc.gov/other/agencymaterials.html",
+      "rights_basis": "Publication p. ii declares public domain. Source: CDC/NIOSH. Original available free from CDC. Inclusion does not imply CDC, NIOSH, HHS or U.S. Government endorsement. Text only; third-party cover photographs excluded.",
+      "sections": [
+        {
+          "id": "4-4-first",
+          "start": 0,
+          "end": 1025
+        },
+        {
+          "id": "4-4-enclosures",
+          "start": 1027,
+          "end": 2022
+        },
+        {
+          "id": "4-5-intro",
+          "start": 2024,
+          "end": 2623
+        },
+        {
+          "id": "4-5-cleaning",
+          "start": 2625,
+          "end": 3101
+        },
+        {
+          "id": "4-5-hot",
+          "start": 3103,
+          "end": 3240
+        },
+        {
+          "id": "4-6-policy",
+          "start": 3242,
+          "end": 3895
+        }
+      ]
+    },
+    {
+      "id": "nasa",
+      "agency": "NASA",
+      "title": "Webb Telescope Spacecraft Diagram — accompanying component descriptions",
+      "edition": "Web page release date May 31, 2018; text retrieved 2026-12-05",
+      "url": "https://science.nasa.gov/asset/webb/webb-telescope-spacecraft-diagram/",
+      "landing_url": "https://science.nasa.gov/asset/webb/webb-telescope-spacecraft-diagram/",
+      "split": "heldout",
+      "retrieved_date": "2026-12-05",
+      "download_sha256": "e114e853291ca2efe6921735f42a5fb8eee73912455ef539d1347151fd4e219e",
+      "snapshot_path": "sources/nasa.txt",
+      "snapshot_sha256": "7e3191147ee7a517f89c13045daa12e30f3a4e0f61c7f018db7c609287e0424b",
+      "normalization": "Selected contiguous passages only, not the complete document. Collapse layout whitespace; join line-wrapped hyphenated words; map PDF U+0084 bullet artifacts to •; remove page headers/footers at selected boundaries. No substantive wording corrections. FDA º/° symbols, P/Pf markers and source spelling retained. Source offsets index this normalized selection snapshot, not PDF bytes.",
+      "rights_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "rights_basis": "NASA-authored factual educational text with attribution; no endorsement implied. Diagram, photographs and logos excluded.",
+      "sections": [
+        {
+          "id": "overview",
+          "start": 0,
+          "end": 443
+        },
+        {
+          "id": "primary-mirror",
+          "start": 445,
+          "end": 1005
+        },
+        {
+          "id": "aft-optics",
+          "start": 1007,
+          "end": 1275
+        },
+        {
+          "id": "secondary-mirror",
+          "start": 1277,
+          "end": 1470
+        },
+        {
+          "id": "isim",
+          "start": 1472,
+          "end": 1574
+        },
+        {
+          "id": "sunshield",
+          "start": 1576,
+          "end": 1776
+        }
+      ]
+    },
+    {
+      "id": "faa",
+      "agency": "FAA",
+      "title": "14 CFR 107.51 — Operating limitations for small unmanned aircraft",
+      "edition": "2025 annual CFR edition, printed p. 919",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol2/pdf/CFR-2025-title14-vol2-sec107-51.pdf",
+      "landing_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol2/pdf/CFR-2025-title14-vol2-sec107-51.pdf",
+      "split": "heldout",
+      "retrieved_date": "2026-12-05",
+      "download_sha256": "0cacdab7dc1fbca73e42378e89d875c40844bcb9f591505f439c37eba31a1e9f",
+      "snapshot_path": "sources/faa.txt",
+      "snapshot_sha256": "0324a0f23927a6075f8af6c511ee261705d02e2d259c6e36b7c0bace028c56d2",
+      "normalization": "Selected contiguous passages only, not the complete document. Collapse layout whitespace; join line-wrapped hyphenated words; map PDF U+0084 bullet artifacts to •; remove page headers/footers at selected boundaries. No substantive wording corrections. FDA º/° symbols, P/Pf markers and source spelling retained. Source offsets index this normalized selection snapshot, not PDF bytes.",
+      "rights_url": "https://www.govinfo.gov/about/policies",
+      "rights_basis": "Federal regulatory text; public-domain U.S. government work. Fixed edition for extraction testing, not a current-law determination.",
+      "sections": [
+        {
+          "id": "107-51-intro",
+          "start": 0,
+          "end": 220
+        },
+        {
+          "id": "107-51-a",
+          "start": 222,
+          "end": 318
+        },
+        {
+          "id": "107-51-b",
+          "start": 320,
+          "end": 599
+        },
+        {
+          "id": "107-51-c-minimum",
+          "start": 601,
+          "end": 726
+        },
+        {
+          "id": "107-51-c-definition",
+          "start": 728,
+          "end": 971
+        },
+        {
+          "id": "107-51-d",
+          "start": 973,
+          "end": 1140
+        }
+      ]
+    }
+  ]
+}

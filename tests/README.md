@@ -14,6 +14,7 @@ against regressions; they do not rerun the completed measured experiments.
 | [test_telemetry.py](test_telemetry.py) | Measurements, terminal controls and CSV export/recovery. |
 | [test_benchmark.py](test_benchmark.py) | Original A/B harness, scoring, evidence validation, analysis and figures using synthetic HTTP. |
 | [test_integrated.py](test_integrated.py) | Integrated four-condition protocol, failures, governance traces, accounting and figures using synthetic HTTP. |
+| [test_extraction_benchmark.py](test_extraction_benchmark.py) | Controlled and document-derived corpora, source provenance, whole-document splits, execution gates, scoring, raw-attempt accounting and offline replay using synthetic HTTP. |
 | [conftest.py](conftest.py) | Shared environment isolation, default settings and explicit hardware-test options. |
 | [fixtures/](fixtures/) | Saved malformed model replies used by failure regressions. |
 
@@ -27,9 +28,9 @@ python3 -m pytest --collect-only -q
 python3 -m pytest -q
 ```
 
-Expected: **869 tests collected**; **851 passed, 18 skipped** in the ordinary
-run. Individual test names, parameter cases, assertions and opt-in behavior are
-unchanged by the filename cleanup. Collection order follows the new filenames.
+Expected: **922 tests collected**; **904 passed, 18 skipped** in the ordinary
+run. The 53 new extraction-benchmark checks supplement the existing 851 passing
+checks. Existing hardware opt-ins remain unchanged.
 No real model requests occur during the ordinary offline suite.
 
 Examples of focused offline checks:
@@ -40,13 +41,13 @@ python3 -m pytest tests/test_benchmark.py tests/test_integrated.py -q
 ```
 
 Expected: **114 passed, 8 skipped** for networking and **183 passed** across the
-two experiment suites. The full offline run is sufficient for rename acceptance;
+two experiment suites. The full offline run is sufficient for regression verification;
 focused commands are alternatives for investigation, not required repetitions.
 
 Real-node checks require `--run-lan`; timing checks require
 `--run-storage-benchmark` or `--run-retrieval-benchmark`. See the existing
 [verification guides](../docs/testing/phase1.md) for setup and detailed commands.
-Do not enable hardware options solely to verify this rename.
+Do not enable hardware options for ordinary offline verification.
 
 ## Historical paths and preserved evidence
 
@@ -70,4 +71,4 @@ git diff --check
 Expected: **115 unchanged evidence files, six publication manifests**, identical
 80-turn and 960-turn analyses, **8 atlas checks passed**, and no whitespace errors.
 The atlas check is optional and needs Node.js only; the Python suite has no Node.js
-dependency. No application behavior or research measurement changes in this cleanup.
+dependency. The new benchmark does not change application behavior or historical measurements.

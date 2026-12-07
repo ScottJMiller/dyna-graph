@@ -403,3 +403,37 @@ and `usage_from_row`; `seed_matcher.py` provides `validate_limit` and
 can verify the exact serialized facts. These are explicit shared functions;
 implementation-only helpers remain private. No storage schema, SQL, policy or
 checkpoint behavior changes as part of this import cleanup.
+
+
+## Extraction-focused development benchmark
+
+The completed capstone components above remain available. The new
+[extraction workspace](../benchmarks/extraction/README.md) is separate from the
+legacy `experiments/` harnesses and appears under Supporting files in the atlas.
+It exercises the existing extractor without admission, graph writes or retrieval.
+No model-driven extraction-v2 baseline has been executed in Stage 2.
+
+| File | Responsibility |
+| --- | --- |
+| [benchmarks/__init__.py](../benchmarks/__init__.py) | Declare the development benchmark namespace without import-time execution. |
+| [benchmarks/extraction/__init__.py](../benchmarks/extraction/__init__.py) | Declare the extraction benchmark package. |
+| [corpus.py](../benchmarks/extraction/corpus.py) | Validate case contracts, evidence spans, corpus identity, source records and family/whole-document splits. |
+| [corpus.jsonl](../benchmarks/extraction/corpus.jsonl) | Hold 240 draft synthetic instances; companion manifest, review sheet and annotation guide define labels and limitations. |
+| [documents/corpus.jsonl](../benchmarks/extraction/documents/corpus.jsonl) | Add 30 separately scored public-document passages, their complete review sheet and manual meaning checks. |
+| [documents/sources.json](../benchmarks/extraction/documents/sources.json) | Pin five source editions, rights, hashes, section offsets and local text selections under `documents/sources/`. |
+| [scoring.py](../benchmarks/extraction/scoring.py) | Score normalized exact facts, failures, forbidden candidates and complete attempt costs. |
+| [runner.py](../benchmarks/extraction/runner.py) | Default to plan-only; explicitly evaluate Node 2, preserve raw attempts and replay a completed bundle without inference. |
+| [test_extraction_benchmark.py](../tests/test_extraction_benchmark.py) | Verify the corpus, gates, scoring and evidence integrity using synthetic HTTP only. |
+
+The document track has 18 development passages from OSHA/FDA/NIOSH and 12
+held-out passages from NASA/FAA. All excerpts from a document share a split.
+Source metadata and labels stay out of inference; source selections are copied
+into its bundle. Document summaries report per-document results and mark manual
+meaning checks NOT SCORED. Keep both tracks separate.
+
+Review labels before measured execution; held-out evaluation requires another
+opt-in. Case sources go to the existing extractor without gold labels. The
+runner records model identity and source hashes, refuses existing output
+folders and keeps failed/cancelled partial runs distinct from completed runs.
+This benchmark measures extraction preservation, not durable memory survival.
+See the [Stage 2 protocol](testing/extraction_v2_stage2.md).

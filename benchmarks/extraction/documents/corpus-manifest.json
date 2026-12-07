@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "extraction-documents-draft-v1",
+  "track": "documents",
+  "review_status": "draft-awaiting-label-review",
+  "construction": "30 selected excerpts from five public documents, six per document; correlated passages, not independent workload replications.",
+  "cases": 30,
+  "corpus_sha256": "469dab1d673681e3b617096325d4e4698bed83cf0b56753c606c216bf98f7ef2",
+  "sources_sha256": "0814b90eda658e7f2c04a60a195256b2e00fbd101068597cfc14fd66ed748e6f",
+  "splits": {
+    "development": {
+      "cases": 18,
+      "families": [
+        "fda",
+        "niosh",
+        "osha"
+      ]
+    },
+    "heldout": {
+      "cases": 12,
+      "families": [
+        "faa",
+        "nasa"
+      ]
+    }
+  }
+}

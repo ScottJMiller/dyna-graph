@@ -1612,9 +1612,188 @@ svg #arrow-active path { fill: var(--edge-active); }
       "support": true,
       "x": 60,
       "y": 4160
+    },
+    {
+      "id": "ex2-runner",
+      "label": "runner.py",
+      "path": "benchmarks/extraction/runner.py",
+      "phase": 8,
+      "summary": "Explicit extraction-only evaluation",
+      "description": "Plan a controlled or document-derived split, then explicitly evaluate the existing Node 2 extractor. Preserve raw attempts and document sources; replay without database access.",
+      "interfaces": [
+        "plan() / run()",
+        "build_summary() / analyze_run()",
+        "main(): --track controlled|documents"
+      ],
+      "inputs": "Reviewed corpus, existing worker configuration and fresh output directory.",
+      "outputs": "Separate track bundles with raw attempts, metrics and document source snapshots.",
+      "notes": "Plan-only by default. Model execution and held-out evaluation have distinct opt-ins; labels remain draft.",
+      "kind": "source",
+      "support": true,
+      "x": 540,
+      "y": 4160
+    },
+    {
+      "id": "ex2-corpus",
+      "label": "corpus.py",
+      "path": "benchmarks/extraction/corpus.py",
+      "phase": 8,
+      "summary": "Validate controlled and document cases",
+      "description": "Load strict case contracts, evidence spans, explicit alternatives and checksum-pinned corpus manifests. Verify document source snapshots and whole-document split isolation.",
+      "interfaces": [
+        "Fact / Label / Case / SourceRef",
+        "load_corpus() / load_document_sources()",
+        "source_artifacts()"
+      ],
+      "inputs": "Controlled JSONL or document JSONL with source catalogue and five text selections.",
+      "outputs": "Validated case objects and deterministic split identity.",
+      "notes": "Labels remain draft. Document meaning checks require manual review; no application schema or prompt changes.",
+      "kind": "source",
+      "support": true,
+      "x": 1020,
+      "y": 4160
+    },
+    {
+      "id": "ex2-scoring",
+      "label": "scoring.py",
+      "path": "benchmarks/extraction/scoring.py",
+      "phase": 8,
+      "summary": "Score required facts and forbidden candidates",
+      "description": "Compute exact normalized triple metrics and preserve failed cases, correction costs and unknown counters.",
+      "interfaces": [
+        "score_case()",
+        "summarize()"
+      ],
+      "inputs": "Validated cases, parsed predictions and measured attempt evidence.",
+      "outputs": "Case scores and aggregate extraction metrics.",
+      "notes": "Strict annotated-label metrics only. Document summaries mark meaning review NOT SCORED; no automatic semantic completeness claim.",
+      "kind": "source",
+      "support": true,
+      "x": 1500,
+      "y": 4160
+    },
+    {
+      "id": "ex2-test",
+      "label": "test_extraction_benchmark.py",
+      "path": "tests/test_extraction_benchmark.py",
+      "phase": 8,
+      "summary": "Offline corpus and benchmark regressions",
+      "description": "Use synthetic HTTP to check controlled and document corpora, source snapshots, document splits, execution gates, raw replay, failed costs and scope-loss fixtures.",
+      "interfaces": [
+        "53 pytest checks"
+      ],
+      "inputs": "Synthetic responses, frozen corpus and temporary output directories.",
+      "outputs": "Offline regression results.",
+      "notes": "Synthetic perfect scores are fixtures, not measured extraction quality. No live model calls.",
+      "kind": "test",
+      "support": true,
+      "x": 1980,
+      "y": 4160
+    },
+    {
+      "id": "ex2-data",
+      "label": "corpus.jsonl",
+      "path": "benchmarks/extraction/corpus.jsonl",
+      "phase": 8,
+      "summary": "240 draft synthetic extraction cases",
+      "description": "Thirty template families with eight lexical variants each; 160 development and 80 held-out cases in disjoint families.",
+      "interfaces": [
+        "corpus-manifest.json",
+        "corpus-review.md",
+        "ANNOTATIONS.md"
+      ],
+      "inputs": "Authored sources, required/forbidden facts, spans and rationales.",
+      "outputs": "Frozen draft labels for extraction-only evaluation.",
+      "notes": "Draft awaiting human review. Cases are not independent naturalistic workload replications.",
+      "kind": "support",
+      "support": true,
+      "x": 2460,
+      "y": 4160
+    },
+    {
+      "id": "benchmark-package",
+      "label": "benchmarks/__init__.py",
+      "path": "benchmarks/__init__.py",
+      "phase": 8,
+      "summary": "Separate development benchmark package",
+      "description": "Declare the new benchmark namespace without starting evaluation.",
+      "interfaces": [
+        "package marker"
+      ],
+      "inputs": "Local imports.",
+      "outputs": "Benchmark package namespace.",
+      "notes": "No configuration loading, file writes or network requests on import.",
+      "kind": "source",
+      "support": true,
+      "x": 60,
+      "y": 4384
+    },
+    {
+      "id": "ex2-package",
+      "label": "extraction/__init__.py",
+      "path": "benchmarks/extraction/__init__.py",
+      "phase": 8,
+      "summary": "Extraction benchmark package",
+      "description": "Declare the extraction-focused benchmark namespace.",
+      "interfaces": [
+        "package marker"
+      ],
+      "inputs": "Local imports.",
+      "outputs": "Extraction benchmark namespace.",
+      "notes": "Separate from the capstone experiments package; no execution on import.",
+      "kind": "source",
+      "support": true,
+      "x": 540,
+      "y": 4384
+    },
+    {
+      "id": "ex2-documents",
+      "label": "documents/corpus.jsonl",
+      "path": "benchmarks/extraction/documents/corpus.jsonl",
+      "phase": 8,
+      "summary": "30 public-document extraction passages",
+      "description": "Six passages from each of OSHA, FDA, NIOSH, NASA and FAA. Eighteen development and twelve held-out cases are grouped by whole document.",
+      "interfaces": [
+        "corpus-manifest.json",
+        "corpus-review.md",
+        "meaning_checks (manual only)"
+      ],
+      "inputs": "Normalized, attributed source passages and draft exact-match labels.",
+      "outputs": "A separate document evaluation track; controlled corpus remains unchanged.",
+      "notes": "Selected passages are correlated. Do not pool track scores or claim full semantic preservation from exact triples.",
+      "kind": "support",
+      "support": true,
+      "x": 1020,
+      "y": 4384
+    },
+    {
+      "id": "ex2-sources",
+      "label": "documents/sources.json",
+      "path": "benchmarks/extraction/documents/sources.json",
+      "phase": 8,
+      "summary": "Pinned source identity and text selections",
+      "description": "Record editions, URLs, retrieval date, original-download and local-selection hashes, reuse basis, normalization and exact section offsets.",
+      "interfaces": [
+        "sources/osha.txt",
+        "sources/fda.txt / sources/niosh.txt",
+        "sources/nasa.txt / sources/faa.txt"
+      ],
+      "inputs": "Five public source documents; text only, no photographs or logos.",
+      "outputs": "Local source evidence copied into document-run bundles and checked during replay.",
+      "notes": "Offsets index normalized selections, not PDF bytes. Extract what the fixed source states; this is not current legal or engineering advice.",
+      "kind": "support",
+      "support": true,
+      "x": 1500,
+      "y": 4384
     }
   ],
   "edges": [
+    {
+      "source": "ex2-runner",
+      "target": "extractor",
+      "label": "Evaluate existing extractor",
+      "kind": "call"
+    },
     {
       "source": "task",
       "target": "state",
@@ -2592,6 +2771,54 @@ svg #arrow-active path { fill: var(--edge-active); }
       "target": "plot-style",
       "kind": "support",
       "label": "Shared paper rendering"
+    },
+    {
+      "source": "ex2-runner",
+      "target": "ex2-corpus",
+      "label": "Validate and select cases",
+      "kind": "call"
+    },
+    {
+      "source": "ex2-runner",
+      "target": "ex2-scoring",
+      "label": "Score saved predictions",
+      "kind": "call"
+    },
+    {
+      "source": "ex2-corpus",
+      "target": "ex2-data",
+      "label": "Read frozen labels",
+      "kind": "support"
+    },
+    {
+      "source": "ex2-test",
+      "target": "ex2-runner",
+      "label": "Synthetic HTTP regressions",
+      "kind": "test"
+    },
+    {
+      "source": "benchmark-package",
+      "target": "ex2-package",
+      "label": "Declare benchmark namespace",
+      "kind": "support"
+    },
+    {
+      "source": "ex2-package",
+      "target": "ex2-runner",
+      "label": "Explicit module entry point",
+      "kind": "support"
+    },
+    {
+      "source": "ex2-corpus",
+      "target": "ex2-documents",
+      "label": "Validate separate document cases",
+      "kind": "support"
+    },
+    {
+      "source": "ex2-documents",
+      "target": "ex2-sources",
+      "label": "Trace each excerpt to its source",
+      "kind": "support"
     }
   ],
   "phases": [

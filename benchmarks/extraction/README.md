@@ -1,29 +1,100 @@
-# Extraction benchmark workspace
+# Extraction preservation benchmark
 
-This directory is the development entry point for the next extraction-focused
-iteration. It is separate from the completed capstone harnesses in
-`experiments/` and published evidence under `docs/results/`.
+This workspace evaluates the existing Ollama extractor independently of the
+legacy capstone harnesses. Stage 2 adds a draft corpus, runner and offline tests;
+it changes no application extraction, storage, admission or retrieval behavior.
+No measured baseline has been executed for this stage. The separate
+[document-derived track](documents/README.md) adds 30 source-attributed excerpts
+without changing the 240 controlled cases or pooling their scores.
 
-Stage 1 creates this documentation only. There is no new executable runner,
-corpus, labeling schema or model evaluation here yet. Stage 2 will implement
-those after the current stage is verified and approved.
+## Qualified-claim design review
 
-## Planned evaluation
+The current runner evaluates legacy SPO output. Before treating its long
+predicates as a future graph vocabulary, review the
+[qualified-claim proposal](../../docs/development/qualified-claims.md) and
+[six worked examples](documents/qualified-claims-review.md). Conditions, modality,
+evidence links and complete retrieval are proposed there, not implemented here.
+Both existing corpora and their hashes remain unchanged.
 
-Trace required facts through source text, extracted candidates, admission and
-accepted state. Later integration checks will measure retrieval availability and
-agent answers separately. Preserve difficult and negative cases, including
-uncertainty, negation, updates, retractions and the prior `uses Unknown` failure.
+## Review the draft labels first
 
-Use separate development and held-out cases, with reviewed expected facts and
-supporting text. Keep labels and answer oracles out of production inference and
-admission decisions. Pin the evaluated source, model, template, quantization and
-settings, and retain all failed attempts rather than silently dropping them.
+The [annotation guide](ANNOTATIONS.md), [review sheet](corpus-review.md) and
+[manifest](corpus-manifest.json) describe **240 synthetic cases: 160 development
+cases in 20 families and 80 held-out cases in 10 different families**. Each family
+has eight deterministic lexical variants. These are controlled test instances,
+not 240 independent workloads. Labels remain draft until reviewed by a person.
 
-New local outputs will use fresh children of
-`data/experiments/extraction-v2/`, which is already ignored by Git. Disposable
-verification outputs use `.verification/`. No output directory is created in
-Stage 1, and no published capstone artifact is overwritten.
+From the repository root, with the existing environment activated:
 
-See the [development sequence](../../docs/development/extraction-v2.md) and
-[Stage 1 verification protocol](../../docs/testing/extraction_v2_stage1.md).
+```bash
+python3 -m benchmarks.extraction.runner
+python3 -m benchmarks.extraction.runner --split heldout
+python3 -m pytest tests/test_extraction_benchmark.py -q
+```
+
+The first two commands only validate and display plans: 160/20 and 80/10
+cases/families respectively. They load no private settings, send no requests and
+create no files. The 53 automated checks use synthetic HTTP only. Perfect scores
+in these fixtures demonstrate scoring behavior, not model quality.
+
+## Metrics and evidence
+
+Scoring normalizes case and whitespace and otherwise matches exact subject,
+predicate and object labels, with only explicitly annotated alternatives. It
+reports micro precision/recall/F1, required-fact coverage, whole-positive-case
+coverage, exact-case accuracy, negative-case accuracy and forbidden-candidate
+counts. Undefined ratios are null. Additional unsupported triples count as false
+positives; valid JSON alone earns no credit. Failed extractions remain in the
+case denominator and cannot pass negative cases by returning no usable output.
+
+Sequential per-case wall time includes the extractor's parsing and one permitted
+correction. Token totals include both attempts; a missing counter makes the
+corresponding total unknown, with counter coverage reported. First-request timing
+and subsequent median are separated without claiming cold or warm residency.
+RSS samples cover coordinator Python only, not peak or worker/model RAM. These
+are extraction measurements, not graph survival, retrieval or answer accuracy.
+
+Each fresh run records selected source cases, raw responses, validation errors,
+predictions, scores, retries, costs, source hashes, model tag/digest/quantization,
+Ollama version and generation settings. The worker is Node 2; fallback is disabled.
+Model inventory and source hashes must remain unchanged through completion.
+Unrecoverable HTTP failures or cancellation leave a failed/cancelled partial
+bundle, never a successful summary. The known repetition-limit HTTP 500 is
+recorded as an attempt with unknown token costs, then uses the existing bounded
+correction. Invalid outputs after correction count as completed failed cases.
+No database is opened or written.
+
+## Explicitly approved execution only
+
+First complete the [offline verification protocol](../../docs/testing/extraction_v2_stage2.md),
+review the labels and approve the model-driven baseline separately. These commands
+are for that later execution decision, not ordinary Stage 2 verification:
+
+```bash
+python3 -m benchmarks.extraction.runner --execute \
+  --reviewed-corpus-sha256 5ba934045730822eb94ea988265e5cfa2d01cd35457d03e4246291918a2d50da \
+  --output data/experiments/extraction-v2/baseline-dev-001
+python3 -m benchmarks.extraction.runner --analyze data/experiments/extraction-v2/baseline-dev-001
+```
+
+The SHA acknowledgment identifies the reviewed draft; it does not prove that a
+person reviewed it. Correct disputed labels and regenerate the manifest/review
+sheet before freezing a revised corpus. Never silently relabel completed runs.
+An existing output directory is refused. Outputs stay under the ignored
+`data/experiments/extraction-v2/`; published capstone artifacts remain unchanged.
+
+Keep held-out model outputs unseen during development. Evaluating them needs a
+separate decision plus both `--split heldout` and `--allow-heldout`, using a fresh
+output directory. The evaluator reads labels, but inference receives only source
+text and the existing production prompt/correction instructions. No gold facts,
+family labels, expected counts or benchmark IDs are sent to the model.
+
+Analysis verifies file hashes and frozen case identity, replays the production
+parser on saved attempts, recomputes metrics and compares the entire summary.
+It needs no private configuration or inference. Checksums detect inconsistency;
+they do not authenticate who produced the evidence. Failed bundles are rejected.
+Keep the original corpus/manifest available to analyze its runs; `--corpus` can
+select a saved corpus with its companion manifest.
+
+See the [development sequence](../../docs/development/extraction-v2.md) for later
+admission, recovery, model, backend and batching stages.

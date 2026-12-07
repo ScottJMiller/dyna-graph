@@ -1,0 +1,11 @@
+Webb has two sides, divided by its sunshield: a hot side facing the Sun and Earth, and a cold side facing out into space, away from the Sun and Earth. The solar panels, communications antenna, navigation system, and electronic systems reside on the hot side facing the Sun and Earth. The mirrors and scientific instruments, which are very sensitive to infrared radiation, are housed on the cold side, where they are protected by the sunshield.
+
+Primary Mirror: made up of 18 hexagonal segments that work together as a single, 6.5-meter mirror. The mirror segments are made of beryllium, a very lightweight and strong material. Each mirror segment is mounted on a hexapod with actuators that enable fine adjustments to each segment in six degrees of freedom: x and y position, piston, tip, tilt and clocking. An additional actuator at the center of each primary mirror segment provides radius of curvature control. This system enables controllers to finely time all 18 segments to work as one large mirror.
+
+Aft-Optics Subsystem: contains the fixed tertiary mirror and the fine steering mirror. The Aft-Optics Subsystem's most prominent feature is a central baffle protruding from the center of the Primary mirror. This baffle prevents stray light from entering Webb's optics.
+
+Secondary Mirror: dissects the light from the primary mirror to where it can be controlled by Webb's instruments. The secondary mirror is moveable and can be adjusted to focus on the telescope.
+
+Integrated Science Instrument Module (ISIM): the structure that holds Webb's four science instruments.
+
+Sunshield: its five Kapton-based layers keep the infrared light (or heat) from the Sun, Earth and Moon, as well as the spacecraft bus electronics, from reaching Webb's mirrors and science instruments.

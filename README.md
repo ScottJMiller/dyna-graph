@@ -9,8 +9,12 @@ cloud APIs, API keys, or paid services.
 Extraction-focused development proceeds on `development/extraction-v2`; the
 completed capstone is preserved at tag `capstone-complete`. See the
 [development sequence](docs/development/extraction-v2.md) and
-[new benchmark workspace](benchmarks/extraction/README.md). Runtime behavior is
-unchanged in Stage 1; later features require their own implementation and review.
+[new benchmark workspace](benchmarks/extraction/README.md). Stage 2 adds separate draft
+controlled and document-derived extraction corpora and an offline-tested runner;
+application behavior is unchanged. Labels await review and the measured baseline
+requires separate execution approval. The next review addresses
+[qualified claims and source provenance](docs/development/qualified-claims.md);
+that representation is proposed and is not yet implemented.
 
 ## The experiment and the framework
 
@@ -412,7 +416,7 @@ Run the functional suite without network access or Ollama:
 python3 -m pytest -q
 ```
 
-Expected: **851 passed, 18 skipped**. The skipped checks require physical LAN
+Expected: **904 passed, 18 skipped**. The skipped checks require physical LAN
 nodes or explicitly requested storage/retrieval timing measurements. The guides
 below provide their exact commands and acceptance criteria. Ordinary offline
 verification makes no model requests.
