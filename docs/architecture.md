@@ -512,3 +512,26 @@ not a measured token improvement. Agent outputs remain unverified assertions.
 Pins/current usage can exceed an optional capacity target, and source archives
 remain distinct from active-memory retention. See the
 [Stage 4 protocol](testing/qualified_claims_stage4.md). No model measurement ran.
+
+## Qualified-claim Stage 5 comparison tooling
+
+| File | Responsibility |
+| --- | --- |
+| [model_comparison.py](../benchmarks/extraction/model_comparison.py) | Offline plans, reviewed metadata locks, rotated model trials, held-out freezes and quality-first replay. |
+| [comparison_client.py](../benchmarks/extraction/comparison_client.py) | Research-only native Ollama controls and audits; CPU-only sampling and ownership-aware load/unload. |
+| [model_comparison.json](../benchmarks/extraction/model_comparison.json) | Small instruction-model pool, seeds, resource limit and preservation gates. |
+| [test_model_comparison.py](../tests/test_model_comparison.py) | 41 offline comparison, failure, cancellation, prompt-isolation and tampering checks. |
+| [qualified_claims_stage5.md](testing/qualified_claims_stage5.md) | Candidate rationale/exclusions, verification and separate operational approvals. |
+
+The runner reuses the qualified single-model benchmark; it does not open graph
+databases or change production model routing. Source-only prompts share the same
+contract while each installed artifact retains its pinned native template.
+Triplex and legacy NuExtract are excluded from this comparison, with no lossy
+converters or extra native/transfer arms.
+
+The default four-model/four-block study has 288 development and 192 held-out
+passage executions, all on the reviewed worker. Native/cache/token/timing evidence
+is retained; load/warmup is separated from scored cases. Structural preservation
+precedes latency and reported allocation. Reported allocation is not worker peak
+RSS, and results require semantic/RAM review before promotion. No downloads,
+model experiments, production selection, backend comparison or batching occurred.

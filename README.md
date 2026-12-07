@@ -10,12 +10,12 @@ Extraction-focused development proceeds on `development/extraction-v2`; the
 completed capstone is preserved at tag `capstone-complete`. See the
 [development sequence](docs/development/extraction-v2.md) and
 [new benchmark workspace](benchmarks/extraction/README.md). The qualified extraction
-contract and reconciled 30-passage annotations and Stage 3 ingestion are accepted. Stage 4 adds opt-in
-complete-claim retrieval, declared dependency bundles, soft pruning and guarded
-historical recovery; see the [Stage 4 protocol](docs/testing/qualified_claims_stage4.md).
-It preserves conditions, citations and explicit uncertainty under token budgets.
-Default capstone behavior and published evidence remain intact. No measured
-qualified baseline has run; model execution still requires separate approval.
+contract, reconciled annotations, ingestion and qualified memory are accepted.
+Stage 5 adds [gated model comparisons](docs/testing/qualified_claims_stage5.md)
+that rank fact preservation before speed and memory. The initial pool uses small
+instruction models; Triplex and legacy NuExtract are excluded from this round.
+Default capstone behavior and published evidence remain intact. No qualified
+model experiment has run; downloads and execution require separate approval.
 
 ## The experiment and the framework
 

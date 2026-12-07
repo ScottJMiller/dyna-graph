@@ -369,8 +369,12 @@ Implementation status and separately approved steps:
    affects whole units and preserves archives. Controller retries reuse the exact
    archived context and refuse changed evidence/lifecycle/dependencies. The
    Stage 4 protocol documents comparability, authority and measured-token limits.
-4. Only then compare models/backends/batching using the frozen contract. Any old
-   extractor measurement remains a separately labeled legacy diagnostic run.
+4. Stage 5 now implements gated comparisons using the frozen qualified contract,
+   reviewed native model/template pins and separate development/held-out bundles.
+   The pool is small instruction models; Triplex and legacy NuExtract are excluded
+   from this round. No measured run or final model selection has occurred. Use the
+   [Stage 5 protocol](../testing/qualified_claims_stage5.md). Backend/batching work
+   remains later stages; old extractor measurements remain separate diagnostics.
 
 The old benchmark's strict label accuracy does not measure full qualified meaning.
 New automated checks must score relation/value, modality, scope, logical grouping,

@@ -14,8 +14,10 @@ pins the reviewed bytes. Stage 3 now adds opt-in source archives, admission,
 qualified storage and atomic controller integration, accepted on 2026-12-07.
 Stage 4 now adds complete qualified retrieval, explicit dependency bundles,
 soft pruning and guarded recovery; use the
-[Stage 4 protocol](../testing/qualified_claims_stage4.md). No measured qualified
-run has occurred. Model/backend/batching comparisons remain later stages.
+[Stage 4 protocol](../testing/qualified_claims_stage4.md). Stage 4 was accepted
+on 2026-12-07. Stage 5 now adds a separate gated model-comparison implementation;
+use its [protocol](../testing/qualified_claims_stage5.md). No measured qualified
+run has occurred. Backend/batching comparisons remain Stages 6–7.
 
 ## Governing priorities
 
@@ -102,17 +104,19 @@ ordinary tests must not launch inference or model downloads.
 | 2 | Preserve the existing SPO benchmark: 240 controlled cases and 30 document-derived passages, scored separately. Review the qualified-claim contract; then separately implement its validator, versioned full annotations and scoring before new-format measurements. | Reviewed representation and labels, reproducible splits and metrics; offline contract/runner checks before separately approved inference. Legacy SPO runs remain diagnostic and separate. |
 | 3 | Add qualified-claim ingestion, evidence links, governed storage and admission. Apply contextual placeholder rejection and explicit source authority; preserve raw sources, extraction/admission events and distinct scopes. | Known contamination causes no destructive writes; multiple evidence supports and scoped claims survive retries/restarts; all decisions remain auditable. |
 | 4 | Add provenance-aware historical recovery and complete-claim retrieval/pruning. Distinguish invalidation, scoped supersession and soft-pruning; preserve all indispensable qualifications and evidence under token budgets. | Retrieval never silently detaches required conditions; dependent bundles are complete or explicitly partial; recovery does not resurrect obsolete or unsupported claims. |
-| 5 | Compare extraction models using native prompt formats and a shared output representation. Include the current Llama 3.2 3B control, Triplex, NuExtract and one small speed-focused candidate. | Select using held-out fact preservation, precision/recall, retries, latency and memory—not formatting success alone. |
+| 5 | Compare small instruction models using their pinned native Ollama templates and the same qualified contract. Current pool: Llama 3.2 3B/1B and Qwen 3.5 0.8B/2B. Triplex and legacy NuExtract were dropped from this round by the user's suitability instruction. | Frozen development before held-out evaluation; preservation/precision/recall before retries, latency and memory. Semantic and worker-memory review precede promotion. |
 | 6 | Add a small inference-backend interface and compare Ollama with llama.cpp using closely matched models, templates, quantization and resource settings. | Repeatable measured benefit without unacceptable quality loss; cold/warm and cache effects separated. |
 | 7 | Evaluate server batching separately from application-level message batching. Preserve source identity, ordering and flush-before-dependent-read behavior. | Throughput improves within declared quality, fact-freshness and memory limits. |
 | 8 | Run fresh integrated workloads and targeted ablations for the selected policies/model/runtime/batching configuration. | Trace required facts through the complete workflow; report failures and costs with outcomes, without pooling old and new studies. |
 
-The Triplex/NuExtract labels here identify planned model families, not installed
-or selected artifacts. Exact versions, quantizations, prompt templates and
-compatibility must be pinned during model preflight. Older NuExtract variants
-are not assumed to be current or automatically superior. Stage 1 installs or
-benchmarks no models. Stage 2 implementation verification likewise uses only
-synthetic HTTP; real baseline execution remains a separate approval.
+The initial Triplex/NuExtract shortlist was revised on 2026-12-07 after the user
+allowed unsuitable candidates to be dropped. Flat native triples and the legacy
+extractive template are not silently promoted to qualified claims. Newer NuExtract
+variants remain unassessed; no measured claim about their quality is made.
+The current candidates, exact local tags/quantizations, gates and exclusions are
+in the Stage 5 protocol. Preflight must pin actual installed digests, effective
+native templates, byte-BPE metadata, worker endpoint and runtime. All verification
+so far uses synthetic HTTP; downloads and real execution need separate approval.
 
 ## What “facts survive” will mean
 
@@ -140,6 +144,10 @@ execution needs a separate decision and fresh output directory. Phase 2 was
 accepted on 2026-12-07, authorizing Stage 3 implementation with offline fixtures.
 This does not authorize a model run or validate measured extraction quality.
 Stage 3 was accepted on 2026-12-07; its [approval record](qualified-stage3-approval.json)
-pins the implementation reference. Stage 4 now awaits verification/approval before
-Stage 5. It covers complete-claim retrieval/pruning together with provenance-aware
-recovery. Model execution still requires its own explicit decision.
+pins the implementation reference. Stage 4 was subsequently accepted; its
+[approval record](qualified-stage4-approval.json) authorizes Stage 5 implementation.
+The Stage 5 tools now await offline verification/approval. That approval does not
+authorize model downloads or execution and does not skip the comparison stage.
+Separately approve preparation/development runs, then freeze and approve held-out
+execution. Stage 6 waits for reviewed model-comparison results, including semantic
+and worker-memory evidence. No measured qualified run or model selection exists.

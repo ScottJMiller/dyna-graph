@@ -1,5 +1,11 @@
 # Qualified claims — Stage 4 verification
 
+**Accepted, 2026-12-07.** This is the Stage 4 verification record; its counts and
+Stage 5 boundary describe that implementation. See its
+[approval reference](../development/qualified-stage4-approval.json) and the current
+[Stage 5 protocol](qualified_claims_stage5.md). Model execution remains separately
+gated after implementation review.
+
 Stage 3 was accepted on 2026-12-07; the [approval reference](../development/qualified-stage3-approval.json)
 pins its source revision and files. Stage 4 implements complete qualified context,
 declared dependency bundles, explicit invalidation/supersession, soft pruning and

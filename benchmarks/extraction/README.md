@@ -14,8 +14,8 @@ predicates as a future graph vocabulary, review the
 [qualified-claim proposal](../../docs/development/qualified-claims.md) and
 [six worked examples](documents/qualified-claims-review.md). The separate
 [qualified extraction implementation](qualified/README.md) now validates the
-new candidate format and evaluates it offline. Application admission, storage
-and complete-claim retrieval remain future work; the old runner stays unchanged.
+new candidate format and evaluates it offline. Opt-in qualified admission/storage and complete-claim retrieval are now implemented
+and accepted; the old SPO runner stays unchanged.
 Both existing corpora and their hashes remain unchanged.
 
 ## Review the draft labels first
@@ -100,3 +100,19 @@ select a saved corpus with its companion manifest.
 
 See the [development sequence](../../docs/development/extraction-v2.md) for later
 admission, recovery, model, backend and batching stages.
+
+## Stage 5 model comparisons
+
+The [comparison protocol](../../docs/testing/qualified_claims_stage5.md) adds a
+separate research entry point. Run this offline plan from the repository root:
+
+```bash
+python3 -m benchmarks.extraction.model_comparison
+```
+
+The current four-model instruction pool shares the accepted qualified contract.
+Triplex and legacy NuExtract are excluded from this round. Native templates and
+installed digests are pinned; quality gates precede timing/allocation ranking.
+Default plans make no requests or run directories. Downloads, metadata preflight,
+development execution and held-out execution are explicit separate operations;
+no measured run or model selection has occurred.

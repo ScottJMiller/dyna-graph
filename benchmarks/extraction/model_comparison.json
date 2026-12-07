@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "protocol": "qualified-model-comparison-v1",
+  "candidates": [
+    {
+      "id": "llama32-3b-control",
+      "model": "llama3.2:3b",
+      "quantization": "Q4_K_M",
+      "thinking": false
+    },
+    {
+      "id": "llama32-1b",
+      "model": "llama3.2:1b-instruct-q4_K_M",
+      "quantization": "Q4_K_M",
+      "thinking": false
+    },
+    {
+      "id": "qwen35-08b",
+      "model": "qwen3.5:0.8b-q8_0",
+      "quantization": "Q8_0",
+      "thinking": true
+    },
+    {
+      "id": "qwen35-2b",
+      "model": "qwen3.5:2b-q8_0",
+      "quantization": "Q8_0",
+      "thinking": true
+    }
+  ],
+  "seeds": [
+    11,
+    23,
+    37,
+    53
+  ],
+  "threads": 4,
+  "allocation_limit_bytes": 6442450944,
+  "gates": {
+    "precision": 0.95,
+    "recall": 0.95,
+    "exact_case_accuracy": 0.9,
+    "require_exact_rule_cases": true
+  }
+}

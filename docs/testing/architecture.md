@@ -29,15 +29,15 @@ Stop the server with Ctrl+C when finished.
 | Click an incoming/outgoing connection | The connected component is revealed and inspected. |
 | Click a phase button | That subsystem is highlighted and fitted. |
 | Inspect the toolbar, cards and inventory | No implementation-status selector, planned legend or repeated implementation badges remain. |
-| Enable Supporting files | The map shows all 108 components, including tests, package markers, setup, and documentation. |
+| Enable Supporting files | The map shows all 113 components, including tests, package markers, setup, and documentation. |
 | Choose Remember a fact / Recall context / The A/B experiment | The relevant connection path is highlighted and its explanation changes. |
 | Click Export SVG | A standalone `dynagraph-architecture.svg` is downloaded. Open it as a vector image. |
 | Click Reset | Restore the whole-system core map and clear filters/selection. |
 | Use a narrow/mobile viewport | Controls wrap; the inspector moves below the map without horizontal page overflow. |
 | Navigate cards with keyboard and press Enter | Component details open without requiring a pointer. |
 
-The initial diagram includes the 32 core components. Supporting files add 76
-nodes, for **108 components and 202 connections** in the complete atlas. Observation/support relationships are dotted; other connections are solid.
+The initial diagram includes the 32 core components. Supporting files add 81
+nodes, for **113 components and 211 connections** in the complete atlas. Observation/support relationships are dotted; other connections are solid.
 Components have wider horizontal and vertical gutters. Every connector receives
 its own perimeter attachments. The router reserves tracks before drawing them:
 no two lines share a collinear section, and all paths avoid card interiors.
@@ -64,7 +64,7 @@ ports on the actual rectangle perimeter, orthogonal nonzero segments, avoidance
 of every card interior, no shared collinear tracks, separated parallel lines,
 detours around an obstacle, and deterministic multiple/reverse connections.
 
-The tests include all 202 connectors, even those hidden by filters. Zoom, theme,
+The tests include all 211 connectors, even those hidden by filters. Zoom, theme,
 phase, and workflow changes keep the same routes. This avoids new line collisions
 when supporting files are revealed. Ordinary perpendicular crossings are allowed;
 these are different from two lines occupying the same section.
@@ -126,3 +126,8 @@ claim_store.py, claims.sql and claim_workflow.py. Inspect source authority,
 quarantined agent messages and atomic checkpoint/draft reuse. Stage 4 now adds claim_memory.py, claim_context.py and claim_memory.sql.
 Inspect whole-claim budgets, guarded recovery and exact draft input reuse. Legacy
 telemetry still counts SPO only; qualified_memory carries separate status counts.
+
+Stage 5 adds research-only model_comparison.py, comparison_client.py, the public
+specification and their tests/protocol. Inspect native artifact/template pins,
+source-only requests, explicit download/execution gates and the absence of an
+automatic model selection. Runtime extraction/memory modules remain unchanged.

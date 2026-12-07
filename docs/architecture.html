@@ -2119,9 +2119,156 @@ svg #arrow-active path { fill: var(--edge-active); }
       "support": true,
       "x": 1500,
       "y": 5056
+    },
+    {
+      "id": "model-comparison",
+      "label": "model_comparison.py",
+      "path": "benchmarks/extraction/model_comparison.py",
+      "phase": 8,
+      "summary": "Gated quality-first model comparison",
+      "description": "Reuse qualified extraction/replay across frozen instruction-model configurations, repeated blocks and separate development/held-out runs.",
+      "interfaces": [
+        "plan / inspect / run / analyze",
+        "quality gates / rotated schedule / reviewed locks"
+      ],
+      "inputs": "Accepted corpus, candidate specification and separately approved local model pins.",
+      "outputs": "Auditable comparative scores/costs and a held-out candidate for review.",
+      "notes": "Default is offline plan. No downloads or automatic production selection. Semantic/worker-RAM review remains required; Stages 6–7 are separate.",
+      "kind": "source",
+      "support": true,
+      "x": 1980,
+      "y": 5056
+    },
+    {
+      "id": "comparison-client",
+      "label": "comparison_client.py",
+      "path": "benchmarks/extraction/comparison_client.py",
+      "phase": 8,
+      "summary": "Benchmark-only native Ollama auditing",
+      "description": "Pin installed artifacts/effective templates; control seeds, CPU and thinking while recording native requests, replies and residency.",
+      "interfaces": [
+        "ComparisonClient.describe / load / unload",
+        "native attempt audit / allocation checks"
+      ],
+      "inputs": "Private-LAN worker, exact candidate, seed and reviewed runtime metadata.",
+      "outputs": "Native audit evidence including failures, cache counters and reported allocation.",
+      "notes": "No cloud artifacts/fallback/pulls. Existing workloads are not evicted. Loaded allocation is not OS RSS or peak-RAM certification.",
+      "kind": "source",
+      "support": true,
+      "x": 2460,
+      "y": 5056
+    },
+    {
+      "id": "comparison-spec",
+      "label": "model_comparison.json",
+      "path": "benchmarks/extraction/model_comparison.json",
+      "phase": 8,
+      "summary": "Public candidate pool and frozen gates",
+      "description": "Define Llama 3.2 3B/1B and Qwen 3.5 0.8B/2B candidates, four repeated blocks, CPU threads and preservation thresholds.",
+      "interfaces": [
+        "Specification / Gates / Candidate"
+      ],
+      "inputs": "Reviewed comparison design.",
+      "outputs": "Fixed local tag/quantization requests and quality-first gates.",
+      "notes": "Triplex and legacy NuExtract are excluded from this round. Tags are not immutable pins; preflight must bind installed digests/native templates.",
+      "kind": "support",
+      "support": true,
+      "x": 60,
+      "y": 5280
+    },
+    {
+      "id": "comparison-tests",
+      "label": "test_model_comparison.py",
+      "path": "tests/test_model_comparison.py",
+      "phase": 8,
+      "summary": "Offline comparison and audit checks",
+      "description": "Verify mock development/held-out matrices, source-only prompts, locks, mode/resource controls, retries, cleanup and tamper-resistant replay.",
+      "interfaces": [
+        "41 synthetic regression checks"
+      ],
+      "inputs": "Mock worker and temporary evidence bundles.",
+      "outputs": "Assertions about research tooling; no measured model quality or winner.",
+      "notes": "Real HTTP is forbidden. Synthetic outputs cannot become measured evidence or nominate production models.",
+      "kind": "test",
+      "support": true,
+      "x": 540,
+      "y": 5280
+    },
+    {
+      "id": "comparison-protocol",
+      "label": "qualified_claims_stage5.md",
+      "path": "docs/testing/qualified_claims_stage5.md",
+      "phase": 8,
+      "summary": "Model comparison review and execution gates",
+      "description": "Explain exclusions, provisional candidates, quality/cost metrics, offline verification and separately approved operational steps.",
+      "interfaces": [
+        "offline verification / metadata inspection",
+        "development freeze / held-out review"
+      ],
+      "inputs": "Accepted Stage 4 and the user instruction to drop unsuitable models.",
+      "outputs": "Concrete review commands, expected outputs and commit message.",
+      "notes": "No model run or download has occurred. Implementation approval does not skip measurement or advance to backend comparisons.",
+      "kind": "support",
+      "support": true,
+      "x": 1020,
+      "y": 5280
     }
   ],
   "edges": [
+    {
+      "source": "model-comparison",
+      "target": "qualified-runner",
+      "label": "Reuse frozen extraction, scoring and replay",
+      "kind": "call"
+    },
+    {
+      "source": "model-comparison",
+      "target": "comparison-client",
+      "label": "Audit exact local model configurations",
+      "kind": "call"
+    },
+    {
+      "source": "model-comparison",
+      "target": "comparison-spec",
+      "label": "Freeze pool, seeds and quality gates",
+      "kind": "data"
+    },
+    {
+      "source": "comparison-client",
+      "target": "client",
+      "label": "Borrow existing bounded HTTP client",
+      "kind": "call"
+    },
+    {
+      "source": "model-comparison",
+      "target": "qualified-labels",
+      "label": "Use accepted labels without prompt leakage",
+      "kind": "data"
+    },
+    {
+      "source": "model-comparison",
+      "target": "qualified-extractor",
+      "label": "Share public instructions and warmup contract",
+      "kind": "call"
+    },
+    {
+      "source": "comparison-tests",
+      "target": "model-comparison",
+      "label": "Verify synthetic matrices and freezes",
+      "kind": "test"
+    },
+    {
+      "source": "comparison-tests",
+      "target": "comparison-client",
+      "label": "Verify native controls and failure cleanup",
+      "kind": "test"
+    },
+    {
+      "source": "comparison-protocol",
+      "target": "model-comparison",
+      "label": "Document explicit execution/selection gates",
+      "kind": "support"
+    },
     {
       "source": "claim-context",
       "target": "claim-memory",

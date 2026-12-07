@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "date": "2026-12-07",
+  "decision": "Accepted",
+  "user_statement": "Approved",
+  "stage": 4,
+  "source_revision": "7b68b47822d864c595f4d2d8c387d1a90410c944",
+  "authorizes_stage5_implementation": true,
+  "authorizes_model_execution": false,
+  "scope": "Qualified context, dependency bundles, lifecycle, guarded recovery and atomic controller input reuse",
+  "source_sha256": {
+    "src/governance/claim_memory.py": "058e672a1b036ca0427d5206fcd7629ec1205a48cd5b6ba7a1e44c353ee9ed2f",
+    "src/retrieval/claim_context.py": "85253c8ad13f223f6c25b204d6e571813c6a18f3b21ad3fb463138c23222323b",
+    "src/storage/claim_memory.sql": "9fe3df89b471f544c762b9403ee1b77cd2654eee2fd0ae805e8ebe4176fcbb30",
+    "src/orchestration/state_machine.py": "a381ee7edaa8f72d6a59208f43c6749824d1fe45a67091d538c47db630990504",
+    "docs/testing/qualified_claims_stage4.md": "117563160ed210b42b4398bec30a3f70b68c12fd49c160b1d1aebb53f9a6fffa"
+  }
+}

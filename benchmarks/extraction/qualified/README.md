@@ -186,3 +186,12 @@ APIs; see its [verification protocol](../../../docs/testing/qualified_claims_sta
 This benchmark remains extraction-only. No labels, source snapshots or published
 results were changed, and no model run is authorized by these implementation
 approvals. Source-backed assertions are not automatically established truth.
+
+## Multi-model comparison
+
+Stage 4 was accepted on 2026-12-07. The new
+[Stage 5 comparison](../../../docs/testing/qualified_claims_stage5.md) reuses this
+runner's unchanged source-only prompts, structural scoring and raw-response
+replay for small instruction models. Native template/digest auditing, repeated
+blocks and held-out freeze sit in separate benchmark modules. Model preparation
+and execution remain separately gated. No annotations or measured results changed.
