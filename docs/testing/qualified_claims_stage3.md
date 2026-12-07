@@ -1,5 +1,11 @@
 # Qualified claims — Stage 3 verification
 
+**Accepted, 2026-12-07.** This is the Stage 3 verification record; its counts and
+Stage 4 boundary describe that implementation. See the
+[approval reference](../development/qualified-stage3-approval.json) and current
+[Stage 4 protocol](qualified_claims_stage4.md). The ingestion-only API remains
+available alongside the new explicit qualified-memory option.
+
 Stage 3 adds source-first ingestion, evidence links, conservative admission,
 qualified storage and opt-in controller integration. Phase 2 and all reconciled
 v2 annotations were accepted on 2026-12-07; the [approval receipt](../../benchmarks/extraction/qualified/reviews/approval-2026-12-07.json)

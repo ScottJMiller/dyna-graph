@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "date": "2026-12-07",
+  "decision": "Accepted",
+  "user_statement": "Approved",
+  "stage": 3,
+  "source_revision": "fc6bdc13e525d760deebf8229e290c04efade706",
+  "scope": "Qualified source archives, conservative admission, storage and atomic controller integration",
+  "authorizes_stage4_implementation": true,
+  "authorizes_model_execution": false,
+  "source_sha256": {
+    "src/storage/claim_store.py": "f4f884a16bbc39a4c52c54e514ac3146e318943e83447f123b0acbf5fc0eb9bf",
+    "src/storage/claims.sql": "b13d3efae7f8c2269e8fafed9797a689f9b64c5004eb15acf2df7b8048d1c9ce",
+    "src/extraction/claim_ingestion.py": "4e9707b1d9b566915f1525e9ce0cd1990d55c80c05f381627ccf943425c89c1c",
+    "src/orchestration/claim_workflow.py": "94498a0e1d39a4f416c35406ef496b823ca3f7546af7527f8de1119eb5839475",
+    "src/orchestration/state_machine.py": "a98394b627684a9354a7f5f619b783686a99fed43fa8a5e4950cdc0992506520",
+    "docs/testing/qualified_claims_stage3.md": "f22c10c261d5e94d0300c4e4786f2af6ad95ddd296304ee7e61730ff19f07af7"
+  }
+}

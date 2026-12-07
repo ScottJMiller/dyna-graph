@@ -3,8 +3,8 @@
 **Historical Stage 2 protocol.** Phase 2 and the reconciled labels were approved
 on 2026-12-07; see the [approval record](../../benchmarks/extraction/qualified/reviews/approval-2026-12-07.json).
 The pending-review language and suite counts below describe that implementation
-at reconciliation time. Current ingestion/storage verification and suite counts
-are in the [Stage 3 protocol](qualified_claims_stage3.md). No real model execution
+at reconciliation time. Current qualified memory/recovery verification and suite counts
+are in the [Stage 4 protocol](qualified_claims_stage4.md). No real model execution
 is authorized by this review approval.
 
 The worked examples, contract and staged design review are accepted. The

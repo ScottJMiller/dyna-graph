@@ -458,8 +458,8 @@ budget; existing `generate_json` behavior is unchanged. Model/node independence
 in the extractor callback does not imply implemented node discovery or scheduling.
 No measured qualified run has occurred. The user accepted Phase 2 and all
 reconciled annotations on 2026-12-07. Stage 3 now adds the opt-in path below.
-Qualified retrieval, pruning and historical recovery remain Stage 4. A general
-applicability reasoner is not implemented.
+Stage 4 now adds the opt-in qualified memory path below. A general applicability
+reasoner is not implemented.
 
 ## Qualified-claim Stage 3 extension
 
@@ -478,9 +478,37 @@ the ownership-checked checkpoint commit together. Qualified role messages remain
 unverified agent assertions and are quarantined. Document assertions require
 explicit reviewed source metadata; model-written citations cannot confer it.
 
-This path supplies empty context with an explicit qualified-recall-unavailable
-marker until Stage 4. It does not flatten qualified claims to SPO or run legacy
+The ingestion-only option retains empty context with an explicit
+qualified-recall-unavailable marker. Stage 4 enables complete context separately. It does not flatten qualified claims to SPO or run legacy
 pruning. Default CLI/capstone behavior remains unchanged, and legacy telemetry
 still measures SPO counts. See the [Stage 3 protocol](testing/qualified_claims_stage3.md)
 for exact ownership, authority, normalization, reference resolution and recovery
 limits. Audit lookup is not complete semantic memory retrieval.
+
+## Qualified-claim Stage 4 extension
+
+| File | Responsibility |
+| --- | --- |
+| [claim_memory.py](../src/governance/claim_memory.py) | Whole-claim lifecycle, explicit replacement/invalidation, dependency bundles and provenance-checked recovery. |
+| [claim_context.py](../src/retrieval/claim_context.py) | Qualified/source FTS, full evidence/reference units, bounded packing and exact archived-context validation. |
+| [claim_memory.sql](../src/storage/claim_memory.sql) | Opt-in lifecycle, usage, bundle, lineage, cursor, audit and FTS namespace, version 1. |
+| [test_claim_memory.py](../tests/test_claim_memory.py) | 83 offline corpus/retrieval/budget/history/restart regressions. |
+| [verify_claim_memory.py](testing/verify_claim_memory.py) | Disposable synthetic verification with readable outputs. |
+
+StateMachine additionally accepts qualified_memory sharing the same Database.
+Usage, admission, whole-unit pruning and checkpoint writes share one transaction.
+Archived drafts include the exact delivered context; retries do not silently
+substitute new memory. A changed support, lifecycle, reference, dependency or
+conflict fails explicit review before checkpoint advancement.
+
+Claims retain their entire qualifications and exact source evidence. Caller-declared
+bundles return whole or as explicit incomplete/partial results. Owned reference
+passages remain at their original conditions. Lifecycle separates retention pruning,
+reviewed invalidation and explicit comparable supersession. Recovery cannot revive
+invalid/unsupported assertions or skip a still-valid later replacement.
+
+Lexical matching is not semantic applicability reasoning; byte-bound context is
+not a measured token improvement. Agent outputs remain unverified assertions.
+Pins/current usage can exceed an optional capacity target, and source archives
+remain distinct from active-memory retention. See the
+[Stage 4 protocol](testing/qualified_claims_stage4.md). No model measurement ran.

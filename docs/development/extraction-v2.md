@@ -11,9 +11,11 @@ baseline/replay tooling. All 30 document passages now have reconciled v2 annotat
 nine original Accept decisions are preserved. The user accepted Phase 2 and all
 reconciled annotations on 2026-12-07; the [approval record](../../benchmarks/extraction/qualified/reviews/approval-2026-12-07.json)
 pins the reviewed bytes. Stage 3 now adds opt-in source archives, admission,
-qualified storage and atomic controller integration; use the
-[Stage 3 protocol](../testing/qualified_claims_stage3.md). No measured qualified
-run has occurred. Complete retrieval, pruning and historical recovery remain Stage 4.
+qualified storage and atomic controller integration, accepted on 2026-12-07.
+Stage 4 now adds complete qualified retrieval, explicit dependency bundles,
+soft pruning and guarded recovery; use the
+[Stage 4 protocol](../testing/qualified_claims_stage4.md). No measured qualified
+run has occurred. Model/backend/batching comparisons remain later stages.
 
 ## Governing priorities
 
@@ -137,5 +139,7 @@ Keep held-out predictions unseen while revising labels or prompts. Model-driven
 execution needs a separate decision and fresh output directory. Phase 2 was
 accepted on 2026-12-07, authorizing Stage 3 implementation with offline fixtures.
 This does not authorize a model run or validate measured extraction quality.
-Review Stage 3 before Stage 4 implementation; the expanded Stage 4 scope remains
-complete-claim retrieval/pruning together with provenance-aware recovery.
+Stage 3 was accepted on 2026-12-07; its [approval record](qualified-stage3-approval.json)
+pins the implementation reference. Stage 4 now awaits verification/approval before
+Stage 5. It covers complete-claim retrieval/pruning together with provenance-aware
+recovery. Model execution still requires its own explicit decision.

@@ -156,7 +156,7 @@ class StateMachine:
                  accept_fact: Callable[[SemanticTriple, AgentMessage], bool] | None = None,
                  clock: Callable[[], float] = time.time, profiler: TelemetryProfiler | None = None,
                  observation_clock: Callable[[], float] | None = None,
-                 record_reply_errors: bool = False, qualified_ingestor=None):
+                 record_reply_errors: bool = False, qualified_ingestor=None, qualified_memory=None):
         """Borrow the caller's client and graph; validate roles and freeze compatibility metadata."""
         self.client, self.graph, self.settings = client, graph, client.settings
         self.agents = tuple(default_agents(client) if agents is None else agents)
@@ -168,6 +168,8 @@ class StateMachine:
             raise ValueError("all roles must share the caller-owned client")
         if (accept_fact is not None and (not callable(accept_fact) or inspect.iscoroutinefunction(accept_fact))) or not callable(clock):
             raise ValueError("accept_fact and clock must be callable")
+        if qualified_memory is not None and qualified_ingestor is None:
+            raise ValueError("qualified_memory requires qualified_ingestor")
         self.qualified = None
         if qualified_ingestor is not None:
             from src.orchestration.claim_workflow import QualifiedTurns
@@ -177,7 +179,9 @@ class StateMachine:
                 raise ValueError("qualified ingestion cannot use the legacy extractor/accept_fact callback")
             if any(a.tools for a in self.agents):
                 raise ValueError("qualified draft recovery currently requires tool-free roles")
-            self.qualified = QualifiedTurns(qualified_ingestor)
+            if qualified_memory is not None and qualified_memory.database is not graph.database:
+                raise ValueError("qualified memory must share the same Database")
+            self.qualified = QualifiedTurns(qualified_ingestor, qualified_memory)
         self.extractor = Extractor(client) if extractor is None else extractor
         if self.extractor.client is not client:
             raise ValueError("extractor must share the caller-owned client")
@@ -218,6 +222,9 @@ class StateMachine:
         if self.qualified is not None:
             configuration["qualified_ingestion"] = qualified_ingestor.configuration_hash
             configuration["qualified_recall"] = "unavailable_until_stage4"
+            if qualified_memory is not None:
+                configuration["qualified_memory"] = qualified_memory.configuration_hash
+                configuration["qualified_recall"] = "complete_claims_v1"
         self.config_hash = hashlib.sha256(encode(configuration).encode()).hexdigest()
 
     async def get_checkpoint(self, run_id: str) -> RunCheckpoint:
@@ -313,7 +320,8 @@ class StateMachine:
                 if result is None:
                     result = await self._execute_agent(agent, checkpoint, context, step)
                     if self.qualified is not None:
-                        await self.qualified.save(checkpoint, result)
+                        await self.qualified.save(checkpoint, result,
+                            context=context if self.qualified.memory is not None else None)
                 self.stage = Stage.EXTRACT
                 if self.qualified is not None and result.reply_error is None:
                     extracted = await self.qualified.extract(checkpoint, result)
@@ -368,6 +376,13 @@ class StateMachine:
             self.settings.context_token_budget,
             agent.context_capacity(checkpoint.task, checkpoint.subgoal),
         )
+        if self.qualified is not None and self.qualified.memory is not None:
+            from src.retrieval.claim_context import ClaimContextAssembler
+            assembler = ClaimContextAssembler(self.qualified.memory, token_budget=capacity)
+            context = await self.qualified.load_context(checkpoint)
+            if context is None:
+                context = await assembler.assemble_async(checkpoint.subgoal)
+            return assembler, context
         assembler = ContextAssembler(
             self.graph, token_budget=capacity,
             seed_limit=self.settings.retrieval_seed_limit,
@@ -446,6 +461,9 @@ class StateMachine:
             latest_access, latest_commit = connection.execute(
                 "SELECT COALESCE((SELECT max(last_access_turn) FROM entity_memory),0),"
                 "COALESCE((SELECT max(governance_turn) FROM workflow_turns),0)").fetchone()
+            memory = None if self.qualified is None else self.qualified.memory
+            if memory is not None:
+                latest_access = max(latest_access, connection.execute('SELECT turn FROM q_memory_meta').fetchone()[0])
             turn = max(latest_access, latest_commit) + 1 if governance_turn is None else governance_turn
             if turn < latest_access or turn <= latest_commit:
                 raise ValueError("governance_turn must follow committed turns and not precede accesses")
@@ -465,6 +483,9 @@ class StateMachine:
             if self.qualified is not None and result.reply_error is None:
                 qualified_admission = self.qualified.commit(checkpoint)
             pruning = self.pruner.run_once(current_turn=turn, now=now) if self.qualified is None and self.settings.orchestration_prune_between_turns else None
+            qualified_pruning = None
+            if memory is not None and self.settings.orchestration_prune_between_turns:
+                qualified_pruning = memory.prune(f"workflow:{run_id}:{step}:prune", current_turn=turn)
             verified = checkpoint.stop_on_verified and result.complete
             done = step == checkpoint.max_turns or verified
             payload = {"governance_time": now, "task": checkpoint.task, "subgoal": checkpoint.subgoal,
@@ -479,6 +500,12 @@ class StateMachine:
             if self.qualified is not None:
                 payload["qualified_admission"] = qualified_admission
                 payload["memory_protocol"] = "qualified-ingestion-v1"
+                if memory is not None:
+                    payload["memory_protocol"] = "qualified-memory-v1"
+                    counts = {row[0]: row[1] for row in connection.execute('SELECT status,count(*) FROM q_memory GROUP BY status')}
+                    payload["qualified_memory"] = dict(counts=counts, pruning=qualified_pruning,
+                        included_claims=len(context.claim_ids), omitted_claims=context.omitted_facts,
+                        partial_bundles=list(context.partial_bundles))
             if self.record_reply_errors:
                 payload["reply_failure"] = reply_failure_evidence(result)
             if self.record_reply_errors or getattr(self.extractor, "record_errors", False):

@@ -177,3 +177,12 @@ cancelled runs remain partial and cannot be analyzed as successful experiments.
 Missing token counters propagate null totals and expose coverage. Latency includes
 validation/correction; first-request residency is unknown and no warmup is assumed.
 RSS samples cover coordinator Python only, not peak or worker/model memory.
+
+## Qualified memory integration
+
+Stage 3 ingestion was accepted on 2026-12-07. Stage 4 now supplies complete-claim
+context, declared dependencies and guarded pruning/recovery as opt-in library
+APIs; see its [verification protocol](../../../docs/testing/qualified_claims_stage4.md).
+This benchmark remains extraction-only. No labels, source snapshots or published
+results were changed, and no model run is authorized by these implementation
+approvals. Source-backed assertions are not automatically established truth.

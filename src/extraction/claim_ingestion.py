@@ -351,7 +351,7 @@ class ClaimIngestor:
                         if self._has_unbound_reference(record['candidate']):
                             logical['unresolved_reference_source'] = source.source_id
                         claim_id = digest(logical)
-                        connection.execute('INSERT OR IGNORE INTO q_claims VALUES(?,?,1)', (claim_id, encode(logical)))
+                        self.store.record_claim(connection, claim_id, logical)
                         self._flag_conflicts(connection, claim_id, logical)
                         for evidence in record['evidence']:
                             absolute_start, absolute_end = start + evidence['start'], start + evidence['end']
@@ -368,6 +368,8 @@ class ClaimIngestor:
                 connection.execute('INSERT INTO q_decisions VALUES(?,?,?,?,?,?)',
                     (event_id, index, None if candidate is None else encode(candidate), status, reason, claim_id))
             connection.execute("UPDATE q_events SET state='COMMITTED' WHERE id=?", (event_id,))
+            for claim_id in {item[3] for item in decisions if item[3] is not None}:
+                self.store.index_claim(connection, claim_id)
             self._transition(connection, event_id, 'COMMITTED', 'admission and evidence links committed')
             return self.store.audit(event_id)['decisions']
 

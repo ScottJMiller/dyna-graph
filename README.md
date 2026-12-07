@@ -10,11 +10,11 @@ Extraction-focused development proceeds on `development/extraction-v2`; the
 completed capstone is preserved at tag `capstone-complete`. See the
 [development sequence](docs/development/extraction-v2.md) and
 [new benchmark workspace](benchmarks/extraction/README.md). The qualified extraction
-contract and reconciled 30-passage annotations are accepted. Stage 3 adds opt-in
-source archives, qualified-claim admission/storage and atomic controller writes;
-see the [Stage 3 protocol](docs/testing/qualified_claims_stage3.md). It requires a
-fresh workspace. Default capstone behavior and published evidence remain intact.
-Qualified recall, pruning and historical recovery await Stage 4. No measured
+contract and reconciled 30-passage annotations and Stage 3 ingestion are accepted. Stage 4 adds opt-in
+complete-claim retrieval, declared dependency bundles, soft pruning and guarded
+historical recovery; see the [Stage 4 protocol](docs/testing/qualified_claims_stage4.md).
+It preserves conditions, citations and explicit uncertainty under token budgets.
+Default capstone behavior and published evidence remain intact. No measured
 qualified baseline has run; model execution still requires separate approval.
 
 ## The experiment and the framework

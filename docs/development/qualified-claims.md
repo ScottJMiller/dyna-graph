@@ -5,9 +5,11 @@
 The [qualified track](../../benchmarks/extraction/qualified/README.md) implements
 bounded candidates, validation, extraction and structural evaluation. New full
 annotations were accepted on 2026-12-07. Opt-in ingestion/admission/storage and
-controller integration are now implemented for Stage 3; use its
-[verification protocol](../testing/qualified_claims_stage3.md). Qualified retrieval,
-pruning and recovery remain Stage 4. No measured qualified run has occurred.
+controller integration were accepted for Stage 3. Stage 4 now adds opt-in
+complete-claim retrieval, dependency bundles, soft pruning and guarded recovery;
+use its [verification protocol](../testing/qualified_claims_stage4.md). No measured
+qualified run has occurred. Lexical matching and structural comparability do not
+establish semantic correctness or general applicability.
 
 The [worked examples](../../benchmarks/extraction/documents/qualified-claims-review.md)
 are accepted after the condition-bound reference correction. The contract and
@@ -52,9 +54,10 @@ The default application controller writes ordinary triples and retains turn logs
 with fact IDs. Stage 3 adds an explicit qualified_ingestor option: raw role drafts
 and extraction attempts survive restart, while admission and checkpoint writes
 share one transaction. That opt-in path archives agent messages as unverified
-assertions and supplies no recalled context until Stage 4. It cannot flatten
-qualified claims through the existing SPO assembler. The default CLI remains on
-the capstone path; the new path is a library API, not a completed memory workflow.
+assertions. Stage 4 adds a separate qualified_memory option for complete-claim
+context and governance. The ingestion-only option retains its previous behavior.
+Neither path flattens qualifications through the SPO assembler. The default CLI
+remains on the capstone path; qualified integration is an opt-in library API.
 
 ## Proposed minimum claim contract
 
@@ -359,9 +362,13 @@ Implementation status and separately approved steps:
    commit admission with the turn checkpoint. Historical databases are rejected
    by the qualified workspace opener before the application initializer runs.
    See the Stage 3 protocol for the trust boundary and limits.
-3. In Stage 4, implement provenance-aware recovery together with complete-claim
-   retrieval and atomic budget/pruning behavior. Do not postpone retrieval
-   correctness until model comparisons. Review this expanded scope before coding.
+3. Stage 4 implements lexical subject/property/qualifier/source matching,
+   whole-claim context with exact evidence and owner-attached references,
+   declared bundles, explicit replacement/invalidation and guarded recovery.
+   Budget pressure omits whole units; missing evidence is explicit. Pruning
+   affects whole units and preserves archives. Controller retries reuse the exact
+   archived context and refuse changed evidence/lifecycle/dependencies. The
+   Stage 4 protocol documents comparability, authority and measured-token limits.
 4. Only then compare models/backends/batching using the frozen contract. Any old
    extractor measurement remains a separately labeled legacy diagnostic run.
 

@@ -149,7 +149,7 @@ svg #arrow-active path { fill: var(--edge-active); }
       ],
       "inputs": "Task, agent roles, retrieved context, previous turn results.",
       "outputs": "Agent dispatches, accepted state updates, memory checkpoints, final answer.",
-      "notes": "Schema v3 checkpoints, ownership tokens, config fingerprints, monotonic governance turns, cancellation settlement, and explicit crash recovery. Default roles route node1/node2/node1; extraction uses node2. Optional explicit scenario turns and a separate observation clock support controlled aging without changing default automatic turns. Optional qualified_ingestor joins source-assertion admission to checkpoints, reuses archived drafts and disables SPO recall/pruning for that path; qualified recall waits for Stage 4.",
+      "notes": "Schema v3 checkpoints, ownership tokens, config fingerprints, monotonic governance turns, cancellation settlement, and explicit crash recovery. Default roles route node1/node2/node1; extraction uses node2. Optional explicit scenario turns and a separate observation clock support controlled aging without changing default automatic turns. Optional qualified_ingestor joins source-assertion admission to checkpoints, reuses archived drafts and disables SPO recall/pruning for that path; qualified_memory now enables whole-claim context, transactional usage and whole-unit pruning; ingestion-only mode retains its previous behavior.",
       "kind": "source",
       "label": "state_machine.py",
       "support": false,
@@ -1977,14 +1977,14 @@ svg #arrow-active path { fill: var(--edge-active); }
       "label": "claim_workflow.py",
       "path": "src/orchestration/claim_workflow.py",
       "phase": 6,
-      "summary": "Recover archived role drafts",
+      "summary": "Recover exact role drafts and inputs",
       "description": "Reuse exact saved role results and extraction events across failed checkpoint/restart.",
       "interfaces": [
         "QualifiedTurns.load / save / extract / commit"
       ],
       "inputs": "Owned workflow checkpoint and unverified role message.",
       "outputs": "Atomic admission/checkpoint linkage and explicit qualified decision counts.",
-      "notes": "Opt-in library path, tool-free roles. Agent citations are not document evidence; qualified recall waits for Stage 4.",
+      "notes": "Tool-free opt-in path. qualified_memory restores the exact saved context; changed evidence/lifecycle/dependencies fail review. Agent citations never establish document support.",
       "kind": "source",
       "support": true,
       "x": 1020,
@@ -2025,9 +2025,175 @@ svg #arrow-active path { fill: var(--edge-active); }
       "support": true,
       "x": 1980,
       "y": 4832
+    },
+    {
+      "id": "claim-memory",
+      "label": "claim_memory.py",
+      "path": "src/governance/claim_memory.py",
+      "phase": 4,
+      "summary": "Qualified lifecycle and guarded recovery",
+      "description": "Keep invalidation, explicit supersession and soft pruning distinct. Restore only supported nonobsolete whole units.",
+      "interfaces": [
+        "ClaimMemory / MemoryPolicy",
+        "declare_bundle / supersede / invalidate / recover",
+        "recover_previous / prune / pin"
+      ],
+      "inputs": "Qualified archives, caller policy/reasons and logical turns.",
+      "outputs": "Durable lifecycle, usage, ordered audit history and dependency-safe recovery.",
+      "notes": "Caller-declared structural policy is not semantic adjudication. Pruning has a durable cursor; pins/current usage protect whole bundles. Archives remain.",
+      "kind": "source",
+      "support": true,
+      "x": 2460,
+      "y": 4832
+    },
+    {
+      "id": "claim-context",
+      "label": "claim_context.py",
+      "path": "src/retrieval/claim_context.py",
+      "phase": 5,
+      "summary": "Complete qualified context under budget",
+      "description": "Search qualified statement/source terms and pack complete assertions, evidence and owned reference targets.",
+      "interfaces": [
+        "ClaimContextAssembler.assemble / mark_used",
+        "ClaimContext.restore"
+      ],
+      "inputs": "Active supported claims, declared dependencies, query and token budget.",
+      "outputs": "Exact context, known omissions, partial-bundle flags and transactional usage.",
+      "notes": "Lexical matching does not evaluate applicability. Byte bounds are not measured tokens. Missing references remain on their conditions and explicit.",
+      "kind": "source",
+      "support": true,
+      "x": 60,
+      "y": 5056
+    },
+    {
+      "id": "claim-memory-schema",
+      "label": "claim_memory.sql",
+      "path": "src/storage/claim_memory.sql",
+      "phase": 2,
+      "summary": "Opt-in memory schema and FTS",
+      "description": "Add lifecycle/usage, replacement lineage, bundles, durable scan cursor and ordered governance events.",
+      "interfaces": [
+        "q_memory_meta version 1",
+        "FTS5 / foreign keys / immutable bundle membership"
+      ],
+      "inputs": "Explicit ClaimMemory initialization.",
+      "outputs": "Additional memory namespace; q_meta=1 and legacy user_version=3 unchanged.",
+      "notes": "Never initialize historical evidence through application openers.",
+      "kind": "source",
+      "support": true,
+      "x": 540,
+      "y": 5056
+    },
+    {
+      "id": "claim-memory-tests",
+      "label": "test_claim_memory.py",
+      "path": "tests/test_claim_memory.py",
+      "phase": 4,
+      "summary": "Offline retrieval and recovery checks",
+      "description": "Round-trip all approved passages and test whole-unit budgets, lifecycle lineage, stale drafts and restart behavior.",
+      "interfaces": [
+        "83 synthetic regressions"
+      ],
+      "inputs": "Approved fixtures, mock HTTP and temporary qualified databases.",
+      "outputs": "Preservation and governance assertions, without model predictions.",
+      "notes": "Tests cover context identity, authority, scopes, missing/corrupt supports, ambiguity, pins and durable pruning progress.",
+      "kind": "support",
+      "support": true,
+      "x": 1020,
+      "y": 5056
+    },
+    {
+      "id": "claim-memory-smoke",
+      "label": "verify_claim_memory.py",
+      "path": "docs/testing/verify_claim_memory.py",
+      "phase": 4,
+      "summary": "Disposable qualified memory verification",
+      "description": "Print whole-unit budget, archive-preserving pruning, supported recovery and serialized-input checks.",
+      "interfaces": [
+        "python3 docs/testing/verify_claim_memory.py"
+      ],
+      "inputs": "Synthetic source assertions and a private temporary workspace.",
+      "outputs": "Seven readable success lines; no permanent state or model traffic.",
+      "notes": "Archive retention is separate from active pruning. No experiment or hardware/model recommendation is performed.",
+      "kind": "support",
+      "support": true,
+      "x": 1500,
+      "y": 5056
     }
   ],
   "edges": [
+    {
+      "source": "claim-context",
+      "target": "claim-memory",
+      "label": "Verify active support and dependency groups",
+      "kind": "call"
+    },
+    {
+      "source": "claim-context",
+      "target": "qualified-store",
+      "label": "Read exact assertions and source evidence",
+      "kind": "call"
+    },
+    {
+      "source": "claim-memory",
+      "target": "qualified-store",
+      "label": "Retain governed source assertions",
+      "kind": "call"
+    },
+    {
+      "source": "claim-memory",
+      "target": "claim-memory-schema",
+      "label": "Initialize versioned memory and search",
+      "kind": "data"
+    },
+    {
+      "source": "state",
+      "target": "claim-context",
+      "label": "Assemble and validate exact qualified context",
+      "kind": "call"
+    },
+    {
+      "source": "qualified-workflow",
+      "target": "claim-context",
+      "label": "Restore archived context on retry",
+      "kind": "call"
+    },
+    {
+      "source": "state",
+      "target": "claim-memory",
+      "label": "Commit whole-unit pruning and memory clock",
+      "kind": "call"
+    },
+    {
+      "source": "claim-memory-tests",
+      "target": "claim-memory",
+      "label": "Verify lifecycle and recovery safety",
+      "kind": "test"
+    },
+    {
+      "source": "claim-memory-tests",
+      "target": "claim-context",
+      "label": "Verify completeness and budget boundaries",
+      "kind": "test"
+    },
+    {
+      "source": "claim-memory-tests",
+      "target": "state",
+      "label": "Verify atomic checkpoints and saved inputs",
+      "kind": "test"
+    },
+    {
+      "source": "claim-memory-smoke",
+      "target": "claim-memory",
+      "label": "Exercise disposable retention and history",
+      "kind": "support"
+    },
+    {
+      "source": "claim-memory-smoke",
+      "target": "claim-context",
+      "label": "Verify source-qualified context",
+      "kind": "support"
+    },
     {
       "source": "qualified-workflow",
       "target": "qualified-ingestion",

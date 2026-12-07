@@ -100,3 +100,24 @@ class ClaimStore:
             conflicts = [dict(r) for r in connection.execute(
                 'SELECT * FROM q_conflicts WHERE left_id=? OR right_id=? ORDER BY left_id,right_id', (claim_id, claim_id))]
             return dict(id=claim_id, claim=json.loads(row[0]), supports=supports, assertions=assertions, conflicts=conflicts)
+
+    def record_claim(self, connection, claim_id, logical):
+        """Insert an assertion without reactivating a retired memory identity."""
+        connection.execute('INSERT OR IGNORE INTO q_claims VALUES(?,?,1)', (claim_id, encode(logical)))
+        if connection.execute("SELECT 1 FROM sqlite_master WHERE name='q_memory_meta'").fetchone():
+            turn = connection.execute('SELECT turn FROM q_memory_meta').fetchone()[0]
+            connection.execute("INSERT OR IGNORE INTO q_memory(claim_id,status,created_turn,last_access_turn) VALUES(?,'ACTIVE',?,?)", (claim_id, turn, turn))
+
+    def index_claim(self, connection, claim_id):
+        """Refresh optional qualified FTS with statement and linked source/context terms."""
+        if not connection.execute("SELECT 1 FROM sqlite_master WHERE name='q_memory_meta'").fetchone():
+            return
+        row = connection.execute('SELECT payload FROM q_claims WHERE id=?', (claim_id,)).fetchone()
+        if row is None:
+            raise KeyError(claim_id)
+        logical = json.loads(row[0])
+        sources = [dict(r) for r in connection.execute('SELECT DISTINCT s.metadata,p.section,e.quote FROM q_evidence e '
+            'JOIN q_passages p ON p.id=e.passage_id JOIN q_sources s ON s.id=p.source_id WHERE e.claim_id=?', (claim_id,))]
+        connection.execute('DELETE FROM q_claim_search WHERE claim_id=?', (claim_id,))
+        connection.execute('INSERT INTO q_claim_search(claim_id,subject,relation,statement,source) VALUES(?,?,?,?,?)',
+            (claim_id, logical['statement']['subject'], logical['statement']['relation'], encode(logical), encode(sources)))
