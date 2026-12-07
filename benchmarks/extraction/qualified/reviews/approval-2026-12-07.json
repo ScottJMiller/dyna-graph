@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "date": "2026-12-07",
+  "decision": "Accepted",
+  "user_statement": "Phase 2 approved.",
+  "scope": "Stage 2 implementation and all 30 reconciled v2 annotations",
+  "artifacts": {
+    "annotations.jsonl": "1e23729fa4a2745f4bc5c577e5d28dad889a5bbe14a4f55edd801d827fa89d44",
+    "vocabulary.json": "d4d1c82044b9dffc946f31274dfa46a5273aae818d2043b324ac938bb151d54a",
+    "manifest.json": "ec0e9d1c3eeef5d55929669da96ef5b6f79a9b7f6eae39e3b549de0c8b9449d8"
+  },
+  "authorizes_stage3_implementation": true,
+  "authorizes_model_execution": false,
+  "note": "Frozen manifest/annotation review_status fields preserve the reconciliation-time status. This separate record closes that review; it does not rewrite original human decisions or source evidence."
+}

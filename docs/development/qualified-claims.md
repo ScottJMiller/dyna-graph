@@ -1,11 +1,13 @@
 # Qualified claims: representation contract and implementation boundary
 
-**Design accepted, 2026-12-06. Stage 2 candidate implementation available.**
+**Design accepted, 2026-12-06; Phase 2 and reconciled annotations accepted, 2026-12-07.**
 
 The [qualified track](../../benchmarks/extraction/qualified/README.md) implements
 bounded candidates, validation, extraction and structural evaluation. New full
-annotations await human review; application ingestion/storage/retrieval remain
-later work. Use the [implementation verification protocol](../testing/qualified_claims_stage2.md).
+annotations were accepted on 2026-12-07. Opt-in ingestion/admission/storage and
+controller integration are now implemented for Stage 3; use its
+[verification protocol](../testing/qualified_claims_stage3.md). Qualified retrieval,
+pruning and recovery remain Stage 4. No measured qualified run has occurred.
 
 The [worked examples](../../benchmarks/extraction/documents/qualified-claims-review.md)
 are accepted after the condition-bound reference correction. The contract and
@@ -46,11 +48,13 @@ statements, not claim to be a general compliance or scientific reasoning engine.
 The Stage 2 runner sends only each case's text to the existing extractor. Its
 case ID links predictions to the source registry in a benchmark bundle; it opens
 no application database. That is audit traceability, not graph ingestion.
-The application controller writes ordinary triples and retains turn logs with
-fact IDs. The current context assembler renders only SPO and local IDs. Although
-SQLite supports JSON properties, metadata is not automatically attached,
-searched or included in context. The Stage 2 qualified extractor does not make these application
-ingestion/retrieval paths operational.
+The default application controller writes ordinary triples and retains turn logs
+with fact IDs. Stage 3 adds an explicit qualified_ingestor option: raw role drafts
+and extraction attempts survive restart, while admission and checkpoint writes
+share one transaction. That opt-in path archives agent messages as unverified
+assertions and supplies no recalled context until Stage 4. It cannot flatten
+qualified claims through the existing SPO assembler. The default CLI remains on
+the capstone path; the new path is a library API, not a completed memory workflow.
 
 ## Proposed minimum claim contract
 
@@ -345,13 +349,16 @@ Implementation status and separately approved steps:
 
 1. Stage 2 now implements the candidate contract, validator and separate
    qualification annotations/runner. Reconciled coverage includes all 30 selected
-   passages; revised cases, completeness and aliases require confirmation. Canonical structural
+   passages; the user confirmed these reconciled labels on 2026-12-07. Canonical structural
    metrics keep raw formats and scores separate. No measured run has occurred.
-   General rule applicability is not evaluated; unknown/conflict policy remains
-   later work. See the qualified protocol for exact implementation limits.
-2. In Stage 3, implement ingestion, evidence links, admission and governed claim
-   storage. Ingestion must survive retries/restarts without duplicate events or
-   lost evidence. This needs explicit changes to the existing controller.
+   General applicability and semantic conflict adjudication remain future
+   work; Stage 3 implements conservative admission and explicit possible conflicts. See the qualified protocol for exact implementation limits.
+2. Stage 3 implements source-first ingestion, evidence links, conservative
+   admission and qualified storage in opt-in q_ tables with schema version 1.
+   Existing controller changes preserve drafts/attempts across retry/restart and
+   commit admission with the turn checkpoint. Historical databases are rejected
+   by the qualified workspace opener before the application initializer runs.
+   See the Stage 3 protocol for the trust boundary and limits.
 3. In Stage 4, implement provenance-aware recovery together with complete-claim
    retrieval and atomic budget/pruning behavior. Do not postpone retrieval
    correctness until model comparisons. Review this expanded scope before coding.

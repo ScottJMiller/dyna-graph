@@ -149,7 +149,7 @@ svg #arrow-active path { fill: var(--edge-active); }
       ],
       "inputs": "Task, agent roles, retrieved context, previous turn results.",
       "outputs": "Agent dispatches, accepted state updates, memory checkpoints, final answer.",
-      "notes": "Schema v3 checkpoints, ownership tokens, config fingerprints, monotonic governance turns, cancellation settlement, and explicit crash recovery. Default roles route node1/node2/node1; extraction uses node2. Optional explicit scenario turns and a separate observation clock support controlled aging without changing default automatic turns.",
+      "notes": "Schema v3 checkpoints, ownership tokens, config fingerprints, monotonic governance turns, cancellation settlement, and explicit crash recovery. Default roles route node1/node2/node1; extraction uses node2. Optional explicit scenario turns and a separate observation clock support controlled aging without changing default automatic turns. Optional qualified_ingestor joins source-assertion admission to checkpoints, reuses archived drafts and disables SPO recall/pruning for that path; qualified recall waits for Stage 4.",
       "kind": "source",
       "label": "state_machine.py",
       "support": false,
@@ -1884,15 +1884,15 @@ svg #arrow-active path { fill: var(--edge-active); }
       "label": "qualified/annotations.jsonl",
       "path": "benchmarks/extraction/qualified/annotations.jsonl",
       "phase": 8,
-      "summary": "30 passages, 99 reconciled claims",
+      "summary": "Accepted reconciled annotations",
       "description": "Version 2 preserves nine original Accept decisions and reconciles 21 revised cases; original submission and v1 inputs are retained.",
       "interfaces": [
         "manifest.json",
         "corpus-review.md / README.md"
       ],
       "inputs": "Unchanged document sources and reviewed design.",
-      "outputs": "Draft gold structures pending human coverage review.",
-      "notes": "Three source fragments remain unresolved. Revised cases need confirmation; no real model run has occurred.",
+      "outputs": "Accepted v2 gold structures; original review decisions preserved.",
+      "notes": "Phase 2 and all 30 reconciled cases accepted on 2026-12-07; original decisions/hashes preserved in separate approval receipt. No measured qualified run.",
       "kind": "support",
       "support": true,
       "x": 1500,
@@ -1915,9 +1915,179 @@ svg #arrow-active path { fill: var(--edge-active); }
       "support": true,
       "x": 1980,
       "y": 4608
+    },
+    {
+      "id": "qualified-ingestion",
+      "label": "claim_ingestion.py",
+      "path": "src/extraction/claim_ingestion.py",
+      "phase": 3,
+      "summary": "Source-first qualified admission",
+      "description": "Archive trusted source snapshots and raw attempts; mechanically validate and admit complete source assertions.",
+      "interfaces": [
+        "SourceSnapshot / AdmissionPolicy",
+        "ClaimIngestor.prepare / commit / ingest"
+      ],
+      "inputs": "Caller metadata, bounded passages and injected generator.",
+      "outputs": "Durable admission decisions, supports and unresolved/rejected outcomes.",
+      "notes": "No automatic replacement. Exact unknown values are quarantined. Authority is caller-owned; grounding does not prove meaning.",
+      "kind": "source",
+      "support": true,
+      "x": 2460,
+      "y": 4608
+    },
+    {
+      "id": "qualified-store",
+      "label": "claim_store.py",
+      "path": "src/storage/claim_store.py",
+      "phase": 2,
+      "summary": "Opt-in qualified audit storage",
+      "description": "Open fresh/already qualified workspaces with read-only preflight; preserve source/assertion/evidence records.",
+      "interfaces": [
+        "ClaimStore.open / audit / claim"
+      ],
+      "inputs": "Caller-owned Database or fresh local path.",
+      "outputs": "Whole claims, all supports, original assertions and possible conflicts.",
+      "notes": "New q_ namespace uses schema version 1, without upgrading historical evidence. This read API is audit inspection, not semantic recall.",
+      "kind": "source",
+      "support": true,
+      "x": 60,
+      "y": 4832
+    },
+    {
+      "id": "qualified-schema",
+      "label": "claims.sql",
+      "path": "src/storage/claims.sql",
+      "phase": 2,
+      "summary": "Versioned qualified tables",
+      "description": "Define source snapshots, passages, extraction lifecycles, admission decisions, claims, supports, drafts and possible conflicts.",
+      "interfaces": [
+        "q_meta schema version 1",
+        "Foreign keys / uniqueness / JSON checks"
+      ],
+      "inputs": "Explicit initialization in a fresh workspace.",
+      "outputs": "Additive qualified namespace sharing the checkpoint transaction.",
+      "notes": "SPO tables and legacy user_version=3 are unchanged.",
+      "kind": "source",
+      "support": true,
+      "x": 540,
+      "y": 4832
+    },
+    {
+      "id": "qualified-workflow",
+      "label": "claim_workflow.py",
+      "path": "src/orchestration/claim_workflow.py",
+      "phase": 6,
+      "summary": "Recover archived role drafts",
+      "description": "Reuse exact saved role results and extraction events across failed checkpoint/restart.",
+      "interfaces": [
+        "QualifiedTurns.load / save / extract / commit"
+      ],
+      "inputs": "Owned workflow checkpoint and unverified role message.",
+      "outputs": "Atomic admission/checkpoint linkage and explicit qualified decision counts.",
+      "notes": "Opt-in library path, tool-free roles. Agent citations are not document evidence; qualified recall waits for Stage 4.",
+      "kind": "source",
+      "support": true,
+      "x": 1020,
+      "y": 4832
+    },
+    {
+      "id": "qualified-ingestion-tests",
+      "label": "test_claim_ingestion.py",
+      "path": "tests/test_claim_ingestion.py",
+      "phase": 3,
+      "summary": "Offline admission and durability checks",
+      "description": "Exercise all 30 accepted passage bundles plus trust, contamination, reference ownership, failure, replay and restart cases.",
+      "interfaces": [
+        "86 offline regression cases"
+      ],
+      "inputs": "Synthetic providers, mock HTTP and disposable SQLite.",
+      "outputs": "Assertions about storage/admission, not measured model quality.",
+      "notes": "No actual HTTP or historical evidence writes.",
+      "kind": "support",
+      "support": true,
+      "x": 1500,
+      "y": 4832
+    },
+    {
+      "id": "qualified-ingestion-smoke",
+      "label": "verify_claim_ingestion.py",
+      "path": "docs/testing/verify_claim_ingestion.py",
+      "phase": 3,
+      "summary": "Disposable ingestion verification",
+      "description": "Print source, admission, replay, rollback and restart checks with synthetic generations.",
+      "interfaces": [
+        "python3 docs/testing/verify_claim_ingestion.py"
+      ],
+      "inputs": "Temporary local workspace and small public fixture vocabulary.",
+      "outputs": "Six readable success lines; temporary files removed.",
+      "notes": "No .env loading, model requests or permanent application state.",
+      "kind": "support",
+      "support": true,
+      "x": 1980,
+      "y": 4832
     }
   ],
   "edges": [
+    {
+      "source": "qualified-workflow",
+      "target": "qualified-ingestion",
+      "label": "Archive and admit role assertions",
+      "kind": "call"
+    },
+    {
+      "source": "state",
+      "target": "qualified-workflow",
+      "label": "Optional qualified checkpoint adapter",
+      "kind": "call"
+    },
+    {
+      "source": "qualified-ingestion",
+      "target": "qualified-extractor",
+      "label": "Bounded model-independent extraction",
+      "kind": "call"
+    },
+    {
+      "source": "qualified-ingestion",
+      "target": "qualified-parser",
+      "label": "Replay mechanical source validation",
+      "kind": "call"
+    },
+    {
+      "source": "qualified-ingestion",
+      "target": "qualified-store",
+      "label": "Preserve sources, events and claims",
+      "kind": "data"
+    },
+    {
+      "source": "qualified-store",
+      "target": "database",
+      "label": "Share caller-owned transactions",
+      "kind": "call"
+    },
+    {
+      "source": "qualified-store",
+      "target": "qualified-schema",
+      "label": "Explicit versioned initialization",
+      "kind": "data"
+    },
+    {
+      "source": "qualified-ingestion-tests",
+      "target": "qualified-ingestion",
+      "label": "Exercise admission and durability",
+      "kind": "support"
+    },
+    {
+      "source": "qualified-ingestion-tests",
+      "target": "state",
+      "label": "Verify atomic checkpoint recovery",
+      "kind": "support"
+    },
+    {
+      "source": "qualified-ingestion-smoke",
+      "target": "qualified-ingestion",
+      "label": "Verify disposable source-first ingestion",
+      "kind": "support"
+    },
     {
       "source": "ex2-runner",
       "target": "extractor",

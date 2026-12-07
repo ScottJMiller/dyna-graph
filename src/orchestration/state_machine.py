@@ -156,7 +156,7 @@ class StateMachine:
                  accept_fact: Callable[[SemanticTriple, AgentMessage], bool] | None = None,
                  clock: Callable[[], float] = time.time, profiler: TelemetryProfiler | None = None,
                  observation_clock: Callable[[], float] | None = None,
-                 record_reply_errors: bool = False):
+                 record_reply_errors: bool = False, qualified_ingestor=None):
         """Borrow the caller's client and graph; validate roles and freeze compatibility metadata."""
         self.client, self.graph, self.settings = client, graph, client.settings
         self.agents = tuple(default_agents(client) if agents is None else agents)
@@ -168,6 +168,16 @@ class StateMachine:
             raise ValueError("all roles must share the caller-owned client")
         if (accept_fact is not None and (not callable(accept_fact) or inspect.iscoroutinefunction(accept_fact))) or not callable(clock):
             raise ValueError("accept_fact and clock must be callable")
+        self.qualified = None
+        if qualified_ingestor is not None:
+            from src.orchestration.claim_workflow import QualifiedTurns
+            if qualified_ingestor.store.database is not graph.database:
+                raise ValueError("qualified ingestion and checkpoints must share the same Database")
+            if extractor is not None or accept_fact is not None:
+                raise ValueError("qualified ingestion cannot use the legacy extractor/accept_fact callback")
+            if any(a.tools for a in self.agents):
+                raise ValueError("qualified draft recovery currently requires tool-free roles")
+            self.qualified = QualifiedTurns(qualified_ingestor)
         self.extractor = Extractor(client) if extractor is None else extractor
         if self.extractor.client is not client:
             raise ValueError("extractor must share the caller-owned client")
@@ -205,6 +215,9 @@ class StateMachine:
             configuration["extraction_error_policy"] = "record_failed_extraction_v1"
         if getattr(client, "record_prediction_aborts", False):
             configuration["prediction_abort_policy"] = "record_repeat_abort_v1"
+        if self.qualified is not None:
+            configuration["qualified_ingestion"] = qualified_ingestor.configuration_hash
+            configuration["qualified_recall"] = "unavailable_until_stage4"
         self.config_hash = hashlib.sha256(encode(configuration).encode()).hexdigest()
 
     async def get_checkpoint(self, run_id: str) -> RunCheckpoint:
@@ -296,10 +309,17 @@ class StateMachine:
                 self.stage = Stage.RECALL
                 assembler, context = await self._recall_context(agent, checkpoint)
                 self.stage = Stage.GENERATE
-                result = await self._execute_agent(agent, checkpoint, context, step)
+                result = None if self.qualified is None else await self.qualified.load(checkpoint)
+                if result is None:
+                    result = await self._execute_agent(agent, checkpoint, context, step)
+                    if self.qualified is not None:
+                        await self.qualified.save(checkpoint, result)
                 self.stage = Stage.EXTRACT
-                extracted = await self._extract_response(result)
-                accepted = self._select_facts(extracted, result)
+                if self.qualified is not None and result.reply_error is None:
+                    extracted = await self.qualified.extract(checkpoint, result)
+                else:
+                    extracted = await self._extract_response(result)
+                accepted = [] if self.qualified is not None else self._select_facts(extracted, result)
                 next_subgoal = (checkpoint.subgoal if result.next_subgoal is None
                                 else text(result.next_subgoal, "next_subgoal", 256))
 
@@ -356,7 +376,13 @@ class StateMachine:
             max_triples=self.settings.retrieval_max_triples,
             fanout=self.settings.retrieval_fanout,
         )
-        context = await assembler.assemble_async(checkpoint.subgoal)
+        if self.qualified is not None:
+            # Qualified recall is deliberately unavailable until Stage 4. Never
+            # render a qualified claim through the legacy SPO-only assembler.
+            context = ContextResult("", "markdown", 0, capacity, "utf8_upper_bound",
+                                    (), (), (), "qualified_recall_unavailable", 0, 0, False, 0.0)
+        else:
+            context = await assembler.assemble_async(checkpoint.subgoal)
         return assembler, context
 
     async def _execute_agent(self, agent, checkpoint, context, step):
@@ -435,7 +461,10 @@ class StateMachine:
                     endpoints.append(exact or self.graph.get_or_create_entity(label))
                 writes.append(self.writer.write_fact(endpoints[0].id, fact.predicate, endpoints[1].id,
                     confidence=fact.confidence, turn=turn, now=now))
-            pruning = self.pruner.run_once(current_turn=turn, now=now) if self.settings.orchestration_prune_between_turns else None
+            qualified_admission = None
+            if self.qualified is not None and result.reply_error is None:
+                qualified_admission = self.qualified.commit(checkpoint)
+            pruning = self.pruner.run_once(current_turn=turn, now=now) if self.qualified is None and self.settings.orchestration_prune_between_turns else None
             verified = checkpoint.stop_on_verified and result.complete
             done = step == checkpoint.max_turns or verified
             payload = {"governance_time": now, "task": checkpoint.task, "subgoal": checkpoint.subgoal,
@@ -443,10 +472,13 @@ class StateMachine:
                 "complete": result.complete, "fact_ids": [w.triple.id for w in writes],
                 "superseded_ids": [value for w in writes for value in w.superseded_ids],
                 "pruned_ids": [] if pruning is None else list(pruning.pruned_ids),
-                "extracted_facts": extracted.graph.model_dump(mode="json")["triples"],
+                "extracted_facts": [] if self.qualified is not None else extracted.graph.model_dump(mode="json")["triples"],
                 "agent_generations": [_generation(g) for g in result.generations],
                 "extraction_attempts": [_generation(g) for g in extracted.attempts],
                 "tools": [asdict(t) for t in result.tools]}
+            if self.qualified is not None:
+                payload["qualified_admission"] = qualified_admission
+                payload["memory_protocol"] = "qualified-ingestion-v1"
             if self.record_reply_errors:
                 payload["reply_failure"] = reply_failure_evidence(result)
             if self.record_reply_errors or getattr(self.extractor, "record_errors", False):

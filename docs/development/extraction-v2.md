@@ -8,9 +8,12 @@ qualified-claim design are accepted. Stage 2 now adds the
 [qualified extraction implementation](../../benchmarks/extraction/qualified/README.md):
 candidate contracts, validation, model-independent provider injection and separate
 baseline/replay tooling. All 30 document passages now have reconciled v2 annotations;
-nine original Accept decisions are preserved and 21 revised cases await confirmation.
-No measured qualified run has occurred. Application
-admission, governed claim storage, complete retrieval and recovery remain later work.
+nine original Accept decisions are preserved. The user accepted Phase 2 and all
+reconciled annotations on 2026-12-07; the [approval record](../../benchmarks/extraction/qualified/reviews/approval-2026-12-07.json)
+pins the reviewed bytes. Stage 3 now adds opt-in source archives, admission,
+qualified storage and atomic controller integration; use the
+[Stage 3 protocol](../testing/qualified_claims_stage3.md). No measured qualified
+run has occurred. Complete retrieval, pruning and historical recovery remain Stage 4.
 
 ## Governing priorities
 
@@ -131,7 +134,8 @@ The six worked examples and design are accepted. Review the
 [new full qualified annotation set](../../benchmarks/extraction/qualified/corpus-review.md)
 and run the [qualified Stage 2 verification protocol](../testing/qualified_claims_stage2.md).
 Keep held-out predictions unseen while revising labels or prompts. Model-driven
-execution needs a separate decision and fresh output directory. Stage 3 waits for
-acceptance of this implementation, reviewed labels and any required baseline;
-offline fixtures or the accepted design alone do not validate measured extraction
-quality or authorize later-stage implementation.
+execution needs a separate decision and fresh output directory. Phase 2 was
+accepted on 2026-12-07, authorizing Stage 3 implementation with offline fixtures.
+This does not authorize a model run or validate measured extraction quality.
+Review Stage 3 before Stage 4 implementation; the expanded Stage 4 scope remains
+complete-claim retrieval/pruning together with provenance-aware recovery.

@@ -1,7 +1,12 @@
 # Qualified-claim annotations — reconciled v2 review
 
-**Reconciled 2026-12-07: nine original Accept decisions preserved; 21 revised
-cases await confirmation of the forms below. No real model run has occurred.**
+**Accepted 2026-12-07: Phase 2 and all 30 reconciled v2 cases approved.**
+
+The [approval record](reviews/approval-2026-12-07.json) pins the reviewed bytes.
+Nine original Accept and 21 Revise decisions below record the submitted review;
+they are not pending decisions. Frozen machine review_status fields retain the
+reconciliation-time status. No real model run has occurred or is authorized by
+this approval.
 
 This version has 99 qualified claims and three unresolved fragments across the
 same 30 passages. The [submitted review](reviews/2026-12-07-submitted.md.txt) is

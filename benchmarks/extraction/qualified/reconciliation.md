@@ -8,9 +8,12 @@ records the disposition. Original comments remain available verbatim in
 
 The result is qualified-claims-v2: **99 claims / three unresolved fragments**.
 Nine accepted cases have no semantic annotation changes; new optional fields
-have empty defaults. The 21 reconciled cases await confirmation because several
-forms differ from submitted JSON to preserve source grounding and correct scope.
-No automatic acceptance is inferred from the successful checks.
+have empty defaults. Several reconciled forms differ from submitted JSON to
+preserve source grounding and scope. The user approved Phase 2 and all reconciled
+cases on 2026-12-07; the [separate approval](reviews/approval-2026-12-07.json) pins
+the bytes without rewriting the original decisions or frozen manifest status.
+Acceptance came from the user, not the successful checks; model execution remains
+separately gated.
 
 ## Shared decisions
 

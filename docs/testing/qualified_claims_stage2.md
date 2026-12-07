@@ -1,5 +1,12 @@
 # Qualified-claim Stage 2 implementation verification
 
+**Historical Stage 2 protocol.** Phase 2 and the reconciled labels were approved
+on 2026-12-07; see the [approval record](../../benchmarks/extraction/qualified/reviews/approval-2026-12-07.json).
+The pending-review language and suite counts below describe that implementation
+at reconciliation time. Current ingestion/storage verification and suite counts
+are in the [Stage 3 protocol](qualified_claims_stage3.md). No real model execution
+is authorized by this review approval.
+
 This step implements qualified candidates, validation, draft annotations, an
 injected-generator extractor and a separate gated benchmark/replay runner.
 It does not implement application ingestion, admission, governed claim storage,

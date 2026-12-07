@@ -9,14 +9,13 @@ cloud APIs, API keys, or paid services.
 Extraction-focused development proceeds on `development/extraction-v2`; the
 completed capstone is preserved at tag `capstone-complete`. See the
 [development sequence](docs/development/extraction-v2.md) and
-[new benchmark workspace](benchmarks/extraction/README.md). Stage 2 adds separate draft
-controlled and document-derived extraction corpora and an offline-tested runner;
-application behavior is unchanged. Labels await review and the measured baseline
-requires separate execution approval. The next review addresses
-[qualified claims and source provenance](docs/development/qualified-claims.md);
-Stage 2 now implements its extraction contract and a separate
-[qualified benchmark](benchmarks/extraction/qualified/README.md). New annotations
-await review; application graph integration remains later work.
+[new benchmark workspace](benchmarks/extraction/README.md). The qualified extraction
+contract and reconciled 30-passage annotations are accepted. Stage 3 adds opt-in
+source archives, qualified-claim admission/storage and atomic controller writes;
+see the [Stage 3 protocol](docs/testing/qualified_claims_stage3.md). It requires a
+fresh workspace. Default capstone behavior and published evidence remain intact.
+Qualified recall, pruning and historical recovery await Stage 4. No measured
+qualified baseline has run; model execution still requires separate approval.
 
 ## The experiment and the framework
 

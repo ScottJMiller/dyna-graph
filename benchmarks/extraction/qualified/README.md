@@ -4,7 +4,11 @@ Stage 2 now implements a separate candidate contract, source-grounding validator
 model-independent extractor callback, 30-passage draft annotation set and gated
 benchmark/replay runner. It does not integrate claims into the application graph,
 resolve referenced passages, admit facts, retrieve memory or prune claims.
-No measured qualified baseline has run.
+No measured qualified baseline has run. Phase 2 and the reconciled annotations
+were accepted on 2026-12-07; the [approval record](reviews/approval-2026-12-07.json)
+closes that review. Stage 3 application ingestion is documented in its
+[protocol](../../../docs/testing/qualified_claims_stage3.md), separate from this
+extraction-only benchmark.
 
 Start with the [reconciled annotation review](corpus-review.md) and
 [reconciliation decisions](reconciliation.md), then the
@@ -20,8 +24,10 @@ The original human submission is preserved verbatim in
 21 Revise and nine Accept decisions and 36 proposed JSON blocks. The v1 inputs
 are [archived](archive/v1/README.md). The receipt pins those bytes and original
 decisions to the current v2 annotation hash. The nine accepted cases are carried
-forward without semantic changes; the 21 reconciled cases await confirmation.
-These counts record the submitted review, not automatic approval of v2.
+forward without semantic changes. The user subsequently confirmed all reconciled
+cases. These counts and frozen machine review_status fields record the submitted
+review/reconciliation, not the later approval; the separate approval pins that
+accepted version.
 The current runner intentionally requires v2; the archive is not compatible
 execution/replay tooling or a measured experiment. Existing SPO sources and
 publication evidence are unchanged.

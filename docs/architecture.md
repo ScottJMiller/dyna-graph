@@ -450,13 +450,37 @@ from the legacy SPO controller, which still writes ordinary triples.
 | [src/extraction/claim_parser.py](../src/extraction/claim_parser.py) | Mechanical grounding, role/vocabulary checks, unresolved reference enrichment and canonical structural scores. |
 | [src/extraction/claim_extractor.py](../src/extraction/claim_extractor.py) | Model/node-independent async generator callback with bounded corrections and explicit failures. |
 | [benchmarks/extraction/qualified_runner.py](../benchmarks/extraction/qualified_runner.py) | Gated baseline evaluation and raw-attempt replay, defaulting to an offline plan. |
-| [qualified annotations](../benchmarks/extraction/qualified/README.md) | Separate manifest, public vocabulary and 30-passage draft review with 99 claims and three unresolved fragments. |
+| [qualified annotations](../benchmarks/extraction/qualified/README.md) | Separate manifest, public vocabulary and accepted 30-passage review with 99 claims and three unresolved fragments. |
 | [tests/test_qualified_claims.py](../tests/test_qualified_claims.py) | 86 offline contract, adapter, fidelity and evidence regressions. |
 
 The current optional Ollama adapter has a separate 8,192-context / 2,048-output
 budget; existing `generate_json` behavior is unchanged. Model/node independence
 in the extractor callback does not imply implemented node discovery or scheduling.
-No measured qualified run has occurred. Stage 3 ingestion/admission/storage and
-Stage 4 complete-claim retrieval/recovery remain unimplemented. Source passage
-resolution and a general rule evaluator are outside this step. See the
-[qualified Stage 2 protocol](testing/qualified_claims_stage2.md).
+No measured qualified run has occurred. The user accepted Phase 2 and all
+reconciled annotations on 2026-12-07. Stage 3 now adds the opt-in path below.
+Qualified retrieval, pruning and historical recovery remain Stage 4. A general
+applicability reasoner is not implemented.
+
+## Qualified-claim Stage 3 extension
+
+| File | Responsibility |
+| --- | --- |
+| [claim_ingestion.py](../src/extraction/claim_ingestion.py) | Caller-owned provenance, durable extraction attempts, whole-claim admission, placeholder gates and explicit possible conflicts. |
+| [claim_store.py](../src/storage/claim_store.py) | Fresh-workspace preflight and audit inspection of complete statements, assertions and all supports. |
+| [claims.sql](../src/storage/claims.sql) | Opt-in q_ schema version 1; additive tables share the existing SQLite checkpoint transaction. |
+| [claim_workflow.py](../src/orchestration/claim_workflow.py) | Durable role drafts and extraction reuse across checkpoint failure/restart. |
+| [test_claim_ingestion.py](../tests/test_claim_ingestion.py) | 86 synthetic provenance/admission/corpus/durability regressions. |
+| [verify_claim_ingestion.py](testing/verify_claim_ingestion.py) | Disposable offline smoke check with readable output. |
+
+StateMachine accepts qualified_ingestor explicitly, sharing the same Database
+object as its GraphStore. Source/attempt archives precede admission; admission and
+the ownership-checked checkpoint commit together. Qualified role messages remain
+unverified agent assertions and are quarantined. Document assertions require
+explicit reviewed source metadata; model-written citations cannot confer it.
+
+This path supplies empty context with an explicit qualified-recall-unavailable
+marker until Stage 4. It does not flatten qualified claims to SPO or run legacy
+pruning. Default CLI/capstone behavior remains unchanged, and legacy telemetry
+still measures SPO counts. See the [Stage 3 protocol](testing/qualified_claims_stage3.md)
+for exact ownership, authority, normalization, reference resolution and recovery
+limits. Audit lookup is not complete semantic memory retrieval.
