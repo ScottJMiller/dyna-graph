@@ -12,8 +12,10 @@ without changing the 240 controlled cases or pooling their scores.
 The current runner evaluates legacy SPO output. Before treating its long
 predicates as a future graph vocabulary, review the
 [qualified-claim proposal](../../docs/development/qualified-claims.md) and
-[six worked examples](documents/qualified-claims-review.md). Conditions, modality,
-evidence links and complete retrieval are proposed there, not implemented here.
+[six worked examples](documents/qualified-claims-review.md). The separate
+[qualified extraction implementation](qualified/README.md) now validates the
+new candidate format and evaluates it offline. Application admission, storage
+and complete-claim retrieval remain future work; the old runner stays unchanged.
 Both existing corpora and their hashes remain unchanged.
 
 ## Review the draft labels first

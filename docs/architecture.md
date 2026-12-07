@@ -437,3 +437,26 @@ runner records model identity and source hashes, refuses existing output
 folders and keeps failed/cancelled partial runs distinct from completed runs.
 This benchmark measures extraction preservation, not durable memory survival.
 See the [Stage 2 protocol](testing/extraction_v2_stage2.md).
+
+
+## Qualified-claim Stage 2 extension
+
+The supporting atlas cards describe the new extraction-only path. It is separate
+from the legacy SPO controller, which still writes ordinary triples.
+
+| File | Responsibility |
+| --- | --- |
+| [src/models/claims.py](../src/models/claims.py) | Strict qualified candidates, typed values, expressions, modality, timing, references and source spans. |
+| [src/extraction/claim_parser.py](../src/extraction/claim_parser.py) | Mechanical grounding, role/vocabulary checks, unresolved reference enrichment and canonical structural scores. |
+| [src/extraction/claim_extractor.py](../src/extraction/claim_extractor.py) | Model/node-independent async generator callback with bounded corrections and explicit failures. |
+| [benchmarks/extraction/qualified_runner.py](../benchmarks/extraction/qualified_runner.py) | Gated baseline evaluation and raw-attempt replay, defaulting to an offline plan. |
+| [qualified annotations](../benchmarks/extraction/qualified/README.md) | Separate manifest, public vocabulary and 30-passage draft review with 99 claims and three unresolved fragments. |
+| [tests/test_qualified_claims.py](../tests/test_qualified_claims.py) | 86 offline contract, adapter, fidelity and evidence regressions. |
+
+The current optional Ollama adapter has a separate 8,192-context / 2,048-output
+budget; existing `generate_json` behavior is unchanged. Model/node independence
+in the extractor callback does not imply implemented node discovery or scheduling.
+No measured qualified run has occurred. Stage 3 ingestion/admission/storage and
+Stage 4 complete-claim retrieval/recovery remain unimplemented. Source passage
+resolution and a general rule evaluator are outside this step. See the
+[qualified Stage 2 protocol](testing/qualified_claims_stage2.md).

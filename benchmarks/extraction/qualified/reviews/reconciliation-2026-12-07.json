@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "recorded_on": "2026-12-07",
+  "submission": {
+    "path": "reviews/2026-12-07-submitted.md.txt",
+    "sha256": "bc1efcbf35e142501e55cabd42aecbfbfb31f7e6aaa7748e7e82a2ab4116bb2d"
+  },
+  "baseline": {
+    "annotations.jsonl": "2e0583135d5fbb281e166e2d7c9fa9201248ba8ef82cf060c3824297a4c74707",
+    "vocabulary.json": "8cb49ba527c575b1715e9b98edcd06f1b250fb474708c5afa14e9db4aa90652d",
+    "manifest.json": "02edfd16b1b6d6a455ea8a35833f9a0e87661eb818baf1fb6d4be76c579f3051"
+  },
+  "submitted_decisions": {
+    "ex2-document-osha-00": "Revise",
+    "ex2-document-osha-01": "Revise",
+    "ex2-document-osha-02": "Revise",
+    "ex2-document-osha-03": "Revise",
+    "ex2-document-osha-04": "Revise",
+    "ex2-document-osha-05": "Revise",
+    "ex2-document-fda-00": "Revise",
+    "ex2-document-fda-01": "Accept",
+    "ex2-document-fda-02": "Revise",
+    "ex2-document-fda-03": "Revise",
+    "ex2-document-fda-04": "Revise",
+    "ex2-document-fda-05": "Revise",
+    "ex2-document-niosh-00": "Accept",
+    "ex2-document-niosh-01": "Revise",
+    "ex2-document-niosh-02": "Revise",
+    "ex2-document-niosh-03": "Revise",
+    "ex2-document-niosh-04": "Revise",
+    "ex2-document-niosh-05": "Revise",
+    "ex2-document-nasa-00": "Revise",
+    "ex2-document-nasa-01": "Revise",
+    "ex2-document-nasa-02": "Accept",
+    "ex2-document-nasa-03": "Revise",
+    "ex2-document-nasa-04": "Accept",
+    "ex2-document-nasa-05": "Accept",
+    "ex2-document-faa-00": "Accept",
+    "ex2-document-faa-01": "Accept",
+    "ex2-document-faa-02": "Accept",
+    "ex2-document-faa-03": "Revise",
+    "ex2-document-faa-04": "Revise",
+    "ex2-document-faa-05": "Accept"
+  },
+  "proposed_json_blocks": [
+    {
+      "case_id": "ex2-document-osha-01",
+      "heading": "Revised Claim 2",
+      "claim": 2
+    },
+    {
+      "case_id": "ex2-document-osha-02",
+      "heading": "Revised Claim 1",
+      "claim": 1
+    },
+    {
+      "case_id": "ex2-document-osha-02",
+      "heading": "Revised Claim 2",
+      "claim": 2
+    },
+    {
+      "case_id": "ex2-document-osha-03",
+      "heading": "Revised Claim 3",
+      "claim": 3
+    },
+    {
+      "case_id": "ex2-document-osha-04",
+      "heading": "Revised Claim 1",
+      "claim": 1
+    },
+    {
+      "case_id": "ex2-document-osha-04",
+      "heading": "Revised Claim 3",
+      "claim": 3
+    },
+    {
+      "case_id": "ex2-document-osha-05",
+      "heading": "Revised Claim 1",
+      "claim": 1
+    },
+    {
+      "case_id": "ex2-document-fda-00",
+      "heading": "Revised Claim 1",
+      "claim": 1
+    },
+    {
+      "case_id": "ex2-document-fda-02",
+      "heading": "Revised Claim 2",
+      "claim": 2
+    },
+    {
+      "case_id": "ex2-document-fda-03",
+      "heading": "Revised Claim 1",
+      "claim": 1
+    },
+    {
+      "case_id": "ex2-document-fda-04",
+      "heading": "Revised Claim 1",
+      "claim": 1
+    },
+    {
+      "case_id": "ex2-document-fda-04",
+      "heading": "Revised Claim 2",
+      "claim": 2
+    },
+    {
+      "case_id": "ex2-document-fda-04",
+      "heading": "Revised Claim 3",
+      "claim": 3
+    },
+    {
+      "case_id": "ex2-document-fda-05",
+      "heading": "Revised Claim 1",
+      "claim": 1
+    },
+    {
+      "case_id": "ex2-document-niosh-01",
+      "heading": "Revised Claim 4",
+      "claim": 4
+    },
+    {
+      "case_id": "ex2-document-niosh-01",
+      "heading": "Proposed New Claim 6",
+      "claim": 6
+    },
+    {
+      "case_id": "ex2-document-niosh-02",
+      "heading": "Revised Claim 2",
+      "claim": 2
+    },
+    {
+      "case_id": "ex2-document-niosh-02",
+      "heading": "Revised Claim 4",
+      "claim": 4
+    },
+    {
+      "case_id": "ex2-document-niosh-03",
+      "heading": "Revised Claim 4",
+      "claim": 4
+    },
+    {
+      "case_id": "ex2-document-niosh-03",
+      "heading": "Revised Claim 5",
+      "claim": 5
+    },
+    {
+      "case_id": "ex2-document-niosh-04",
+      "heading": "Revised Claim 2",
+      "claim": 2
+    },
+    {
+      "case_id": "ex2-document-niosh-05",
+      "heading": "Revised Claim 4",
+      "claim": 4
+    },
+    {
+      "case_id": "ex2-document-niosh-05",
+      "heading": "Revised Claim 5",
+      "claim": 5
+    },
+    {
+      "case_id": "ex2-document-nasa-00",
+      "heading": "Revised Claim 2",
+      "claim": 2
+    },
+    {
+      "case_id": "ex2-document-nasa-00",
+      "heading": "Revised Claim 3",
+      "claim": 3
+    },
+    {
+      "case_id": "ex2-document-nasa-00",
+      "heading": "Proposed New Claim 10",
+      "claim": 10
+    },
+    {
+      "case_id": "ex2-document-nasa-00",
+      "heading": "Proposed New Claim 11",
+      "claim": 11
+    },
+    {
+      "case_id": "ex2-document-nasa-01",
+      "heading": "Revised Claim 4",
+      "claim": 4
+    },
+    {
+      "case_id": "ex2-document-nasa-01",
+      "heading": "Revised Claim 6",
+      "claim": 6
+    },
+    {
+      "case_id": "ex2-document-nasa-01",
+      "heading": "Revised Claim 8",
+      "claim": 8
+    },
+    {
+      "case_id": "ex2-document-nasa-03",
+      "heading": "Revised Claim 1",
+      "claim": 1
+    },
+    {
+      "case_id": "ex2-document-nasa-03",
+      "heading": "Revised Claim 3",
+      "claim": 3
+    },
+    {
+      "case_id": "ex2-document-faa-03",
+      "heading": "Revised Claim 1",
+      "claim": 1
+    },
+    {
+      "case_id": "ex2-document-faa-04",
+      "heading": "Revised Claim 1",
+      "claim": 1
+    },
+    {
+      "case_id": "ex2-document-faa-04",
+      "heading": "Revised Claim 2",
+      "claim": 2
+    },
+    {
+      "case_id": "ex2-document-faa-04",
+      "heading": "Revised Claim 3",
+      "claim": 3
+    }
+  ],
+  "reconciled_annotations_sha256": "1e23729fa4a2745f4bc5c577e5d28dad889a5bbe14a4f55edd801d827fa89d44",
+  "case_notes": {
+    "ex2-document-osha-00": [
+      "Applied the prose request to all three clock origins; knowledge remains an obligation of the authorized employee."
+    ],
+    "ex2-document-osha-01": [
+      "Kept the machine shutdown requirement and added a linked purpose claim. The submitted composite sentence was not a literal source quote."
+    ],
+    "ex2-document-osha-02": [
+      "Accepted the all-devices quantifier and complete device scope. The isolation method uses the literal phrase physically located and operated."
+    ],
+    "ex2-document-osha-03": [
+      "Registered function as a short relation; retained the requested complete safe/off positioning function."
+    ],
+    "ex2-document-osha-04": [
+      "Accepted hazardous-energy quantification and the full before-work context."
+    ],
+    "ex2-document-osha-05": [
+      "Separated employee absence from employer verification; preserved the source spelling Verfication and corrected employeeto. Contact purpose is explicit; this knowledge links to the quoted removal notice."
+    ],
+    "ex2-document-fda-00": [
+      "Kept the two nested milestones, the shared cooling-start reference and LE comparisons. LE for the first endpoint is an explicit threshold interpretation adopted in this reconciliation, not just a formatting change."
+    ],
+    "ex2-document-fda-01": [],
+    "ex2-document-fda-02": [
+      "Attached the receipt reference to a separate mandatory receipt claim. Immediate placement remains mandatory after receipt; noncompliant receipt does not disable that obligation."
+    ],
+    "ex2-document-fda-03": [
+      "Removed method-selection scope from the general criteria claim; retained it on the alternative methods claim."
+    ],
+    "ex2-document-fda-04": [
+      "Retained literal cooling as the value of the equipment field because cooling EQUIPMENT is not contiguous source text. Kept the requested cooling-period timing and purpose scope; the protection reference remains on its exact condition."
+    ],
+    "ex2-document-fda-05": [
+      "Egg and qualified-liquid exceptions apply to the general rule. The qualified roast temperature is an additional holding alternative, not an exemption from all hot/cold limits. The unresolved fragment now records unseen target provisions, not the reconciled local exception linkage."
+    ],
+    "ex2-document-niosh-00": [],
+    "ex2-document-niosh-01": [
+      "The enclosure, not the study author, receives the reduction property; attribution stays explicit. The added efficiency comparison is scoped to the described enclosure/local-exhaust strategies."
+    ],
+    "ex2-document-niosh-02": [
+      "Preserved Their effectiveness literally and linked its effectiveness attribute to the quoted administrative-controls antecedent. Accepted the source-written limit-personnel-exposure action."
+    ],
+    "ex2-document-niosh-03": [
+      "Filter handling now preserves the literal action. Compliance remains guide-recommended handling/disposal; this passage alone does not identify a specific binding legal obligation. The compliance relation is retained."
+    ],
+    "ex2-document-niosh-04": [
+      "Accepted the complete waiting/ventilation/cool-down action with its before-cover-removal timing."
+    ],
+    "ex2-document-niosh-05": [
+      "Accepted the proper-use prerequisite and until timing. Should not is an explicit recommended NOT expression, not a mandatory prohibition or negation hidden in object text."
+    ],
+    "ex2-document-nasa-00": [
+      "Retained literal hot/cold side mentions with explicit Webb scope. Added both requested facts; the sunshield division is source-grounded context rather than an invented composite object phrase."
+    ],
+    "ex2-document-nasa-01": [
+      "Accepted mount and actuator specificity. This system now explicitly points to a local subject binding supported by two exact antecedent quotes, not the synthesized mention or invalid role identifier in the submission."
+    ],
+    "ex2-document-nasa-02": [],
+    "ex2-document-nasa-03": [
+      "Accepted the complete light-routing and adjustment phrases, preserving the source wording dissects without silently correcting it."
+    ],
+    "ex2-document-nasa-04": [],
+    "ex2-document-nasa-05": [],
+    "ex2-document-faa-00": [],
+    "ex2-document-faa-01": [],
+    "ex2-document-faa-02": [],
+    "ex2-document-faa-03": [
+      "Registered visibility as an expression field and retained the minimum GE comparison."
+    ],
+    "ex2-document-faa-04": [
+      "Accepted section scope, control-station context and the paired day/unlighted versus night/lighted clauses."
+    ],
+    "ex2-document-faa-05": []
+  },
+  "policy_decisions": [
+    "Preserve literal evidence; resolve subjects/values only through declared bindings with quoted antecedents.",
+    "Keep compliant receipt and immediate placement as separate obligations.",
+    "Attach roast alternative to the temperature choice, retaining cold holding and global egg/liquid exceptions.",
+    "Retain guide recommendation strength; represent should-not using recommended NOT."
+  ]
+}

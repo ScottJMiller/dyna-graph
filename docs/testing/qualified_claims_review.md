@@ -1,10 +1,14 @@
 # Qualified-claim design review and verification
 
-This Stage 2 extension produces review documents only. It does not implement the
-proposed candidate contract, storage migration, retrieval logic or semantic scorer.
-No inference, downloads, database changes, corpus relabeling or dependency changes
-are required to review it. Published evidence and all executable source remain
-unchanged by this extension.
+The worked examples, contract and staged design review are accepted. The
+[qualified Stage 2 implementation protocol](qualified_claims_stage2.md) now covers
+the implemented candidate validator/extractor, separate draft annotations and
+structural scorer. Application storage/retrieval and general rule applicability
+remain later steps. The design review below is retained as acceptance criteria.
+The original design review changed documentation only. The subsequent Stage 2
+implementation has separate new source modules and annotations; published
+evidence, old corpora and application database behavior remain unchanged.
+Reviewing these documents requires no inference, downloads or database writes.
 
 ## Read and review
 
@@ -13,8 +17,8 @@ unchanged by this extension.
    correction in Example 1. Use them as the agreed reference for the next review.
 2. Review the [proposed contract](../development/qualified-claims.md), especially
    field ownership, logical grouping, unresolved cases and complete retrieval.
-3. Review the contract and this acceptance-scenario document next; both remain
-   pending. Preserve the accepted example decisions. If a contract issue requires
+3. The contract and this acceptance-scenario document are now accepted.
+   Review the new executable annotations separately. Preserve example decisions. If a contract issue requires
    reopening an example, record the reason and source wording explicitly. Source
    case IDs, local snapshots and exact offsets remain linked in the examples.
    A referenced target may remain unresolved even though its worked example has
@@ -30,47 +34,29 @@ approval of every source interpretation, and not permission to execute models.
 Current SPO execution commands remain legacy diagnostic commands. Do not run
 them simply to validate this design review.
 
-## Verify the documentation change
+## Verify the current implementation
 
-From the repository root:
-
-```bash
-source .venv/bin/activate
-git status --short
-git diff --check
-python3 docs/testing/verify_refactor_baseline.py
-```
-
-Expected: the documentation review files and navigation updates appear alongside
-any previously uncommitted Stage 2 work; no new runtime/test/configuration changes
-from this extension. `git diff --check` prints nothing. The existing dedicated
-evidence verifier prints:
-
-```text
-PUBLISHED EVIDENCE OK: 115 unchanged files; 6 publication manifests
-ORIGINAL ANALYSIS OK: 80 turns; full summary unchanged
-INTEGRATED ANALYSIS OK: 960 turns; full summary unchanged
-REFACTOR BASELINE OK: no inference requests or evidence writes
-```
-
-Existing executable regression coverage is unchanged. If separately checking
-the already implemented Stage 2 runner, the dedicated automated command is:
+Use the [qualified Stage 2 protocol](qualified_claims_stage2.md) for exact commands,
+expected results, scope, new annotation review and the separate execution gate.
+The dedicated new suite is:
 
 ```bash
-python3 -m pytest tests/test_extraction_benchmark.py -q
+python3 -m pytest tests/test_qualified_claims.py -q
 ```
 
-Expected: **53 passed**, using synthetic HTTP. This verifies the existing SPO
-runner, not the qualified-claim proposal. No additional runtime test suite is
-necessary for this documentation-only extension. See the
-[Stage 2 protocol](extraction_v2_stage2.md) for the existing 904-passed/18-skipped
-full offline baseline and model-execution gates.
+Expected: **86 passed** using synthetic providers/HTTP. The current full suite is
+**990 passed, 18 skipped**; it does not run real models. The original SPO benchmark
+suite still has 53 checks. Neither suite proves semantic truth or source authority.
+The evidence verifier reproduces 115 unchanged files, six publication manifests
+and the unchanged 80-turn and 960-turn analyses.
 
-## Required tests for later implementation — not implemented tests
+## Staged acceptance criteria
 
-These are acceptance scenarios to turn into executable tests during the named
-implementation step, not promises made by the current software. Use reviewed
-fixtures and synthetic HTTP first; do not call models while testing contracts.
+Stage 2 now has 86 executable qualified contract/scoring/runner checks; see the
+implementation protocol for exact coverage. Stage 3/4 scenarios below, including
+reference-passage resolution, admission, general applicability/conflict policy,
+recovery and graph retrieval, remain pending. Do not interpret a structural
+fixture as proof that a real-world condition or source authority is established.
 
 | Scenario | Expected outcome | Step |
 | --- | --- | --- |
@@ -106,17 +92,8 @@ Do not turn structural agreement into an unqualified semantic-accuracy claim.
 
 ## Commit message
 
-For this review extension:
-
-```text
-docs: bind cross-references to qualified-claim conditions
-
-Attach the FDA protection reference to its condition in the uncovered branch.
-Clarify trusted resolution metadata and preserve branch-specific dependencies.
-Accept the six worked examples; keep contract and acceptance review pending.
-```
-
-If the earlier Stage 2 implementation is still uncommitted, its broader commit
-message remains in the [Stage 2 protocol](extraction_v2_stage2.md); this message
-describes only the additional design-review documents. Do not commit or push
-on another person's behalf. Stop for design review before implementation.
+The accepted design-review changes are distinct from the later implementation.
+Use the implementation commit message in the
+[qualified Stage 2 protocol](qualified_claims_stage2.md) for the current work.
+Do not treat accepted examples or passing fixtures as approval of all newly
+executable annotations or authorization to run a measured baseline.

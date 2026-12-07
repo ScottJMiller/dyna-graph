@@ -3,17 +3,31 @@
 The completed capstone is preserved by the annotated Git tag
 `capstone-complete`, pointing to revision
 `db7a208bb4ea1993eead3f50e387593ad130d79b`.
-New work proceeds on `development/extraction-v2`. Stage 1 preserved the
-research/development boundary. Stage 2 adds separate draft controlled and document-derived corpora and a
-benchmark runner with offline verification. The current runner measures legacy
-SPO output. A [qualified-claim contract](qualified-claims.md) and
-[six worked examples](../../benchmarks/extraction/documents/qualified-claims-review.md)
-are the next representation review. The six examples are accepted with the
-condition-bound reference correction; the contract and acceptance scenarios
-remain pending. Labels await human review;
-no measured baseline has been run. Application behavior remains the completed
-implementation; admission gating, recovery, model comparisons, llama.cpp support
-and batching remain planned.
+New work proceeds on `development/extraction-v2`. The legacy SPO benchmarks and
+qualified-claim design are accepted. Stage 2 now adds the
+[qualified extraction implementation](../../benchmarks/extraction/qualified/README.md):
+candidate contracts, validation, model-independent provider injection and separate
+baseline/replay tooling. All 30 document passages now have reconciled v2 annotations;
+nine original Accept decisions are preserved and 21 revised cases await confirmation.
+No measured qualified run has occurred. Application
+admission, governed claim storage, complete retrieval and recovery remain later work.
+
+## Governing priorities
+
+Accuracy comes first, speed second, size third. Preserve meaning, evidence and
+explicit uncertainty before optimizing throughput or compactness. Auditability
+must explain source, extraction, validation/admission and subsequent changes.
+The final system should support interchangeable models/backends and arbitrary
+participating worker counts. Hardware discovery and recent, evidence-based model
+recommendations remain future work; optional public metadata refresh must not
+create mandatory cloud inference, paid services or online runtime dependencies.
+The dual-node N100-or-better / 8–16 GB baseline remains an acceptance target.
+
+Once behavior stabilizes, keep the runtime concise and isolate research machinery
+and historical evidence from runtime imports. Keep focused regression tests.
+Distinguish active-memory bounds from archive growth; preserve complete qualified
+units, durability, conflict/unknown handling, trust boundaries and reproducible
+measurement throughout development.
 
 ## Research boundary
 
@@ -53,9 +67,9 @@ both complete historical summaries without inference or evidence writes.
   Plan-only commands create no run directories or artifacts.
 - New disposable checks use the already ignored `.verification/` directory.
 
-No application runtime files have been moved or changed in Stage 1 or the
-Stage 2 implementation so far. The qualified-claim design is documentation only;
-its candidate validator/runner would be a separately approved Stage 2 extension. This keeps
+Stage 2 adds separate qualified source modules and a new bounded JSON method
+without changing the legacy SPO controller, schema or extraction behavior.
+The candidate validator/runner does not write application memory. This keeps
 legacy imports and verification commands working while separating the new
 development entry point. The Stage 2 runner evaluates extraction only: it never
 opens the application database or implements admission/recovery.
@@ -113,16 +127,11 @@ requirements, not claims that the current implementation already satisfies them.
 
 ## Current review gate
 
-See the [Stage 1 verification protocol](../testing/extraction_v2_stage1.md).
-Stage 2 implementation verification is documented in the
-[Stage 2 protocol](../testing/extraction_v2_stage2.md). Review the
-[draft annotations](../../benchmarks/extraction/ANNOTATIONS.md) before authorizing
-any measured execution. The
-[worked qualified-claim examples](../../benchmarks/extraction/documents/qualified-claims-review.md)
-are accepted. Continue with the [contract](qualified-claims.md) and
-[review protocol](../testing/qualified_claims_review.md); both remain pending. Keep held-out
-predictions unseen until the evaluation contract/configuration is frozen.
-Stage 3 waits for acceptance of the reviewed representation and its Stage 2
-implementation, not approval of these documents or old offline checks alone.
-A legacy SPO diagnostic run can be authorized separately; it does not validate
-the proposed claim format or authorize later-stage implementation.
+The six worked examples and design are accepted. Review the
+[new full qualified annotation set](../../benchmarks/extraction/qualified/corpus-review.md)
+and run the [qualified Stage 2 verification protocol](../testing/qualified_claims_stage2.md).
+Keep held-out predictions unseen while revising labels or prompts. Model-driven
+execution needs a separate decision and fresh output directory. Stage 3 waits for
+acceptance of this implementation, reviewed labels and any required baseline;
+offline fixtures or the accepted design alone do not validate measured extraction
+quality or authorize later-stage implementation.

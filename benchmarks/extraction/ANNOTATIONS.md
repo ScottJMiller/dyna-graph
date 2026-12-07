@@ -12,8 +12,10 @@ These labels describe the current SPO diagnostic baseline. The
 [qualified-claim proposal](../../docs/development/qualified-claims.md) and
 [worked examples](documents/qualified-claims-review.md) define the next design
 review. Approve that contract before relabeling the full document track for a
-new representation. Existing manual meaning checks remain unscored; the proposed
-component/whole-claim metrics are not implemented.
+new representation. The [qualified track](qualified/README.md) now provides
+separate executable candidate validation and structural component/whole-claim
+metrics; its 30-case draft review is still pending. Existing SPO manual meaning
+checks remain unscored and its corpus is unchanged.
 
 ## Label policy
 

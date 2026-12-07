@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "protocol": "qualified-claims-v2",
+  "review_status": "reconciled-awaiting-confirmation",
+  "source_corpus_sha256": "469dab1d673681e3b617096325d4e4698bed83cf0b56753c606c216bf98f7ef2",
+  "source_manifest_sha256": "9008fac92ab40da11ddd53b2fb911ab305b9181395b6c2a8af23ae26ae6c3da3",
+  "annotations_sha256": "1e23729fa4a2745f4bc5c577e5d28dad889a5bbe14a4f55edd801d827fa89d44",
+  "vocabulary_sha256": "d4d1c82044b9dffc946f31274dfa46a5273aae818d2043b324ac938bb151d54a",
+  "cases": 30,
+  "claims": 99,
+  "unresolved": 3,
+  "splits": {
+    "development": 18,
+    "heldout": 12
+  },
+  "limits": {
+    "source_chars": 2000,
+    "response_chars": 65536,
+    "claims": 16,
+    "expression_depth": 8,
+    "expression_nodes_per_claim": 128
+  },
+  "accepted_cases": 9,
+  "confirmation_cases": 21,
+  "reconciliation_sha256": "0df336b82ef6aad771b13aacf64e84767cfb5b06f77b8addc219abf89dfc20a8"
+}

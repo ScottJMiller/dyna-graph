@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "protocol": "qualified-claims-v1",
+  "review_status": "draft-awaiting-label-review",
+  "source_corpus_sha256": "469dab1d673681e3b617096325d4e4698bed83cf0b56753c606c216bf98f7ef2",
+  "source_manifest_sha256": "9008fac92ab40da11ddd53b2fb911ab305b9181395b6c2a8af23ae26ae6c3da3",
+  "annotations_sha256": "2e0583135d5fbb281e166e2d7c9fa9201248ba8ef82cf060c3824297a4c74707",
+  "vocabulary_sha256": "8cb49ba527c575b1715e9b98edcd06f1b250fb474708c5afa14e9db4aa90652d",
+  "cases": 30,
+  "claims": 94,
+  "unresolved": 3,
+  "splits": {
+    "development": 18,
+    "heldout": 12
+  },
+  "limits": {
+    "source_chars": 2000,
+    "response_chars": 65536,
+    "claims": 16,
+    "expression_depth": 8,
+    "expression_nodes_per_claim": 128
+  }
+}

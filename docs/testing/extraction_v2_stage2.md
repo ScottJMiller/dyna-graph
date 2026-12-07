@@ -10,10 +10,11 @@ model comparisons, llama.cpp and batching remain later stages.
 The existing commands below verify the legacy SPO runner. Start the next review
 with the [six qualified-claim examples](../../benchmarks/extraction/documents/qualified-claims-review.md),
 [proposed contract](../development/qualified-claims.md) and
-[documentation review protocol](qualified_claims_review.md). This extension
-changes no executable code, corpora or scoring. Its component/whole-claim metrics
-are proposed, not operational. Approve the design before implementing its
-Stage 2 contract/annotations; do not treat approval as model-execution permission.
+[documentation review protocol](qualified_claims_review.md). The design is accepted. The
+[qualified implementation protocol](qualified_claims_stage2.md) now covers its
+separate candidate validator/runner and structural metrics. Original SPO labels
+and scoring remain unchanged. The new 30-case qualified annotations await review;
+model execution still needs a separate approval.
 
 ## 1. Activate the existing environment and inspect the scope
 
@@ -31,9 +32,11 @@ git diff --check
 Expected: `No broken requirements found.`, branch `development/extraction-v2`,
 and no whitespace errors. Changes are limited to the new benchmark package,
 its corpus/review documentation, one new test suite and current navigation /
-architecture documentation. Application source, configuration, dependencies,
-existing tests and published capstone results remain unchanged. No packages need
-to be installed for Stage 2. Do not commit private `.env` or benchmark outputs.
+architecture documentation. The original SPO step preserved application source,
+configuration, dependencies, existing tests and publication evidence. The later
+qualified extension adds separate source modules and a bounded Ollama method;
+see its protocol for that expanded current scope. Legacy behavior and datasets
+remain unchanged, and no packages need to be installed for Stage 2. Do not commit private `.env` or benchmark outputs.
 
 ## 2. Validate both tracks without executing models
 
@@ -112,7 +115,7 @@ python3 -m pytest -q
 python3 docs/testing/verify_refactor_baseline.py
 ```
 
-Expected: **922 tests collected**; **904 passed, 18 skipped**. Timing varies by
+Expected: **1008 tests collected**; **990 passed, 18 skipped**. Timing varies by
 computer. The 18 hardware-dependent checks remain skipped; do not add `--run-lan`
 or benchmark timing options for this verification. The evidence verifier prints:
 
@@ -133,7 +136,7 @@ Optional Node.js check, with no npm installation:
 node docs/testing/architecture-routing.mjs
 ```
 
-Expected: **8 checks pass, 0 failures** for all 90 components / 172 connections.
+Expected: **8 checks pass, 0 failures** for all 97 components / 180 connections.
 Open `docs/architecture.html` locally. The initial view still has 32 core cards.
 Enable Supporting files and search `benchmarks/extraction/runner.py`; inspect its
 extraction-only description and connections. Confirm the eight phase buttons,

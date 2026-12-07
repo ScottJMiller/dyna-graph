@@ -3,11 +3,10 @@
 **Worked-example review: Accepted, revision 2, 2026-12-06.**
 
 All six examples are accepted, including the condition-bound reference correction
-in Example 1. This accepts the worked-example document only. The
-[contract](../../../docs/development/qualified-claims.md) and
-[acceptance scenarios](../../../docs/testing/qualified_claims_review.md) still await
-review. No runtime implementation, executable annotation or model run is approved
-by this status.
+in Example 1. The contract/design was subsequently approved and the
+[Stage 2 qualified implementation](../qualified/README.md) is now available.
+Its new full annotation set requires a separate review; no measured run has
+occurred. The example decisions below remain unchanged.
 
 Read this first, then the [proposed contract](../../../docs/development/qualified-claims.md).
 Each example links to an unchanged case in the [legacy SPO review](corpus-review.md)

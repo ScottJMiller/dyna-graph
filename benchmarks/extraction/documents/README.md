@@ -16,8 +16,10 @@ are draft and require human review. No real model evaluation has been executed.
 
 Read the [six worked examples](qualified-claims-review.md), then the
 [proposed contract](../../../docs/development/qualified-claims.md). These address
-source links, conditions, modality and complete retrieval. They are design
-proposals, not executable annotations or a new extraction mode. The
+source links, conditions, modality and complete retrieval. The design has been accepted. Its
+[separate qualified track](../qualified/README.md) now provides executable
+validation, 30-case draft annotations and an offline/gated runner. This document
+still describes the unchanged legacy SPO track. The
 [30-case SPO sheet](corpus-review.md) remains an unchanged-label diagnostic
 reference; do not approve its long predicates as the future graph vocabulary.
 See the [review protocol](../../../docs/testing/qualified_claims_review.md).

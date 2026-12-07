@@ -1,16 +1,22 @@
-# Qualified claims: proposed representation contract
+# Qualified claims: representation contract and implementation boundary
 
-**Stage 2 contract review — draft 2, 2026-12-06. Not implemented; review pending.**
+**Design accepted, 2026-12-06. Stage 2 candidate implementation available.**
+
+The [qualified track](../../benchmarks/extraction/qualified/README.md) implements
+bounded candidates, validation, extraction and structural evaluation. New full
+annotations await human review; application ingestion/storage/retrieval remain
+later work. Use the [implementation verification protocol](../testing/qualified_claims_stage2.md).
 
 The [worked examples](../../benchmarks/extraction/documents/qualified-claims-review.md)
-are accepted after the condition-bound reference correction. This contract and
-the acceptance scenarios remain subject to review.
+are accepted after the condition-bound reference correction. The contract and
+staged acceptance scenarios were subsequently approved. This design record is
+not approval of newly authored machine annotations or model execution.
 
 Start with the [six worked examples](../../benchmarks/extraction/documents/qualified-claims-review.md),
 then review this contract and the [acceptance scenarios](../testing/qualified_claims_review.md).
-Approve or correct the representation before runtime implementation or new model
-measurements. This design does not change either existing corpus, its hashes,
-the production extractor, the database or current retrieval behavior.
+The original source corpora and legacy extractor/database/retrieval remain
+unchanged. The new extraction path is separate; review its versioned labels
+before any separately authorized measured run.
 
 ## Problem and intended use
 
@@ -43,8 +49,8 @@ no application database. That is audit traceability, not graph ingestion.
 The application controller writes ordinary triples and retains turn logs with
 fact IDs. The current context assembler renders only SPO and local IDs. Although
 SQLite supports JSON properties, metadata is not automatically attached,
-searched or included in context. Approval of this design does not make these
-missing paths operational.
+searched or included in context. The Stage 2 qualified extractor does not make these application
+ingestion/retrieval paths operational.
 
 ## Proposed minimum claim contract
 
@@ -76,6 +82,30 @@ and candidate with an explicit unresolved decision.
 “Not required” does not mean “prohibited.” An unspecified value is not a value
 named Unknown. A recommendation does not become a mandatory requirement.
 Ambiguous negation/modality remains unresolved until a supported mapping exists.
+
+## Reconciled v2 subject and value bindings
+
+The v2 extension preserves literal subject/value text while making coreference
+explicit. `subject_binding` points to a declared local role; optional
+`subject_attribute` names a source-written property in that subject. For example,
+“Their effectiveness” remains literal while the binding identifies the quoted
+administrative controls and the attribute remains “effectiveness.” Text/entity
+values can likewise use `binding` for an anaphor such as “this knowledge.”
+
+Such roles require `antecedents`, each containing a literal mention and its exact
+source span inside claim evidence. “This system” can link to separate quoted
+hexapod and actuator sentences without inventing a composite source name. Role
+keys are snake_case local identifiers; consistent alpha-renaming/reordering of keys and supporting quotes does
+not change structural identity. Different referents or attachments still do.
+These checks prove source occurrence and explicit linkage, not linguistic truth.
+Quantities cannot use entity/coreference bindings; their measurement references
+remain separate. Unknown or ambiguous referents must stay unresolved.
+
+The full annotation set is now version 2, with a
+[preserved submission and disposition record](../../benchmarks/extraction/qualified/reconciliation.md).
+The nine original Accept cases are unchanged semantically; the other 21 are
+reconciled proposals awaiting confirmation. This does not implement graph entity
+resolution, admission, reference-target resolution or applicability reasoning.
 
 ## Small vocabulary and explicit logic
 
@@ -134,7 +164,10 @@ annotation for this source statement. A separate arrangement obligation is also
 required by the passage.
 
 This illustrative JSON shows the logical shape. Labels, field names and wire
-format remain proposed; it is not accepted by the current extractor or parser.
+format below remain illustrative. The executable raw candidate format is defined
+in [claims.py](../../src/models/claims.py) and shown in the
+[new annotation review](../../benchmarks/extraction/qualified/corpus-review.md).
+The enriched example below is not a raw model response.
 The `claim` shown below is an illustrative record enriched by application code
 after candidate validation, not a raw model response. The model proposes the
 reference text and its semantic attachment; code verifies that proposal, assigns
@@ -232,7 +265,7 @@ flowchart LR
     P --> L[Verified evidence link]
     L --> C[Qualified claim]
     X[Extraction/admission event] --> C
-    C --> Q[Scope, conditions, timing and attribution]
+    C --> Q[Scope, bindings, conditions and timing]
     C --> R[Complete retrieval unit]
     L --> R
 ```
@@ -308,12 +341,14 @@ Keep the existing SPO corpora and runner as a legacy diagnostic baseline. Their
 long predicates are legacy labels, not the vocabulary for this proposal. The
 existing SHA acknowledgment is not approval of qualified-claim annotations.
 
-After design review, implement within separately approved steps:
+Implementation status and separately approved steps:
 
-1. Within Stage 2, implement the candidate contract, validator and versioned
-   qualification annotations/runner. Annotate the full selected corpus for
-   coverage, not just the six teaching examples. Keep both raw formats and scores
-   separate, and declare mappings/metrics before held-out model evaluation.
+1. Stage 2 now implements the candidate contract, validator and separate
+   qualification annotations/runner. Reconciled coverage includes all 30 selected
+   passages; revised cases, completeness and aliases require confirmation. Canonical structural
+   metrics keep raw formats and scores separate. No measured run has occurred.
+   General rule applicability is not evaluated; unknown/conflict policy remains
+   later work. See the qualified protocol for exact implementation limits.
 2. In Stage 3, implement ingestion, evidence links, admission and governed claim
    storage. Ingestion must survive retries/restarts without duplicate events or
    lost evidence. This needs explicit changes to the existing controller.

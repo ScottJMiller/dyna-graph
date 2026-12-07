@@ -1785,6 +1785,136 @@ svg #arrow-active path { fill: var(--edge-active); }
       "support": true,
       "x": 1500,
       "y": 4384
+    },
+    {
+      "id": "qualified-models",
+      "label": "claims.py",
+      "path": "src/models/claims.py",
+      "phase": 3,
+      "summary": "Bounded qualified-claim contract",
+      "description": "Define typed values, expression trees, modality, evidence, timing and explicit subject/value bindings with quoted antecedents.",
+      "interfaces": [
+        "Candidates / Claim / Expression",
+        "Value / Timing / Reference"
+      ],
+      "inputs": "Model-proposed source assertions.",
+      "outputs": "Strict candidates; no source identity, admission or database writes.",
+      "notes": "Unknown fields, invalid modality and malformed logical groups fail validation.",
+      "kind": "source",
+      "support": true,
+      "x": 1980,
+      "y": 4384
+    },
+    {
+      "id": "qualified-parser",
+      "label": "claim_parser.py",
+      "path": "src/extraction/claim_parser.py",
+      "phase": 3,
+      "summary": "Ground and score qualified candidates",
+      "description": "Check source spans, numeric pairs, vocabulary and role bindings; enrich reference owners with trusted context and unresolved target status.",
+      "interfaces": [
+        "validate_response()",
+        "fingerprint() / structural_scores()"
+      ],
+      "inputs": "Candidates, source text and public vocabulary.",
+      "outputs": "Validation records, unresolved mapping issues and structural metrics.",
+      "notes": "Mechanical checks do not prove semantic truth. Canonical binding keys are normalized; reference targets stay unresolved.",
+      "kind": "source",
+      "support": true,
+      "x": 2460,
+      "y": 4384
+    },
+    {
+      "id": "qualified-extractor",
+      "label": "claim_extractor.py",
+      "path": "src/extraction/claim_extractor.py",
+      "phase": 3,
+      "summary": "Extract through an injected generator",
+      "description": "Request qualified JSON through a caller-owned async provider and retain at most one correction plus all returned attempts.",
+      "interfaces": [
+        "ClaimExtractor.extract()",
+        "instructions()"
+      ],
+      "inputs": "Source text and the same public contract for every case.",
+      "outputs": "Candidates or an explicit failed extraction with attempt evidence.",
+      "notes": "Model/node independent callback; not wired into the application controller.",
+      "kind": "source",
+      "support": true,
+      "x": 60,
+      "y": 4608
+    },
+    {
+      "id": "qualified-runner",
+      "label": "qualified_runner.py",
+      "path": "benchmarks/extraction/qualified_runner.py",
+      "phase": 8,
+      "summary": "Separate qualified baseline and replay",
+      "description": "Plan by default; gate real execution, pin source/model identity, preserve full attempts and replay complete bundles offline.",
+      "interfaces": [
+        "plan() / run() / analyze()"
+      ],
+      "inputs": "Reviewed annotation hash, source corpus and explicitly authorized provider.",
+      "outputs": "Separate qualified-claims-v2 bundles with raw attempts, source and reconciliation audit evidence.",
+      "notes": "Current optional Ollama adapter uses a separate 8192/2048 context/output budget; no measured run yet.",
+      "kind": "source",
+      "support": true,
+      "x": 540,
+      "y": 4608
+    },
+    {
+      "id": "qualified-tests",
+      "label": "test_qualified_claims.py",
+      "path": "tests/test_qualified_claims.py",
+      "phase": 8,
+      "summary": "Qualified-claim offline regressions",
+      "description": "Test contracts, reviewed qualifiers, coreference, audit records, execution gates, provider budgets and raw replay using synthetic HTTP.",
+      "interfaces": [
+        "86 pytest checks"
+      ],
+      "inputs": "Frozen drafts, fake replies and synthetic HTTP.",
+      "outputs": "Offline regression results.",
+      "notes": "Fixture-perfect outputs are not measured extraction quality.",
+      "kind": "test",
+      "support": true,
+      "x": 1020,
+      "y": 4608
+    },
+    {
+      "id": "qualified-labels",
+      "label": "qualified/annotations.jsonl",
+      "path": "benchmarks/extraction/qualified/annotations.jsonl",
+      "phase": 8,
+      "summary": "30 passages, 99 reconciled claims",
+      "description": "Version 2 preserves nine original Accept decisions and reconciles 21 revised cases; original submission and v1 inputs are retained.",
+      "interfaces": [
+        "manifest.json",
+        "corpus-review.md / README.md"
+      ],
+      "inputs": "Unchanged document sources and reviewed design.",
+      "outputs": "Draft gold structures pending human coverage review.",
+      "notes": "Three source fragments remain unresolved. Revised cases need confirmation; no real model run has occurred.",
+      "kind": "support",
+      "support": true,
+      "x": 1500,
+      "y": 4608
+    },
+    {
+      "id": "qualified-vocabulary",
+      "label": "qualified/vocabulary.json",
+      "path": "benchmarks/extraction/qualified/vocabulary.json",
+      "phase": 8,
+      "summary": "Versioned public vocabulary",
+      "description": "Register short relations, expression fields, bound-role requirements, units and number words.",
+      "interfaces": [
+        "version 2 registry"
+      ],
+      "inputs": "Reviewed domain vocabulary.",
+      "outputs": "The same public extraction vocabulary for every source case.",
+      "notes": "No entity answers or case-specific facts enter the model prompt.",
+      "kind": "support",
+      "support": true,
+      "x": 1980,
+      "y": 4608
     }
   ],
   "edges": [
@@ -2819,6 +2949,54 @@ svg #arrow-active path { fill: var(--edge-active); }
       "target": "ex2-sources",
       "label": "Trace each excerpt to its source",
       "kind": "support"
+    },
+    {
+      "source": "qualified-runner",
+      "target": "qualified-extractor",
+      "label": "Evaluate candidates",
+      "kind": "call"
+    },
+    {
+      "source": "qualified-extractor",
+      "target": "qualified-parser",
+      "label": "Validate every response",
+      "kind": "call"
+    },
+    {
+      "source": "qualified-parser",
+      "target": "qualified-models",
+      "label": "Enforce candidate contracts",
+      "kind": "call"
+    },
+    {
+      "source": "qualified-runner",
+      "target": "client",
+      "label": "Optional bounded Ollama adapter",
+      "kind": "call"
+    },
+    {
+      "source": "qualified-runner",
+      "target": "qualified-labels",
+      "label": "Score frozen qualified labels",
+      "kind": "support"
+    },
+    {
+      "source": "qualified-runner",
+      "target": "qualified-vocabulary",
+      "label": "Load public vocabulary",
+      "kind": "support"
+    },
+    {
+      "source": "qualified-tests",
+      "target": "qualified-runner",
+      "label": "Synthetic run and replay",
+      "kind": "test"
+    },
+    {
+      "source": "qualified-tests",
+      "target": "qualified-parser",
+      "label": "Fidelity and grounding regressions",
+      "kind": "test"
     }
   ],
   "phases": [

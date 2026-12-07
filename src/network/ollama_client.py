@@ -264,9 +264,33 @@ class OllamaClient:
             system=system,
         )
 
+    async def generate_structured(
+        self, prompt: str, *, system: str, node: NodeName = "node2",
+        max_tokens: int = 2048, context_tokens: int = 8192,
+    ) -> GenerationResult:
+        """Separate bounded JSON budget for qualified extraction; no node fallback.
+
+        Existing generate_json limits and defaults remain unchanged. The byte
+        ceiling is conservative for the current byte-level BPE control model;
+        other tokenizer families need their own validated budgeting adapter.
+        """
+        if not isinstance(system, str) or not system.strip():
+            raise ValueError("system must be nonempty")
+        if type(context_tokens) is not int or not 2048 <= context_tokens <= 8192:
+            raise ValueError("context_tokens must be in 2048–8192")
+        if type(max_tokens) is not int or not 1 <= max_tokens <= 4096:
+            raise ValueError("max_tokens must be in 1–4096")
+        if not isinstance(prompt, str) or not prompt.strip():
+            raise ValueError("prompt must be nonempty")
+        if len((prompt + system).encode('utf-8')) + max_tokens + 128 > context_tokens:
+            raise ValueError("complete structured prompt exceeds conservative context budget")
+        return await self._generate(prompt, system=system, node=node,
+                                    allow_fallback=False, max_tokens=max_tokens,
+                                    context_tokens=context_tokens)
+
     async def _generate(
         self, prompt: str, *, node: NodeName, allow_fallback: bool, max_tokens: int,
-        system: str | None = None,
+        system: str | None = None, context_tokens: int = 2048,
     ) -> GenerationResult:
         self.settings.node_url(node)
         if not isinstance(prompt, str) or not prompt.strip():
@@ -285,7 +309,7 @@ class OllamaClient:
                         "model": self.settings.node_model(target), "prompt": prompt,
                         "stream": False, "keep_alive": "5m",
                         **({"format": "json", "system": system} if system is not None else {}),
-                        "options": {"num_predict": max_tokens, "num_ctx": 2048,
+                        "options": {"num_predict": max_tokens, "num_ctx": context_tokens,
                                     "num_thread": self.settings.node_threads(target), "temperature": 0},
                     },
                 )

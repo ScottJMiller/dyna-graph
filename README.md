@@ -14,7 +14,9 @@ controlled and document-derived extraction corpora and an offline-tested runner;
 application behavior is unchanged. Labels await review and the measured baseline
 requires separate execution approval. The next review addresses
 [qualified claims and source provenance](docs/development/qualified-claims.md);
-that representation is proposed and is not yet implemented.
+Stage 2 now implements its extraction contract and a separate
+[qualified benchmark](benchmarks/extraction/qualified/README.md). New annotations
+await review; application graph integration remains later work.
 
 ## The experiment and the framework
 
@@ -416,7 +418,7 @@ Run the functional suite without network access or Ollama:
 python3 -m pytest -q
 ```
 
-Expected: **904 passed, 18 skipped**. The skipped checks require physical LAN
+Expected: **990 passed, 18 skipped**. The skipped checks require physical LAN
 nodes or explicitly requested storage/retrieval timing measurements. The guides
 below provide their exact commands and acceptance criteria. Ordinary offline
 verification makes no model requests.
