@@ -1,0 +1,11 @@
+{
+  "protocol": "capability-corpus-v1",
+  "review_status": "draft-awaiting-review",
+  "cases": 144,
+  "splits": {
+    "development": 72,
+    "confirmation": 72
+  },
+  "corpus_sha256": "ccc15365226128912ade6e0491f78874f89c5993d71f849bd21a1797368b18e7",
+  "vocabulary_sha256": "816bfad6ea9bad6404d71b0b7c26ce1d132ff28995e4d54cfb83a46fdebf048c"
+}

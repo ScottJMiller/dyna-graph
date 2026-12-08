@@ -16,8 +16,13 @@ Stage 4 now adds complete qualified retrieval, explicit dependency bundles,
 soft pruning and guarded recovery; use the
 [Stage 4 protocol](../testing/qualified_claims_stage4.md). Stage 4 was accepted
 on 2026-12-07. Stage 5 now adds a separate gated model-comparison implementation;
-use its [protocol](../testing/qualified_claims_stage5.md). No measured qualified
-run has occurred. Backend/batching comparisons remain Stages 6–7.
+use its [protocol](../testing/qualified_claims_stage5.md). The first measured
+development comparison was interrupted after three completed
+cases failed candidate validation. Its bundle is preserved. The separate
+[guided smoke follow-up](../testing/qualified_claims_stage5_smoke.md) tests schema
+constraints, actionable feedback and unique-quote evidence without changing
+accepted annotations or the historical extractor. Backend/batching comparisons
+remain Stages 6–7.
 
 ## Governing priorities
 
@@ -146,8 +151,22 @@ This does not authorize a model run or validate measured extraction quality.
 Stage 3 was accepted on 2026-12-07; its [approval record](qualified-stage3-approval.json)
 pins the implementation reference. Stage 4 was subsequently accepted; its
 [approval record](qualified-stage4-approval.json) authorizes Stage 5 implementation.
-The Stage 5 tools now await offline verification/approval. That approval does not
+The Stage 5 comparison was approved and development execution authorized.
+The interrupted run prompted a separately authorized guided smoke follow-up.
+Implementation approval alone does not
 authorize model downloads or execution and does not skip the comparison stage.
 Separately approve preparation/development runs, then freeze and approve held-out
 execution. Stage 6 waits for reviewed model-comparison results, including semantic
-and worker-memory evidence. No measured qualified run or model selection exists.
+and worker-memory evidence. No complete qualified model comparison or model selection exists.
+
+## Stage 5 extraction and validation capability profiling
+
+The guided smoke showed that schema validity alone does not establish useful
+extraction. The next Stage 5 step is the [Extraction and Validation Capability Battery](../../benchmarks/extraction/capability/README.md):
+record model/runtime/hardware identity and measure skill-specific fidelity and
+latency, preserving slow-but-correct and operationally unknown outcomes separately.
+Its cases and thresholds are draft review material, with separate development
+and confirmation families. No real battery inference has run. Review the
+[design checklist](../../benchmarks/extraction/capability/design-review.md) and
+[verification protocol](../testing/capability_battery.md). Application runtime,
+existing corpora/results, backend migration and batching remain unchanged.

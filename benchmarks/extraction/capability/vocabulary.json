@@ -1,0 +1,24 @@
+{
+  "relations": [
+    "made_of",
+    "action",
+    "contains",
+    "temperature"
+  ],
+  "fields": [
+    "state",
+    "status",
+    "temperature"
+  ],
+  "units": {
+    "celsius": [
+      "C"
+    ],
+    "hours": [
+      "hours",
+      "hour"
+    ]
+  },
+  "number_words": {},
+  "bound_fields": []
+}

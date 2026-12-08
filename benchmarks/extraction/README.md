@@ -115,4 +115,20 @@ Triplex and legacy NuExtract are excluded from this round. Native templates and
 installed digests are pinned; quality gates precede timing/allocation ranking.
 Default plans make no requests or run directories. Downloads, metadata preflight,
 development execution and held-out execution are explicit separate operations;
-no measured run or model selection has occurred.
+an interrupted initial comparison is retained as diagnostic evidence; no model selection has occurred.
+
+The [guided smoke follow-up](../../docs/testing/qualified_claims_stage5_smoke.md)
+adds a separate 12-case development-only entry point after output-contract failures
+in the first comparison. Run `python3 -m benchmarks.extraction.guided_smoke` for
+an offline plan. Its quote transport normalizes through the accepted claim validator;
+it does not alter existing baseline replay or write graph memory.
+
+## Extraction and Validation Capability Battery
+
+The [draft Extraction and Validation Capability Battery](capability/README.md) profiles extraction fidelity
+and validated latency across controlled workloads on a recorded model/hardware
+configuration. It has 72 development and 72 confirmation cases, a safe offline
+eight-case screening plan, explicit deadlines and operational-unknown accounting.
+Review the [design decisions](capability/design-review.md), source/label sheets
+and [verification protocol](../../docs/testing/capability_battery.md) before
+authorizing inference. No measured capability profiles exist yet.

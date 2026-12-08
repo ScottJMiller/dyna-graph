@@ -1,0 +1,10 @@
+{
+  "protocol": "capability-battery-v1",
+  "seeds": [11, 23, 37],
+  "threads": 4,
+  "context_tokens": 8192,
+  "max_output_tokens": 2048,
+  "request_timeout_seconds": 1200,
+  "latency_targets_seconds": [5, 15, 30, 60, 120, 300],
+  "quality_gates": {"precision": 0.95, "recall": 0.95, "exact_case_accuracy": 0.9}
+}

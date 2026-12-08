@@ -14,8 +14,11 @@ contract, reconciled annotations, ingestion and qualified memory are accepted.
 Stage 5 adds [gated model comparisons](docs/testing/qualified_claims_stage5.md)
 that rank fact preservation before speed and memory. The initial pool uses small
 instruction models; Triplex and legacy NuExtract are excluded from this round.
-Default capstone behavior and published evidence remain intact. No qualified
-model experiment has run; downloads and execution require separate approval.
+Default capstone behavior and published evidence remain intact. An interrupted
+initial comparison exposed output-contract failures; a separate
+[guided development smoke protocol](docs/testing/qualified_claims_stage5_smoke.md)
+tests clearer instructions, schema constraints and exact source quotations.
+Full comparison and held-out execution remain separately gated.
 
 ## The experiment and the framework
 

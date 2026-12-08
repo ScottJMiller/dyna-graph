@@ -319,3 +319,11 @@ Preserve runtime behavior, approved labels, source corpora and published evidenc
 ```
 
 Phase 5 implementation is complete. Please run the verification protocol above. Once verified, reply with 'Approved' or provide error logs to proceed.
+
+## Guided smoke follow-up
+
+After the first measured comparison was interrupted with candidate validation
+failures, use the separate [guided smoke protocol](qualified_claims_stage5_smoke.md)
+to investigate instructions, schema constraints and evidence quotations. The
+original matrix and its interrupted bundle remain unchanged; the smoke does not
+authorize restarting the matrix or advancing to held-out testing.
