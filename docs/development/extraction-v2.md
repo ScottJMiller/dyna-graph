@@ -166,7 +166,41 @@ extraction. The next Stage 5 step is the [Extraction and Validation Capability B
 record model/runtime/hardware identity and measure skill-specific fidelity and
 latency, preserving slow-but-correct and operationally unknown outcomes separately.
 Its cases and thresholds are draft review material, with separate development
-and confirmation families. No real battery inference has run. Review the
+and confirmation families. Four dedicated eight-case development screens have
+completed; they did not establish adequate qualified extraction or select a model.
+No full or confirmation profiles have run. Review the
 [design checklist](../../benchmarks/extraction/capability/design-review.md) and
 [verification protocol](../testing/capability_battery.md). Application runtime,
 existing corpora/results, backend migration and batching remain unchanged.
+
+## Worker-utilization investigation
+
+The next investigation broadens the question from full extraction on a worker to
+which assignments improve the complete memory pipeline. Its six stages are:
+
+1. Repair the measurement baseline: dependent generation fields, source-only
+   prompting, explicit sampler controls and cache diagnostics.
+2. Compare complete extraction, evidence selection, field extraction, candidate
+   checking, specialized work and background work against Node 1 alone.
+3. Optimize promising assignments through model/template/format/quantization
+   comparisons while preserving the same fidelity requirements.
+4. Compare execution backends, available accelerators, batching, concurrency and
+   cache reuse with explicit configuration identities.
+5. Verify ingestion-to-retrieval fidelity, updates, freshness and net coordinator
+   cost, rather than inferring utility from isolated worker throughput.
+6. Automate bounded calibration and task placement using portable capability
+   records and platform/backend adapters.
+
+These are investigation stages, separate from the earlier numbered development
+sequence. Only investigation Stage 1 is currently implemented; its
+[verification protocol](../testing/extraction_baseline_stage1.md) defines controlled
+arms and separate measured-execution gates. Historical protocols and result
+bundles remain unchanged.
+
+Platform independence is an explicit final-system requirement for DynaGraph and
+the profiler: equivalent supported operation across operating systems, model
+backends and node counts. Discovery adapters may be platform-specific, but
+scheduling and capability records must not assume Linux, Proxmox, one GPU API,
+or fixed node identities. Unknown/unavailable measurements remain explicit.
+Recommendations distinguish locally measured evidence from compatibility-based
+candidates, with no mandatory online metadata or cloud inference dependency.

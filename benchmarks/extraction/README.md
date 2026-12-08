@@ -131,4 +131,14 @@ configuration. It has 72 development and 72 confirmation cases, a safe offline
 eight-case screening plan, explicit deadlines and operational-unknown accounting.
 Review the [design decisions](capability/design-review.md), source/label sheets
 and [verification protocol](../../docs/testing/capability_battery.md) before
-authorizing inference. No measured capability profiles exist yet.
+authorizing inference. Dedicated development screens have completed; no full
+capability or confirmation profiles have run, and no model has been selected.
+
+## Worker utilization: baseline repair
+
+The [Stage 1 baseline repair protocol](../../docs/testing/extraction_baseline_stage1.md)
+adds separately versioned control, schema-only, source-only, sampler-only and
+combined diagnostic arms on the existing development sources. It preserves old
+measurements and reports first-pass versus retry fidelity plus native cache
+telemetry. `python3 -m benchmarks.extraction.baseline_runner` is an offline plan.
+No new real-model run is implied by implementation verification.
