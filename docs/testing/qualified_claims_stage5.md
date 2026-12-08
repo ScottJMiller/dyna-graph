@@ -133,12 +133,25 @@ remain pinned, so these are configurations under one recipe, not each model's
 best possible tuning. Ollama's [generation API](https://docs.ollama.com/api/generate)
 describes the native controls.
 
+Metadata identity sorts Ollama parameter lines by parameter name because native
+map serialization can reorder names across requests or restarts. Values and order
+within repeated names remain pinned; original replies remain in the raw audit.
+
 Raw audit files retain load/warmup controls, responses, elapsed times, token/cache
 counters and per-generation /api/ps observations. Scored case wall time includes
 corrections and allocation-observation overhead; model load and calibration are
 separate. An empty resident-model list does not clear OS disk caches or prove a
 cold filesystem. No other workload is evicted. Run on the same reviewed worker;
 its private endpoint is pinned as well as its operator-supplied identity/RAM.
+
+Memory preflight records actual OS-visible bytes in `worker_ram_bytes`. An
+8 GiB VM may expose fewer than 8 billion bytes after guest reservations. In that
+case also record `worker_configured_ram_bytes` from the verified hypervisor
+configuration (8192 MiB = 8589934592 bytes). The gate requires at least 7 GiB
+usable, a documented 8 GiB allocation when usable RAM is below 8 GB, and at least
+1 GiB of usable RAM above the model allocation ceiling. This permits guest
+reservations without accepting a 4 GiB worker. Available memory, host headroom
+and active swapping still require operational review before execution.
 
 The default allocation ceiling is 6 GiB. /api/ps size is **Ollama-reported loaded
 allocation**, not worker process RSS, total system memory or a continuous peak.

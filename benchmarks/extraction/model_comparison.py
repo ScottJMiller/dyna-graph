@@ -115,8 +115,14 @@ def check_lock(lock, design, *, provenance):
         raise ValueError('lock must pin its private worker endpoint')
     ram = lock.get('worker_ram_bytes')
     limit = design['specification']['allocation_limit_bytes']
-    if type(ram) is not int or ram < 8 * 1000**3 or limit >= ram:
-        raise ValueError('worker RAM must meet baseline and exceed the allocation budget')
+    configured = lock.get('worker_configured_ram_bytes')
+    # Guests reserve RAM: an 8 GiB VM can expose less than 8 billion usable bytes.
+    configured_baseline = type(configured) is int and configured >= 8 * 1024**3
+    if (type(ram) is not int or ram < 7 * 1024**3
+            or (ram < 8 * 1000**3 and not configured_baseline)
+            or ram < limit + 1024**3):
+        raise ValueError('worker RAM needs the 8 GB baseline (or documented 8 GiB guest), '
+                         'at least 7 GiB usable and 1 GiB above the allocation budget')
     pins = lock.get('candidates')
     if not isinstance(pins, list) or [p.get('id') for p in pins] != [c['id'] for c in design['specification']['candidates']]:
         raise ValueError('lock candidate inventory differs')

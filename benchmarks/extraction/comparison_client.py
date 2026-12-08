@@ -32,8 +32,14 @@ class NativeGeneration(_GenerationPayload):
 
 def show_identity(show):
     """Pin effective template/renderer, defaults, capabilities and tokenizer metadata."""
-    return {key: show.get(key) for key in ('template', 'system', 'parameters', 'details', 'model_info',
+    identity = {key: show.get(key) for key in ('template', 'system', 'parameters', 'details', 'model_info',
         'capabilities', 'renderer', 'parser', 'template_source', 'projector_info')}
+    parameters = identity['parameters']
+    if isinstance(parameters, str):
+        # Ollama serializes defaults from a map. Preserve order within repeated keys.
+        identity['parameters'] = '\n'.join(sorted(parameters.splitlines(),
+            key=lambda line: line.split(maxsplit=1)[0] if line.strip() else ''))
+    return identity
 
 
 class ComparisonClient(OllamaClient):

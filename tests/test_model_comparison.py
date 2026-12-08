@@ -459,3 +459,39 @@ def test_repeated_blocks_must_cover_whole_candidate_order_rotations(config):
     config.write_text(json.dumps(data))
     with pytest.raises(ValueError, match='rotations'):
         comparison.plan(config)
+
+
+@pytest.mark.parametrize('ram,configured,accepted', [
+    (7784574976, 8 * 1024**3, True),
+    (7784574976, None, False),
+    (3639889920, 8 * 1024**3, False),
+    (8 * 1024**3, None, True),
+    (7 * 1024**3 - 1, 8 * 1024**3, False),
+])
+def test_guest_memory_reservations_require_documented_capacity(config, settings, tmp_path, ram, configured, accepted):
+    """Accept reserved guest memory without admitting undersized workers."""
+    worker = Worker(comparison.specification(config))
+    path = asyncio.run(reviewed(config, worker, settings, tmp_path))
+    lock = json.loads(path.read_text())
+    lock.update(worker_ram_bytes=ram, worker_configured_ram_bytes=configured)
+    design = comparison.plan(config)
+    if accepted:
+        comparison.check_lock(lock, design, provenance='synthetic')
+    else:
+        with pytest.raises(ValueError, match='worker RAM'):
+            comparison.check_lock(lock, design, provenance='synthetic')
+    if accepted:
+        design['specification']['allocation_limit_bytes'] = ram - 1024**3 + 1
+        with pytest.raises(ValueError, match='worker RAM'):
+            comparison.check_lock(lock, design, provenance='synthetic')
+
+
+def test_default_parameter_key_order_does_not_change_model_identity():
+    """Ollama map order can change across requests; values and repeated-key order matter."""
+    from benchmarks.extraction.comparison_client import show_identity
+    first = {'parameters': 'top_k 20\ntop_p 0.95\nstop first\nstop second\n'}
+    reordered = {'parameters': 'stop first\nstop second\ntop_p 0.95\ntop_k 20'}
+    assert show_identity(first) == show_identity(reordered)
+    assert first['parameters'].startswith('top_k')
+    assert show_identity(first) != show_identity({'parameters': reordered['parameters'].replace('20', '21')})
+    assert show_identity(first) != show_identity({'parameters': reordered['parameters'].replace('stop first\nstop second', 'stop second\nstop first')})
