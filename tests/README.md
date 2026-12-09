@@ -18,6 +18,7 @@ against regressions; they do not rerun the completed measured experiments.
 | [test_qualified_claims.py](test_qualified_claims.py) | Qualified candidate contracts, source/quantity/role checks, reference ownership, structural scoring and separate benchmark replay with synthetic providers. |
 | [test_extraction_baseline.py](test_extraction_baseline.py) | Controlled schema/source/sampler arms, native cache telemetry, retry fidelity and baseline replay. |
 | [test_worker_assignments.py](test_worker_assignments.py) | Role composition, grounded handoffs, checking, deterministic controls, queue readiness and native replay. |
+| [test_response_formats.py](test_response_formats.py) | Compact-record roundtrips, YAML/delimited parsing, all candidate/format cells, first-pass budgets, native audit and gated expansion. |
 | [conftest.py](conftest.py) | Shared environment isolation, default settings and explicit hardware-test options. |
 | [fixtures/](fixtures/) | Saved malformed model replies used by failure regressions. |
 
@@ -27,13 +28,16 @@ From the repository root:
 
 ```bash
 source .venv/bin/activate
+python3 -m pip install -r benchmarks/extraction/requirements-formats.txt
 python3 -m pytest --collect-only -q
 python3 -m pytest -q
 ```
 
-Expected: **1411 tests collected**; **1393 passed, 18 skipped** in the ordinary
+Expected: **1494 tests collected**; **1476 passed, 18 skipped** in the ordinary
 run. This includes the qualified memory, model comparison, capability, baseline
-and worker-assignment regressions added after the capstone. Existing hardware
+worker-assignment and response-format regressions added after the capstone.
+The YAML parser is a separately pinned benchmark dependency; application runtime
+requirements are unchanged. Existing hardware
 opt-ins remain unchanged.
 No real model requests occur during the ordinary offline suite.
 

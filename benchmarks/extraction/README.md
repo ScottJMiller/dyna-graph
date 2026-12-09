@@ -157,3 +157,17 @@ source requirements and final scorer; no application graph is written.
 role metadata/hardware review, separately approved one-arm execution and offline
 matched comparison. No real assignment run or production selection is implied
 by implementation verification.
+
+## Response-format screen
+
+The [compact-record design](../../docs/development/response_formats.md) adds a
+matched JSON/YAML/delimited response comparison, plus a separate native JSON-schema
+arm. Node 1 deterministically reconstructs the existing qualified contract. The
+four worker candidates and coordinator reference each have a three-passage,
+first-pass screen with 512 output tokens and a 60-second request limit.
+
+Install the optional benchmark dependency from `requirements-formats.txt`, then
+run `python3 -m benchmarks.extraction.format_runner` for an offline 20-cell plan.
+The [verification guide](../../docs/testing/response_formats_stage3.md) covers
+metadata review, individual cell execution, matched replay and gated seven-case
+expansion. Request-format changes and model selection remain later work.

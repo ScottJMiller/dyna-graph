@@ -194,10 +194,14 @@ which assignments improve the complete memory pipeline. Its six stages are:
 These are investigation stages, separate from the earlier numbered development
 sequence. Investigation Phase 1 was verified and accepted. Its
 [baseline protocol](../testing/extraction_baseline_stage1.md) remains unchanged.
-Phase 2 now implements [worker assignment comparisons](worker_assignments.md)
-with [dedicated verification](../testing/worker_assignments_stage2.md), pending
-review. Measured model execution and later investigation phases remain separate
-approval decisions. Historical protocols and result bundles remain unchanged.
+Phase 2 assignment tools were verified and accepted. The initial measured
+coordinator/worker comparison exposed worker output burden and validation
+failures; its private bundles remain unchanged. Phase 3 now implements the
+[response-format screen](response_formats.md) with
+[dedicated verification](../testing/response_formats_stage3.md), pending review.
+It compares one compact record contract across JSON, restricted YAML and delimited
+responses, with a separate JSON-schema arm. Request presentation stays fixed.
+Measured execution and later investigation phases remain separate approval decisions. Historical protocols and result bundles remain unchanged.
 
 Platform independence is an explicit final-system requirement for DynaGraph and
 the profiler: equivalent supported operation across operating systems, model
