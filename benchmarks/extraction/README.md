@@ -142,3 +142,18 @@ combined diagnostic arms on the existing development sources. It preserves old
 measurements and reports first-pass versus retry fidelity plus native cache
 telemetry. `python3 -m benchmarks.extraction.baseline_runner` is an offline plan.
 No new real-model run is implied by implementation verification.
+
+## Worker utilization: task assignments
+
+The [Phase 2 assignment design](../../docs/development/worker_assignments.md)
+compares coordinator-only extraction with complete worker extraction, evidence
+selection, grouped fields, candidate checking, specialist routing and a FIFO
+background burst. Deterministic and deterministic-first controls test whether
+model delegation is needed for narrow easy inputs. All arms retain the same
+source requirements and final scorer; no application graph is written.
+
+`python3 -m benchmarks.extraction.assignment_runner` plans offline. The
+[verification guide](../../docs/testing/worker_assignments_stage2.md) describes
+role metadata/hardware review, separately approved one-arm execution and offline
+matched comparison. No real assignment run or production selection is implied
+by implementation verification.

@@ -192,10 +192,12 @@ which assignments improve the complete memory pipeline. Its six stages are:
    records and platform/backend adapters.
 
 These are investigation stages, separate from the earlier numbered development
-sequence. Only investigation Stage 1 is currently implemented; its
-[verification protocol](../testing/extraction_baseline_stage1.md) defines controlled
-arms and separate measured-execution gates. Historical protocols and result
-bundles remain unchanged.
+sequence. Investigation Phase 1 was verified and accepted. Its
+[baseline protocol](../testing/extraction_baseline_stage1.md) remains unchanged.
+Phase 2 now implements [worker assignment comparisons](worker_assignments.md)
+with [dedicated verification](../testing/worker_assignments_stage2.md), pending
+review. Measured model execution and later investigation phases remain separate
+approval decisions. Historical protocols and result bundles remain unchanged.
 
 Platform independence is an explicit final-system requirement for DynaGraph and
 the profiler: equivalent supported operation across operating systems, model

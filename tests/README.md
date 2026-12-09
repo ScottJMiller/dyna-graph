@@ -16,6 +16,8 @@ against regressions; they do not rerun the completed measured experiments.
 | [test_integrated.py](test_integrated.py) | Integrated four-condition protocol, failures, governance traces, accounting and figures using synthetic HTTP. |
 | [test_extraction_benchmark.py](test_extraction_benchmark.py) | Controlled and document-derived corpora, source provenance, whole-document splits, execution gates, scoring, raw-attempt accounting and offline replay using synthetic HTTP. |
 | [test_qualified_claims.py](test_qualified_claims.py) | Qualified candidate contracts, source/quantity/role checks, reference ownership, structural scoring and separate benchmark replay with synthetic providers. |
+| [test_extraction_baseline.py](test_extraction_baseline.py) | Controlled schema/source/sampler arms, native cache telemetry, retry fidelity and baseline replay. |
+| [test_worker_assignments.py](test_worker_assignments.py) | Role composition, grounded handoffs, checking, deterministic controls, queue readiness and native replay. |
 | [conftest.py](conftest.py) | Shared environment isolation, default settings and explicit hardware-test options. |
 | [fixtures/](fixtures/) | Saved malformed model replies used by failure regressions. |
 
@@ -29,9 +31,10 @@ python3 -m pytest --collect-only -q
 python3 -m pytest -q
 ```
 
-Expected: **1008 tests collected**; **990 passed, 18 skipped** in the ordinary
-run. The 53 SPO benchmark checks and 86 qualified-claim checks supplement the
-851 capstone checks. Existing hardware opt-ins remain unchanged.
+Expected: **1411 tests collected**; **1393 passed, 18 skipped** in the ordinary
+run. This includes the qualified memory, model comparison, capability, baseline
+and worker-assignment regressions added after the capstone. Existing hardware
+opt-ins remain unchanged.
 No real model requests occur during the ordinary offline suite.
 
 Examples of focused offline checks:
