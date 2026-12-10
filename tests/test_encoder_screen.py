@@ -58,8 +58,14 @@ def test_rejects_unreviewed_packets(tmp_path,cases,mutation):
     with pytest.raises(ValueError):runner.read_requests(path)
 
 
-def test_native_shape_reconstructs_complete_description(cases):
-    case=cases[0];result=p.evaluate(material(case['source']),case)
+@pytest.mark.parametrize('categorical_offsets',[True,False])
+def test_native_shape_reconstructs_complete_description(cases,categorical_offsets):
+    case=cases[0];raw=material(case['source'])
+    if not categorical_offsets:
+        for key in p.CHOICES:
+            if key in raw['material'][0]:
+                raw['material'][0][key].pop('start');raw['material'][0][key].pop('end')
+    result=p.evaluate(raw,case)
     assert result['status']=='valid' and result['quality']['exact']
     assert set(result['candidates'])=={'claims','unresolved'}
 
@@ -235,3 +241,8 @@ def test_complete_passage_score_catches_missing_nonnumeric_assertion(cases):
     assert result['status']=='valid'  # A bounded heuristic cannot prove complete coverage.
     assert result['quality']['tp']==1 and result['quality']['fn']==1
     assert not result['quality']['exact']
+
+
+def test_partial_categorical_anchor_is_rejected():
+    value=label('positive');del value['end']
+    with pytest.raises(ClaimValidationError):p.choice(value,'polarity')

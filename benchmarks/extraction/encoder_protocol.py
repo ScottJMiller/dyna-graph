@@ -87,11 +87,14 @@ def span(value,source):
 
 
 def choice(value,name):
-    if not isinstance(value,dict) or set(value)!={'text','confidence','start','end'} or value['text'] not in CHOICES[name]:
+    if (not isinstance(value,dict) or set(value) not in ({'text','confidence'}, {'text','confidence','start','end'})
+            or value['text'] not in CHOICES[name]):
         raise ClaimValidationError('missing or invalid categorical field: '+name)
     confidence(value['confidence'])
-    # Categorical offsets point to an anchor or schema label, not quoted evidence.
-    if any(type(value[k]) is not int for k in ('start','end')) or not 0<=value['start']<=value['end']:
+    # Native categorical labels may omit offsets. When supplied, they locate an
+    # anchor or schema label, not quoted evidence.
+    if 'start' in value and (any(type(value[k]) is not int for k in ('start','end'))
+            or not 0<=value['start']<=value['end']):
         raise ClaimValidationError('invalid categorical anchor offsets')
     return value['text']
 

@@ -1,5 +1,11 @@
 # Revised investigation — Phase 2: encoder screen verification
 
+Execution update (2026-12-10): the approved screen completed. See the
+[result report and frozen/corrected replay commands](../development/encoder-screen-001.md).
+The native categorical-reader correction adds two software regressions; the final
+focused suite passed 75 tests. The historical full-run observation below remains
+unchanged; the new full count is an expectation, not a repeated full run.
+
 This step records acceptance of the reconciled 51-case revision-2 corpus and adds
 one local encoder screen. [Design and limitations](../../benchmarks/extraction/encoder/README.md).
 It does not run models, install dependencies, download weights, change private
@@ -34,8 +40,8 @@ escalation, empty-gold accounting, input-limit rejection without truncation,
 explicit execution gates, subprocess deadlines/cleanup and partial-run replay.
 Synthetic native-shaped responses are software tests, not model performance.
 Ordinary commands must not import torch, Transformers or GLiNER2. No extra package
-is needed to run these tests. Expected dedicated result: **73 passed** (38 encoder and 35 corpus tests).
-Expected full suite: **1616 passed, 18 skipped** (1634 collected).
+is needed to run these tests. Expected dedicated result: **75 passed** (40 encoder and 35 corpus tests).
+Expected full suite: **1618 passed, 18 skipped** (1636 collected).
 
 Verification performed: the full run passed **1606 tests with 18 skips** in
 11 minutes 37 seconds. It collected before ten additional qualified/numeric

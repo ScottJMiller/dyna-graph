@@ -1,9 +1,10 @@
 # Encoder extraction screen — revised investigation, Phase 2
 
-Status: implementation for review; **no native model result yet**. This is an
+Status: **initial native screen complete**; [results and reader correction](../../../docs/development/encoder-screen-001.md). This is an
 isolated development experiment, not a production extraction replacement.
 The [revision-2 corpus acceptance](../generalization/reviews/approval-001.json)
-authorizes implementation; downloads and native execution require a separate gate.
+authorized implementation. Native execution was subsequently approved and completed;
+new experiments still require a separately reviewed export and execution gate.
 
 ## Candidate and supported API
 
@@ -19,7 +20,8 @@ supports `AutoExtractor.from_pretrained` with a local checkpoint and grouped
 span-only loader is not used. The inspected wheel SHA256 is
 `649ec00350a2c337640ac980d5dd1b5a44402aaa59cdca9a4619b11f13d9d803`.
 Published source inspection and a torch-free schema-builder check are complete;
-full dependency resolution, native loading and model quality are **not tested**.
+the approved native profile has now resolved and executed on Python 3.14.4.
+The fixed schema delivered zero usable facts; see the result report before model selection.
 The optional direct dependency pins are not a complete transitive environment lock.
 The execution identity records their installed versions; retain `pip freeze` too.
 
@@ -50,8 +52,9 @@ numeric forms escalate. The screen does not generate unresolved records itself.
 A missing-value `Unknown` escalates; a literal `Unknown Sensor` name is allowed.
 
 Every accepted field has an exact original-source span and confidence >= 0.5.
-Record confidence has the same threshold. Categorical offsets are native anchor
-locations, **not evidence that the label appears in the text**. Each span must
+Record confidence has the same threshold. Categorical labels may omit offsets. When present, offsets are native anchor
+locations, **not evidence that the label appears in the text**. Both supported
+forms are accepted; a partial anchor is rejected. Each span must
 fit within its record's evidence. Numeric coverage and source cue checks reject
 some omitted qualifiers; they cannot prove that all assertions survived or that
 a qualifier belongs to the right assertion. The existing complete semantic scorer
