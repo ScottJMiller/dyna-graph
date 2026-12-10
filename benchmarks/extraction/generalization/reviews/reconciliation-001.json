@@ -1,0 +1,25 @@
+{
+  "protocol": "generalization-review-reconciliation-v1",
+  "approval": false,
+  "note": "Submitted recommendations are review feedback, not final user acceptance. No model execution authorized.",
+  "aliases": {
+    "gen-dev-unsupported-after-supported": "gen-dev-router-unsupported-tail"
+  },
+  "source_texts_changed": 0,
+  "canonical_annotations_changed": 0,
+  "source_hash": {
+    "previous": "SHA256 of JSON-encoded string: UTF-8, ensure_ascii=False, sorted keys, compact separators, no trailing newline",
+    "current": "SHA256 of exact source.encode(\"utf-8\"), without a trailing newline",
+    "explanation": "Old values were internally consistent but misleadingly named source_sha256; this was not corrupt source data."
+  },
+  "task_hash": "SHA256 of canonical JSON {message: source, task_scope: focus}; not a complete inference-cache identity",
+  "span_policy": "Existing passage-wide claim evidence unchanged. Future clause ownership metrics need separately reviewed labels and scoring; canonical semantic scoring ignores evidence offsets.",
+  "case_notes": {
+    "gen-dev-router-unsupported-tail": "Renamed from gen-dev-unsupported-after-supported. The second assertion is router-unsupported but vocabulary-supported. Both claims remain required; no partial success.",
+    "gen-dev-clear-pronoun": "Binding convention confirmed: keep literal They, bind its local role to source-backed Operator Mina. Canonical scoring checks binding ownership and normalizes local role names; it does not substitute surface subjects.",
+    "gen-dev-ambiguous-pronoun": "Review recommends Accept. Conservative ambiguous/unresolved policy retained; final inclusion decision remains Pending.",
+    "gen-dev-formatting-noise": "Review recommends Accept. Punctuation-only input retains no claims or unresolved fragments; pipeline abstention still is not validated success.",
+    "gen-dev-unknown-proper-name": "Review recommends Accept. Unknown Sensor remains the literal identifier; no production blocklist change.",
+    "gen-dev-unknown-material": "Explicitly missing material remains unresolved/unspecified; it is distinct from a proper equipment name."
+  }
+}

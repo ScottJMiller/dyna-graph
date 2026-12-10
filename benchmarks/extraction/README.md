@@ -171,3 +171,34 @@ run `python3 -m benchmarks.extraction.format_runner` for an offline 20-cell plan
 The [verification guide](../../docs/testing/response_formats_stage3.md) covers
 metadata review, individual cell execution, matched replay and gated seven-case
 expansion. Request-format changes and model selection remain later work.
+
+## Literal-copy microtasks
+
+The [Phase 4 design](../../docs/development/microtasks.md) follows the unsuccessful
+compact-record screen with a smaller literal-copy contract. It compares bundled
+and split requests, each with/without invented demonstrations, across the same
+five model configurations. The controller constructs canonical claims and owning
+evidence spans; canonical validation/scoring remain unchanged.
+
+`python3 -m benchmarks.extraction.microtask_runner` plans 20 cells offline.
+`--deterministic` reports the narrow source parser's model-free control. That
+parser already solves the three screen passages, so matching it does not establish
+a model advantage or general extraction capability. See the
+[verification guide](../../docs/testing/microtasks_stage4.md) before separately
+authorizing metadata inspection or inference. No measured microtask run or
+production change is implied by implementation verification.
+
+## Broader development corpus
+
+The [revised investigation order](../../docs/development/extraction-next.md)
+begins by expanding sources before adding an encoder or changing runtimes. Its
+[draft review corpus](generalization/README.md) has 30 new synthetic cases,
+three unchanged microtask anchors and 18 accepted development document excerpts.
+The frozen parser and Llama 1B configuration remain controls; unsupported sources
+stay visible in routing-coverage accounting. No model inference is included.
+
+Run `python3 -m benchmarks.extraction.generalization_corpus` for offline checks,
+or add `--coverage` for the deterministic routing report. Review the
+[cards](generalization/corpus-review.md) and
+[verification protocol](../../docs/testing/generalization_stage1.md) before
+any new measurements. This is development material, not new held-out evidence.

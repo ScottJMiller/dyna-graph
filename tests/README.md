@@ -19,6 +19,8 @@ against regressions; they do not rerun the completed measured experiments.
 | [test_extraction_baseline.py](test_extraction_baseline.py) | Controlled schema/source/sampler arms, native cache telemetry, retry fidelity and baseline replay. |
 | [test_worker_assignments.py](test_worker_assignments.py) | Role composition, grounded handoffs, checking, deterministic controls, queue readiness and native replay. |
 | [test_response_formats.py](test_response_formats.py) | Compact-record roundtrips, YAML/delimited parsing, all candidate/format cells, first-pass budgets, native audit and gated expansion. |
+| [test_microtasks.py](test_microtasks.py) | Source-only task routing, literal-copy reconstruction, split/bundled and example controls, shared deadlines, all candidate/arm cells and native replay. |
+| [test_extraction_generalization.py](test_extraction_generalization.py) | Broader development annotations, source provenance, qualifier ownership, minimal pairs, frozen routing coverage and draft-review boundaries. |
 | [conftest.py](conftest.py) | Shared environment isolation, default settings and explicit hardware-test options. |
 | [fixtures/](fixtures/) | Saved malformed model replies used by failure regressions. |
 
@@ -33,9 +35,9 @@ python3 -m pytest --collect-only -q
 python3 -m pytest -q
 ```
 
-Expected: **1494 tests collected**; **1476 passed, 18 skipped** in the ordinary
+Expected: **1596 tests collected**; **1578 passed, 18 skipped** in the ordinary
 run. This includes the qualified memory, model comparison, capability, baseline
-worker-assignment and response-format regressions added after the capstone.
+worker-assignment, response-format, literal-microtask and corpus-generalization regressions added after the capstone.
 The YAML parser is a separately pinned benchmark dependency; application runtime
 requirements are unchanged. Existing hardware
 opt-ins remain unchanged.

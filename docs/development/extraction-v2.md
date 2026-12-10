@@ -196,12 +196,29 @@ sequence. Investigation Phase 1 was verified and accepted. Its
 [baseline protocol](../testing/extraction_baseline_stage1.md) remains unchanged.
 Phase 2 assignment tools were verified and accepted. The initial measured
 coordinator/worker comparison exposed worker output burden and validation
-failures; its private bundles remain unchanged. Phase 3 now implements the
-[response-format screen](response_formats.md) with
-[dedicated verification](../testing/response_formats_stage3.md), pending review.
-It compares one compact record contract across JSON, restricted YAML and delimited
-responses, with a separate JSON-schema arm. Request presentation stays fixed.
-Measured execution and later investigation phases remain separate approval decisions. Historical protocols and result bundles remain unchanged.
+failures; its private bundles remain unchanged. Phase 3's
+[response-format screen](response_formats.md) was approved and executed across all
+20 candidate/format cells. Of 60 planned passage opportunities, 41 were attempted:
+24 wire failures, four canonical-contract failures and 13 timeouts, with no exact
+delivery; 19 opportunities remained unattempted under its stop rule. Private
+evidence remains unchanged. These are diagnostic counts across separate hardware
+strata, not a pooled model accuracy estimate.
+
+Investigation Phase 4's [literal-copy microtasks](microtasks.md) were approved
+and executed across all 20 cells and 60 passage opportunities, without timeout.
+Llama 1B with bundled requests and examples delivered all three passages exactly
+at about 7.9 seconds per passage. The deterministic template control also solves
+these forms, so model parity alone does not justify delegation or establish
+general extraction capability.
+
+The user accepted a [revised order](extraction-next.md): broaden the development
+corpus, screen one encoder, compare backends using the same Llama 1B artifact,
+then assess one specialized extractor. The revised Phase 1 now adds a separate
+[draft corpus and routing review](../../benchmarks/extraction/generalization/README.md)
+with [offline verification](../testing/generalization_stage1.md). It does not
+change the frozen controls or run inference. Annotation review, new experiment
+implementation and measured execution remain separate gates. Historical protocols,
+source snapshots, labels and result bundles remain unchanged.
 
 Platform independence is an explicit final-system requirement for DynaGraph and
 the profiler: equivalent supported operation across operating systems, model

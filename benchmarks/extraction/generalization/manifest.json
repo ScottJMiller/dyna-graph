@@ -1,0 +1,66 @@
+{
+  "protocol": "extraction-generalization-corpus-v1",
+  "review_status": "draft-awaiting-human-review",
+  "split": "development",
+  "new_synthetic_cases": 30,
+  "anchor_cases": 3,
+  "document_cases": 18,
+  "total_cases": 51,
+  "cases_sha256": "c99cf22616ac7923f16ab43ed73a423f5e35504b2fb706e2f269013be7014401",
+  "dependencies": {
+    "benchmarks/extraction/microtask_protocol.py": "5c993a9b09317ddac2a3b4634c6c40b298f20ee7ea740e85ae0f8ffe56f20c2e",
+    "benchmarks/extraction/microtask_runner.py": "65fc2c5a2be6a95885fc1c88467769e1e172c1f134c4e5e7a4bbed7033df97a6",
+    "benchmarks/extraction/qualified/annotations.jsonl": "1e23729fa4a2745f4bc5c577e5d28dad889a5bbe14a4f55edd801d827fa89d44",
+    "benchmarks/extraction/qualified/vocabulary.json": "d4d1c82044b9dffc946f31274dfa46a5273aae818d2043b324ac938bb151d54a",
+    "benchmarks/extraction/qualified/manifest.json": "ec0e9d1c3eeef5d55929669da96ef5b6f79a9b7f6eae39e3b549de0c8b9449d8",
+    "benchmarks/extraction/qualified/reviews/approval-2026-12-07.json": "17c296da99e0922c2f1c03c722d4c0714b9059c9443449e72f83320becaffa09",
+    "benchmarks/extraction/documents/corpus.jsonl": "469dab1d673681e3b617096325d4e4698bed83cf0b56753c606c216bf98f7ef2",
+    "benchmarks/extraction/documents/corpus-manifest.json": "9008fac92ab40da11ddd53b2fb911ab305b9181395b6c2a8af23ae26ae6c3da3",
+    "benchmarks/extraction/documents/sources.json": "0814b90eda658e7f2c04a60a195256b2e00fbd101068597cfc14fd66ed748e6f",
+    "benchmarks/extraction/documents/sources/osha.txt": "065975bd5277d0186393f0af3f9a2430c293063e2d48b740fe48300db6acca71",
+    "benchmarks/extraction/documents/sources/fda.txt": "c7b09efaeb6b6c4f79f48e29b493aaa38c5962bada71260db371249ca392a622",
+    "benchmarks/extraction/documents/sources/niosh.txt": "b311506ba8bcba562aace9f6ade735c38674d4353960080375dfe8eb76f28426"
+  },
+  "anchor_design_sha256": "9b7e1e676bd952fab2aa29035d9854ba0413deacd0ea0420084800d475b92a25",
+  "controls": {
+    "arm": "bundled_examples",
+    "candidate": {
+      "id": "llama32-1b",
+      "model": "llama3.2:1b-instruct-q4_K_M",
+      "quantization": "Q4_K_M",
+      "thinking": false,
+      "role": "worker",
+      "node": "node2",
+      "threads": 4
+    },
+    "model_digest": "22bc6b92eb0160c4629782fca05a9032c59d306ab2058b7dacc8a4644fbafa02",
+    "server_version": "0.40.21",
+    "sampler": {
+      "temperature": 0,
+      "repeat_penalty": 1.1,
+      "repeat_last_n": 64,
+      "presence_penalty": 0,
+      "frequency_penalty": 0,
+      "top_k": 0,
+      "top_p": 1,
+      "min_p": 0
+    },
+    "context_tokens": 8192,
+    "timeout_seconds_per_passage": 60,
+    "tokens_per_fact": 128,
+    "system_sha256": "79c26aa0144b2229cd0bac3fa2699647d2e5318b83ab08ce5edf8bbd3ada7ae5"
+  },
+  "note": "Development expansion only. New synthetic labels and inclusion policy need human review. Existing document labels remain accepted and unchanged. No model execution or genuine held-out evaluation.",
+  "revision": 2,
+  "provenance_hashing": {
+    "source_sha256": "sha256-utf8-exact-v1",
+    "task_sha256": "sha256-canonical-source-scope-v1"
+  },
+  "review_artifacts": {
+    "reviews/draft-001/cases.jsonl": "d0c221e0bb3ad72518abd391f1e3d8f3ca7b4c06797fa58ad13bc66be35fd52c",
+    "reviews/draft-001/corpus-review.md": "2939015c4ff5fb849787b23213e8172dc4c17c0a1eca60f5d51afe1b692177c3",
+    "reviews/draft-001/manifest.json": "e7798678c13a6b0897458f070aa79ee1bce58577e4cd7bc7a5c3ab794fe43dfb",
+    "reviews/reconciliation-001.json": "69080cb30bde1700c94e2527e560ec324338715edb9eb2b7219ee865bb08b153",
+    "reviews/review-notes-001.md": "c88ff2cf83ef4991971e0ec3a881887e27ecdc6361b0a532fdf261aa86a6da40"
+  }
+}
