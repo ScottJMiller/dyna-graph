@@ -1,0 +1,548 @@
+{
+  "protocol": "encoder-span-probe-v1",
+  "revision": 1,
+  "annotation_status": "provisional-pre-run-diagnostic",
+  "smokes": [
+    {
+      "id": "published-entities",
+      "task": "native_entities",
+      "source": "Apple CEO Tim Cook announced iPhone 15 in Cupertino yesterday.",
+      "reference": "https://huggingface.co/fastino/gliner2.5-small-v1",
+      "expected": {
+        "company": [
+          {
+            "text": "Apple",
+            "start": 0,
+            "end": 5
+          }
+        ],
+        "person": [
+          {
+            "text": "Tim Cook",
+            "start": 10,
+            "end": 18
+          }
+        ],
+        "product": [
+          {
+            "text": "iPhone 15",
+            "start": 29,
+            "end": 38
+          }
+        ],
+        "location": [
+          {
+            "text": "Cupertino",
+            "start": 42,
+            "end": 51
+          }
+        ]
+      }
+    },
+    {
+      "id": "published-purchase",
+      "task": "native_purchase",
+      "source": "Alice bought apples and Bob bought oranges.",
+      "reference": "https://huggingface.co/fastino/gliner2.5-small-v1#structured-records",
+      "expected": [
+        {
+          "buyer": {
+            "text": "Alice",
+            "start": 0,
+            "end": 5
+          },
+          "item": {
+            "text": "apples",
+            "start": 13,
+            "end": 19
+          }
+        },
+        {
+          "buyer": {
+            "text": "Bob",
+            "start": 24,
+            "end": 27
+          },
+          "item": {
+            "text": "oranges",
+            "start": 35,
+            "end": 42
+          }
+        }
+      ]
+    }
+  ],
+  "development": [
+    {
+      "id": "gen-dev-material-template",
+      "source_sha256": "9d3bf8d25b5df36ad54ab002b9292880cadbd596ef77d14b66fd160fbbafdede",
+      "spans": {
+        "equipment": [
+          {
+            "text": "Module Alder",
+            "start": 0,
+            "end": 12
+          }
+        ],
+        "material": [
+          {
+            "text": "steel",
+            "start": 24,
+            "end": 29
+          }
+        ],
+        "temperature": [],
+        "action": []
+      }
+    },
+    {
+      "id": "gen-dev-two-materials-template",
+      "source_sha256": "70609741f20619e22e5e2d6519c09aab0e4b992b17181dae45fde83fd1d4028e",
+      "spans": {
+        "equipment": [
+          {
+            "text": "Module Alder",
+            "start": 0,
+            "end": 12
+          },
+          {
+            "text": "Module Birch",
+            "start": 31,
+            "end": 43
+          }
+        ],
+        "material": [
+          {
+            "text": "steel",
+            "start": 24,
+            "end": 29
+          },
+          {
+            "text": "ceramic",
+            "start": 55,
+            "end": 62
+          }
+        ],
+        "temperature": [],
+        "action": []
+      }
+    },
+    {
+      "id": "gen-dev-bound-template",
+      "source_sha256": "7a672145a4c258eb5367c25149a3affca44ed689aa647f901ec0f79e0920f2f6",
+      "spans": {
+        "equipment": [
+          {
+            "text": "Module Alder",
+            "start": 26,
+            "end": 38
+          }
+        ],
+        "material": [],
+        "temperature": [
+          {
+            "text": "40 C",
+            "start": 63,
+            "end": 67
+          }
+        ],
+        "action": []
+      }
+    },
+    {
+      "id": "gen-dev-prohibition-template",
+      "source_sha256": "09b378fb7ac1e4c43af67af95b7fa82c71c3cb1c3cb3efca8a819b50fa38e86e",
+      "spans": {
+        "equipment": [
+          {
+            "text": "Module Alder",
+            "start": 0,
+            "end": 12
+          }
+        ],
+        "material": [],
+        "temperature": [],
+        "action": [
+          {
+            "text": "be opened",
+            "start": 22,
+            "end": 31
+          }
+        ]
+      }
+    },
+    {
+      "id": "gen-dev-mixed-template",
+      "source_sha256": "7829e42dd52c73ed7850deb0da5452de0aab932533c64f418dc77830e6567608",
+      "spans": {
+        "equipment": [
+          {
+            "text": "Module Alder",
+            "start": 26,
+            "end": 38
+          },
+          {
+            "text": "Module Alder",
+            "start": 69,
+            "end": 81
+          }
+        ],
+        "material": [],
+        "temperature": [
+          {
+            "text": "40 C",
+            "start": 63,
+            "end": 67
+          }
+        ],
+        "action": [
+          {
+            "text": "be opened",
+            "start": 91,
+            "end": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "gen-dev-signed-decimal-template",
+      "source_sha256": "6713a483d480a3ad16ae81f25f0d1f9c02780d2087cc8260d1a29f5ed73f1113",
+      "spans": {
+        "equipment": [
+          {
+            "text": "Module Birch",
+            "start": 24,
+            "end": 36
+          }
+        ],
+        "material": [],
+        "temperature": [
+          {
+            "text": "-2.5 C",
+            "start": 61,
+            "end": 67
+          }
+        ],
+        "action": []
+      }
+    },
+    {
+      "id": "gen-dev-paraphrase-consists",
+      "source_sha256": "87a0ecc3fd2e01d9503be0cfe71a965f880766ae9633c73314fec2df05882049",
+      "spans": {
+        "equipment": [
+          {
+            "text": "Module Alder",
+            "start": 0,
+            "end": 12
+          }
+        ],
+        "material": [
+          {
+            "text": "steel",
+            "start": 25,
+            "end": 30
+          }
+        ],
+        "temperature": [],
+        "action": []
+      }
+    },
+    {
+      "id": "gen-dev-conditional-action",
+      "source_sha256": "f82d98cf0a02ec69bd58480958ae04523208448bb0990fd003b40c2cf287f798",
+      "spans": {
+        "equipment": [
+          {
+            "text": "Module Alder",
+            "start": 51,
+            "end": 63
+          }
+        ],
+        "material": [],
+        "temperature": [],
+        "action": [
+          {
+            "text": "inspect Module Alder",
+            "start": 43,
+            "end": 63
+          }
+        ]
+      }
+    },
+    {
+      "id": "gen-dev-condition-any",
+      "source_sha256": "b8bb032a944d64a9422c29a9f57eb8e4edea711a972a4d99e6695c64dd592eb2",
+      "spans": {
+        "equipment": [
+          {
+            "text": "Module Alder",
+            "start": 76,
+            "end": 88
+          }
+        ],
+        "material": [],
+        "temperature": [],
+        "action": [
+          {
+            "text": "inspect Module Alder",
+            "start": 68,
+            "end": 88
+          }
+        ]
+      }
+    },
+    {
+      "id": "gen-dev-temporal-before",
+      "source_sha256": "7620c5de9c82bdd627251c8a74a5a6c709c29f8fd72b02b8b48d83b36212c564",
+      "spans": {
+        "equipment": [
+          {
+            "text": "Module Alder",
+            "start": 27,
+            "end": 39
+          },
+          {
+            "text": "Module Alder",
+            "start": 55,
+            "end": 67
+          }
+        ],
+        "material": [],
+        "temperature": [],
+        "action": [
+          {
+            "text": "inspect Module Alder",
+            "start": 19,
+            "end": 39
+          },
+          {
+            "text": "opening Module Alder",
+            "start": 47,
+            "end": 67
+          }
+        ]
+      }
+    },
+    {
+      "id": "gen-dev-unknown-proper-name",
+      "source_sha256": "a79b9ca077f06d1133c4f3ffe9d7f3c42bb6910c598ca27b561943ce47bf2046",
+      "spans": {
+        "equipment": [
+          {
+            "text": "Unknown Sensor",
+            "start": 0,
+            "end": 14
+          }
+        ],
+        "material": [
+          {
+            "text": "steel",
+            "start": 26,
+            "end": 31
+          }
+        ],
+        "temperature": [],
+        "action": []
+      }
+    },
+    {
+      "id": "gen-dev-negated-material",
+      "source_sha256": "0827df966378d1309fa3c244c9f4a390d7fb7c2a9c776c96b83cda09b05c9ae8",
+      "spans": {
+        "equipment": [
+          {
+            "text": "Module Alder",
+            "start": 0,
+            "end": 12
+          }
+        ],
+        "material": [
+          {
+            "text": "lead",
+            "start": 28,
+            "end": 32
+          }
+        ],
+        "temperature": [],
+        "action": []
+      }
+    },
+    {
+      "id": "ex2-document-osha-00",
+      "source_sha256": "c4064cb8f9bb270dfc504ce29127df6068eee3925b7ac3b33b5c748bd9e1edad",
+      "spans": {
+        "equipment": [
+          {
+            "text": "machine",
+            "start": 84,
+            "end": 91
+          },
+          {
+            "text": "equipment",
+            "start": 95,
+            "end": 104
+          }
+        ],
+        "material": [],
+        "temperature": [],
+        "action": [
+          {
+            "text": "turns off a machine or equipment",
+            "start": 72,
+            "end": 104
+          },
+          {
+            "text": "control the energy",
+            "start": 263,
+            "end": 281
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex2-document-fda-00",
+      "source_sha256": "0d26c4c47823e2c1952bab75a25a1fbcaa393ce19119558d05cab0193362086f",
+      "spans": {
+        "equipment": [],
+        "material": [],
+        "temperature": [
+          {
+            "text": "57ºC",
+            "start": 110,
+            "end": 114
+          },
+          {
+            "text": "135ºF",
+            "start": 116,
+            "end": 121
+          },
+          {
+            "text": "21ºC",
+            "start": 126,
+            "end": 130
+          },
+          {
+            "text": "70ºF",
+            "start": 132,
+            "end": 136
+          },
+          {
+            "text": "57ºC",
+            "start": 179,
+            "end": 183
+          },
+          {
+            "text": "135ºF",
+            "start": 185,
+            "end": 190
+          },
+          {
+            "text": "5ºC",
+            "start": 195,
+            "end": 198
+          },
+          {
+            "text": "41ºF",
+            "start": 200,
+            "end": 204
+          }
+        ],
+        "action": [
+          {
+            "text": "be cooled",
+            "start": 76,
+            "end": 85
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex2-document-niosh-00",
+      "source_sha256": "a15531bb6a6bdf8e60106a93eedfef260fb684ef81342e9fe5d2c679dc6b09dd",
+      "spans": {
+        "equipment": [
+          {
+            "text": "room ventilation",
+            "start": 321,
+            "end": 337
+          },
+          {
+            "text": "portable HEPA (high efficiency particulate air) filter",
+            "start": 577,
+            "end": 631
+          },
+          {
+            "text": "printer",
+            "start": 682,
+            "end": 689
+          },
+          {
+            "text": "desktop 3D printers",
+            "start": 782,
+            "end": 801
+          },
+          {
+            "text": "general ventilation",
+            "start": 807,
+            "end": 826
+          },
+          {
+            "text": "mechanical exhaust",
+            "start": 974,
+            "end": 992
+          },
+          {
+            "text": "room ventilation",
+            "start": 1008,
+            "end": 1024
+          }
+        ],
+        "material": [],
+        "temperature": [],
+        "action": [
+          {
+            "text": "reduce user exposures",
+            "start": 21,
+            "end": 42
+          },
+          {
+            "text": "removing the hazard from the process",
+            "start": 46,
+            "end": 82
+          },
+          {
+            "text": "placing a barrier between the hazard and the user",
+            "start": 89,
+            "end": 138
+          },
+          {
+            "text": "protect users effectively",
+            "start": 201,
+            "end": 226
+          },
+          {
+            "text": "remove particles",
+            "start": 350,
+            "end": 366
+          },
+          {
+            "text": "maintain a healthy work environment",
+            "start": 371,
+            "end": 406
+          },
+          {
+            "text": "using a portable HEPA (high efficiency particulate air) filter",
+            "start": 569,
+            "end": 631
+          },
+          {
+            "text": "lower ultrafine particle concentrations",
+            "start": 635,
+            "end": 674
+          }
+        ]
+      }
+    }
+  ]
+}

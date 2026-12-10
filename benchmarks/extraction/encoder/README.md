@@ -108,3 +108,11 @@ complete useful facts first, measured speed second, size third. No graph writes,
 retrieval policy, later backend phase or held-out evaluation is implemented here.
 
 See [verification and later execution preparation](../../../docs/testing/encoder_stage2.md).
+
+## Bounded follow-up
+
+The [native/span diagnostic](../../../docs/development/encoder-span-001.md) passed
+both published smoke checks and reduced schema prefix overhead from 880 to nine
+tokens per request. Four-task reconstruction delivered 4/15 complete passages,
+below the parser control at 6/15. Auxiliary spans remain proposals requiring
+validation; no production role or new model was selected.
