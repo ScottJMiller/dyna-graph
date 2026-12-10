@@ -214,7 +214,7 @@ general extraction capability.
 The user accepted a [revised order](extraction-next.md): broaden the development
 corpus, screen one encoder, compare backends using the same Llama 1B artifact,
 then assess one specialized extractor. The revised Phase 1 now adds a separate
-[draft corpus and routing review](../../benchmarks/extraction/generalization/README.md)
+[accepted revision-2 corpus and routing review](../../benchmarks/extraction/generalization/README.md)
 with [offline verification](../testing/generalization_stage1.md). It does not
 change the frozen controls or run inference. Annotation review, new experiment
 implementation and measured execution remain separate gates. Historical protocols,

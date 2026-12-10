@@ -1,11 +1,15 @@
 # Broader extraction development corpus
 
-Status: **Draft, awaiting human review.** This is Step 1 of the revised
+Status: **Accepted, revision 2.** This is Step 1 of the revised
 investigation order: broaden sources before selecting an encoder, changing the
 backend or adding specialized extractors. No model inference is implemented or
 authorized by this corpus check.
 
-Review feedback has been reconciled in [revision 2](reconciliation.md); final acceptance remains pending.
+Review feedback was reconciled in [revision 2](reconciliation.md) and explicitly accepted.
+The [acceptance receipt](reviews/approval-001.json) binds the reconciled bytes.
+Draft status flags and review cards remain historical records; the receipt records
+the final decision without rewriting them. Approval covers the next screen
+implementation; native execution requires its own review.
 Start with [corpus-review.md](corpus-review.md). The new source/label records are
 in [cases.jsonl](cases.jsonl); [manifest.json](manifest.json) pins their bytes and
 the existing control/document dependencies. Source-grounding checks do not prove
@@ -115,3 +119,5 @@ refers to the frozen router, not the vocabulary: both canonical claims are still
 required. Pronoun binding, ambiguous/unresolved, noise and proper-name annotations
 are unchanged. Passage-wide claim evidence remains unchanged pending a separate
 span/ownership metric; canonical semantic scoring does not compare offsets.
+
+The next implementation is the [Phase 2 encoder screen](../encoder/README.md).

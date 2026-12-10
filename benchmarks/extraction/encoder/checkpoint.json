@@ -1,0 +1,32 @@
+{
+  "model": "fastino/gliner2.5-small-v1",
+  "revision": "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+  "architecture": "boundary",
+  "files": {
+    "config.json": {
+      "size": 4104,
+      "git_blob": "cfd76c9f59461050dd1c00ac0b670eaac7d1495d",
+      "sha256": null
+    },
+    "encoder_config/config.json": {
+      "size": 856,
+      "git_blob": "cdaf6bb43684ee0c7623598df371099ed8b453e6",
+      "sha256": null
+    },
+    "model.safetensors": {
+      "size": 295567700,
+      "git_blob": "a3ca3da8aaeab701b006da5d093eb3593110ae50",
+      "sha256": "4ee982787ace270d4bf15dbcb28ced38e0aa201372347114ceedd6336055de2b"
+    },
+    "tokenizer.json": {
+      "size": 8341713,
+      "git_blob": "a93077b30f99647415b09c3534fed78681ffc853",
+      "sha256": null
+    },
+    "tokenizer_config.json": {
+      "size": 645,
+      "git_blob": "5efd586306801b08ca13390b0619a94c943046e4",
+      "sha256": null
+    }
+  }
+}

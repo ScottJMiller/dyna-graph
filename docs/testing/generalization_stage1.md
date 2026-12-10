@@ -82,7 +82,7 @@ the archived draft/submission, unchanged source/gold annotations, the ID alias,
 binding-key normalization and unchanged evidence-offset scoring. See the
 [reconciliation](../../benchmarks/extraction/generalization/reconciliation.md).
 The old gen-dev-unsupported-after-supported ID is archived; its current name is
-gen-dev-router-unsupported-tail. Final acceptance remains pending.
+gen-dev-router-unsupported-tail. Final acceptance is recorded in the separate [revision-2 receipt](../../benchmarks/extraction/generalization/reviews/approval-001.json).
 
 The focused reconciliation suite is the check for this metadata/document change.
 The most recent full suite before reconciliation passed 1572 tests with 18 skips;

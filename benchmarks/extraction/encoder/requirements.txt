@@ -1,0 +1,10 @@
+# Optional isolated CPU encoder screen; never install into the application environment.
+# Install torch from the official CPU wheel index before resolving this profile.
+gliner2[local]==2.2.0
+torch==2.15.0
+transformers==5.27.0
+peft==0.22.0
+safetensors==0.8.0
+huggingface-hub==2.6.0
+numpy==2.5.5
+psutil==7.2.2

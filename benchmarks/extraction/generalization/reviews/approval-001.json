@@ -1,0 +1,16 @@
+{
+  "protocol": "generalization-approval-v1",
+  "decision": "Accepted",
+  "revision": 2,
+  "basis": "Explicit user approval after annotation reconciliation",
+  "scope": "51-case development corpus; Phase 2 encoder screen implementation",
+  "live_inference_authorized": false,
+  "artifacts": {
+    "cases.jsonl": "c99cf22616ac7923f16ab43ed73a423f5e35504b2fb706e2f269013be7014401",
+    "manifest.json": "2d0b2327051769089a5419767e96bc2279aadd70e2a4f2bbe33145d27a70aec5",
+    "corpus-review.md": "8f5d4cea7ae2bc94674fcb757cee6bac59dc0bd79ad0b17dcec72ac92e83b9a0",
+    "reconciliation.md": "bbd1fbf345f70c9e505144faf5d98d9f771923f772e4773c950c66312582fa6f",
+    "reviews/reconciliation-001.json": "69080cb30bde1700c94e2527e560ec324338715edb9eb2b7219ee865bb08b153",
+    "reviews/review-notes-001.md": "c88ff2cf83ef4991971e0ec3a881887e27ecdc6361b0a532fdf261aa86a6da40"
+  }
+}

@@ -13,10 +13,9 @@ The next work follows this order, one phase at a time:
 1. **Broaden development sources.** Keep the frozen Llama 1B microtask pipeline
    and deterministic parser as controls. Add paraphrases, realistic qualifications,
    ambiguity and unsupported inputs; expose routing coverage and inherited
-   document provenance. The [draft corpus](../../benchmarks/extraction/generalization/README.md)
+   document provenance. The [accepted revision-2 corpus](../../benchmarks/extraction/generalization/README.md)
    and [Phase 1 checks](../testing/generalization_stage1.md) now implement this
-   review step. No inference or additional router is included. New synthetic
-   labels and the broader evaluation design require review before measurements.
+   review step. No inference or additional router is included. The reconciled labels are accepted in the separate approval receipt.
 2. **Screen one encoder candidate.** Start with its supported local runtime.
    Test complete claims, qualifier attachment and escalation errors on the
    reviewed corpus, alongside the unchanged controls. Exact source spans and
@@ -33,7 +32,8 @@ The next work follows this order, one phase at a time:
    only where measured bottlenecks justify the extra configuration space.
 
 These phases are separate from the original capstone and earlier development
-numbering. The current implementation covers Phase 1 only. No automatic encoder
+numbering. Phase 1 is accepted; the [Phase 2 encoder screen](../testing/encoder_stage2.md)
+is implemented for offline review. No automatic encoder
 download, model pull, backend replacement, VM change or live inference follows
 from agreeing to this order.
 
