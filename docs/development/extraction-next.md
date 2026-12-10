@@ -16,12 +16,25 @@ The next work follows this order, one phase at a time:
    document provenance. The [accepted revision-2 corpus](../../benchmarks/extraction/generalization/README.md)
    and [Phase 1 checks](../testing/generalization_stage1.md) now implement this
    review step. No inference or additional router is included. The reconciled labels are accepted in the separate approval receipt.
-2. **Screen one encoder candidate.** Start with its supported local runtime.
+2. **Screen one encoder candidate — completed; primary-extractor role deprioritized.**
+   The [full record screen](encoder-screen-001.md) and
+   [bounded native/span diagnostic](encoder-span-001.md) are preserved. The
+   checkpoint passed native examples but did not improve complete-fact coverage
+   over its parser control. Further narrowing is paused pending a concrete need.
+   Start any future encoder work with its supported local runtime.
    Test complete claims, qualifier attachment and escalation errors on the
    reviewed corpus, alongside the unchanged controls. Exact source spans and
    confidence scores do not establish semantic entailment. ONNX/OpenVINO export
    or acceleration must be verified, not assumed.
-3. **Compare Ollama and llama.cpp on the same Llama 1B artifact.** Hold weights,
+3. **Compare Ollama and llama.cpp on the same Llama 1B artifact — completed.**
+   The [Phase 3 protocol](../testing/backend_comparison.md) adds native-reference,
+   shared raw microtask and full qualified-extraction workloads. The installed
+   bundled server permits matching the observed engine as well as weights.
+   The [completed comparison](backend-comparison-001.md) found identical paired
+   returned text: 8/51 exact microtask passages and 2/51 qualified passages on
+   either backend, with 26 qualified deadlines each and negligible overall timing
+   difference. It supports retaining the current backend. Broader accuracy stays
+   separate from the router-limited speed control. Hold weights,
    quantization, effective template, context, sampler and hardware constant as
    closely as feasible. Separate cold load, prompt processing, decoding and cache
    reuse. Do not attribute the old failures to a default temperature that the
@@ -32,10 +45,9 @@ The next work follows this order, one phase at a time:
    only where measured bottlenecks justify the extra configuration space.
 
 These phases are separate from the original capstone and earlier development
-numbering. Phase 1 is accepted; the [Phase 2 encoder screen](../testing/encoder_stage2.md)
-is implemented for offline review. No automatic encoder
-download, model pull, backend replacement, VM change or live inference follows
-from agreeing to this order.
+numbering. Phase 1 is accepted and Phase 2 has been reviewed. Phase 3 has completed its
+approved comparison and awaits review. Phase 4 remains deferred. No production backend
+replacement, new model pull or VM change is authorized merely by this order.
 
 After those comparisons, trace facts through admission, qualified storage,
 updates, pruning and retrieval before claiming end-to-end memory benefit. Compare
