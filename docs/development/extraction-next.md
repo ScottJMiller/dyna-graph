@@ -39,14 +39,20 @@ The next work follows this order, one phase at a time:
    closely as feasible. Separate cold load, prompt processing, decoding and cache
    reuse. Do not attribute the old failures to a default temperature that the
    measured requests already overrode.
-4. **Add one specialized extraction model.** Verify its exact artifact, native
+4. **Compare three native extraction candidates — completed.** The
+   [Phase 4 protocol](../testing/specialist_extraction.md) expands this phase to
+   NuExtract-1.5-tiny, NuExtract-1.5-smol and Qwen3-1.7B, serially on the same
+   accepted sources. The [completed report](specialist-extraction-001.md) separates
+   native smoke capability from full-contract delivery and documents limitations.
+   Verify each exact artifact, native
    extraction prompt, backend compatibility and license, then evaluate its
    contribution to complete usable claims. Tune cache, speculation or batching
    only where measured bottlenecks justify the extra configuration space.
 
 These phases are separate from the original capstone and earlier development
 numbering. Phase 1 is accepted and Phase 2 has been reviewed. Phase 3 has completed its
-approved comparison and awaits review. Phase 4 remains deferred. No production backend
+approved comparison and is accepted. Phase 4 has completed its approved comparison and awaits review;
+later pipeline changes remain deferred. No production backend
 replacement, new model pull or VM change is authorized merely by this order.
 
 After those comparisons, trace facts through admission, qualified storage,

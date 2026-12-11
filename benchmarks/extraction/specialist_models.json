@@ -1,0 +1,41 @@
+[
+  {
+    "repo": "QuantFactory/NuExtract-1.5-tiny-GGUF",
+    "revision": "a3107262eb3c4a1dfd3d9a04546b50edab397c9c",
+    "original": "numind/NuExtract-1.5-tiny",
+    "original_revision": "63e2e80c804d9c97f3f19a4aa25613e7beca83c9",
+    "license": "mit",
+    "id": "nuextract15-tiny",
+    "family": "nuextract",
+    "file": "NuExtract-1.5-tiny.Q8_0.gguf",
+    "sha256": "9e8cbd573ea43cab7786096085611cde3156c1016c02a4c6ad8c1f6609b8dc2b",
+    "size": 675711200,
+    "quantization": "Q8_0"
+  },
+  {
+    "repo": "bartowski/NuExtract-1.5-smol-GGUF",
+    "revision": "5894616ab80227d274935f34175d68257579ea55",
+    "original": "numind/NuExtract-1.5-smol",
+    "original_revision": "7b4eda06be472f905b06ee9b18feaf5dd227d4d5",
+    "license": "mit",
+    "id": "nuextract15-smol",
+    "family": "nuextract",
+    "file": "NuExtract-1.5-smol-Q8_0.gguf",
+    "sha256": "66f85f98d7939a24d73d869c5e2c3b60d6f5991442c9870d4985280ece8a3df2",
+    "size": 1820414816,
+    "quantization": "Q8_0"
+  },
+  {
+    "repo": "bartowski/Qwen_Qwen3-1.7B-GGUF",
+    "revision": "dcb19155b962dbb6389f4691a982043a8e651022",
+    "original": "Qwen/Qwen3-1.7B",
+    "original_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "license": "apache-2.0",
+    "id": "qwen3-17b",
+    "family": "qwen",
+    "file": "Qwen_Qwen3-1.7B-Q8_0.gguf",
+    "sha256": "74bb7c53538ab2cc81b93f0c64da14a503159de68cff3c6770428d3850479db3",
+    "size": 2165039520,
+    "quantization": "Q8_0"
+  }
+]
